@@ -18,6 +18,8 @@ data class EditorUiState(
     val result: ExecutionResult? = null,
     val projectName: String? = null,
     val projects: List<LocalProject> = emptyList(),
+    val projectFiles: List<LocalProjectFile> = emptyList(),
+    val activeFilePath: String = "main.py",
     val projectMessage: String? = null,
     val isProjectBusy: Boolean = false
 )
@@ -52,22 +54,18 @@ class EditorViewModel @Inject constructor(
         if (_uiState.value.isProjectBusy) return
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isProjectBusy = true, projectMessage = null)
-            runCatching { projectRepository.createProject(name) }
-                .onSuccess { project ->
-                    val source = projectRepository.readMainFile(project)
-                    val projects = projectRepository.listProjects()
-                    _uiState.value = _uiState.value.copy(
-                        sourceCode = source,
-                        projectName = project.name,
-                        projects = projects,
-                        isProjectBusy = false,
-                        result = null,
-                        projectMessage = "Created project " + project.name + "."
-                    )
-                }
-                .onFailure {
-                    _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = it.message ?: "Project creation failed.")
-                }
+            runCatching {
+                val project = projectRepository.createProject(name)
+                Triple(project, projectRepository.readFile(project, "main.py"), projectRepository.listFiles(project))
+            }.onSuccess { (project, source, files) ->
+                _uiState.value = _uiState.value.copy(
+                    sourceCode = source, projectName = project.name, projects = projectRepository.listProjects(),
+                    projectFiles = files, activeFilePath = "main.py", isProjectBusy = false, result = null,
+                    projectMessage = "Created project " + project.name + "."
+                )
+            }.onFailure {
+                _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = it.message ?: "Project creation failed.")
+            }
         }
     }
 
@@ -75,18 +73,58 @@ class EditorViewModel @Inject constructor(
         if (_uiState.value.isProjectBusy) return
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isProjectBusy = true, projectMessage = null)
-            runCatching { projectRepository.readMainFile(project) }
+            runCatching {
+                Triple(projectRepository.readFile(project, "main.py"), projectRepository.listFiles(project), project.name)
+            }.onSuccess { (source, files, name) ->
+                _uiState.value = _uiState.value.copy(
+                    sourceCode = source, projectName = name, projectFiles = files, activeFilePath = "main.py",
+                    isProjectBusy = false, result = null, projectMessage = "Opened " + name + "."
+                )
+            }.onFailure {
+                _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = it.message ?: "Could not open project.")
+            }
+        }
+    }
+
+    fun createProjectFile(path: String) {
+        val current = _uiState.value
+        val projectName = current.projectName ?: run {
+            _uiState.value = current.copy(projectMessage = "Create or open a project first.")
+            return
+        }
+        if (current.isProjectBusy) return
+        viewModelScope.launch {
+            _uiState.value = current.copy(isProjectBusy = true, projectMessage = null)
+            runCatching {
+                val project = LocalProject(projectName)
+                val file = projectRepository.createFile(project, path)
+                val files = projectRepository.listFiles(project)
+                file to files
+            }.onSuccess { (file, files) ->
+                _uiState.value = _uiState.value.copy(
+                    activeFilePath = file.relativePath, sourceCode = "", projectFiles = files,
+                    isProjectBusy = false, result = null, projectMessage = "Created " + file.relativePath + "."
+                )
+            }.onFailure {
+                _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = it.message ?: "Could not create file.")
+            }
+        }
+    }
+
+    fun openProjectFile(file: LocalProjectFile) {
+        val current = _uiState.value
+        val name = current.projectName ?: return
+        if (current.isProjectBusy) return
+        viewModelScope.launch {
+            _uiState.value = current.copy(isProjectBusy = true, projectMessage = null)
+            runCatching { projectRepository.readFile(LocalProject(name), file.relativePath) }
                 .onSuccess { source ->
                     _uiState.value = _uiState.value.copy(
-                        sourceCode = source,
-                        projectName = project.name,
-                        isProjectBusy = false,
-                        result = null,
-                        projectMessage = "Opened " + project.name + "."
+                        sourceCode = source, activeFilePath = file.relativePath, isProjectBusy = false,
+                        result = null, projectMessage = "Opened " + file.relativePath + "."
                     )
-                }
-                .onFailure {
-                    _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = it.message ?: "Could not open project.")
+                }.onFailure {
+                    _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = it.message ?: "Could not open file.")
                 }
         }
     }
@@ -100,11 +138,10 @@ class EditorViewModel @Inject constructor(
         if (current.isProjectBusy) return
         viewModelScope.launch {
             _uiState.value = current.copy(isProjectBusy = true, projectMessage = null)
-            runCatching { projectRepository.saveMainFile(LocalProject(name), current.sourceCode) }
+            runCatching { projectRepository.saveFile(LocalProject(name), current.activeFilePath, current.sourceCode) }
                 .onSuccess {
-                    _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = "Saved " + name + "/main.py.")
-                }
-                .onFailure {
+                    _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = "Saved " + name + "/" + current.activeFilePath + ".")
+                }.onFailure {
                     _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = it.message ?: "Save failed.")
                 }
         }
