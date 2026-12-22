@@ -1,0 +1,76 @@
+package com.nationvk.pythonmaster.navigation
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.nationvk.pythonmaster.feature.dashboard.DashboardScreen
+import com.nationvk.pythonmaster.feature.learn.LearnScreen
+import com.nationvk.pythonmaster.feature.practice.PracticeScreen
+import com.nationvk.pythonmaster.feature.editor.EditorScreen
+import com.nationvk.pythonmaster.feature.profile.ProfileScreen
+
+private data class Destination(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+
+@Composable
+fun PythonMasterApp() {
+    val navController = rememberNavController()
+    val destinations = listOf(
+        Destination("home", "Home", Icons.Filled.Home),
+        Destination("learn", "Learn", Icons.Filled.MenuBook),
+        Destination("practice", "Practice", Icons.Filled.Psychology),
+        Destination("code", "Code", Icons.Filled.Code),
+        Destination("profile", "Profile", Icons.Filled.Person)
+    )
+    val backStack by navController.currentBackStackEntryAsState()
+    val current = backStack?.destination
+
+    Scaffold(
+        bottomBar = {
+            NavigationBar {
+                destinations.forEach { item ->
+                    NavigationBarItem(
+                        selected = current?.hierarchy?.any { it.route == item.route } == true,
+                        onClick = {
+                            navController.navigate(item.route) {
+                                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(item.icon, contentDescription = item.label) },
+                        label = { Text(item.label) }
+                    )
+                }
+            }
+        }
+    ) { padding ->
+        NavHost(
+            navController = navController,
+            startDestination = "home",
+            modifier = Modifier.padding(padding)
+        ) {
+            composable("home") { DashboardScreen() }
+            composable("learn") { LearnScreen() }
+            composable("practice") { PracticeScreen() }
+            composable("code") { EditorScreen() }
+            composable("profile") { ProfileScreen() }
+        }
+    }
+}
