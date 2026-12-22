@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -16,7 +15,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -32,14 +30,11 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
     ) {
         Text("Python Workspace", style = MaterialTheme.typography.headlineMedium)
         Text("Embedded Python 3.12 • Offline execution", color = MaterialTheme.colorScheme.secondary)
+        Text("Local code editor • line numbers • Tab indentation", color = MaterialTheme.colorScheme.secondary)
 
-        OutlinedTextField(
-            value = state.sourceCode,
-            onValueChange = viewModel::updateCode,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 220.dp),
-            label = { Text("Python code") },
-            minLines = 8,
-            textStyle = MaterialTheme.typography.bodyMedium
+        EditorCodeEditor(
+            sourceCode = state.sourceCode,
+            onCodeChange = viewModel::updateCode
         )
 
         OutlinedTextField(
@@ -52,11 +47,7 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = viewModel::runCode, enabled = !state.isRunning) {
-                if (state.isRunning) {
-                    CircularProgressIndicator()
-                } else {
-                    Text("Run Python")
-                }
+                if (state.isRunning) CircularProgressIndicator() else Text("Run Python")
             }
         }
 
