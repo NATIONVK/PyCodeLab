@@ -42,7 +42,7 @@ class ProjectRepository @Inject constructor(
         val file = resolveFile(project, rawPath)
         require(file.extension == "py") { "Only Python .py files are supported." }
         check(!file.exists()) { "A file with this name already exists." }
-        check(file.parentFile?.mkdirs() != false) { "Could not create the folder." }
+        check(file.parentFile?.let { it.isDirectory || it.mkdirs() } == true) { "Could not create the folder." }
         file.writeText("")
         LocalProjectFile(file.relativeTo(projectDirectory(project)).invariantSeparatorsPath)
     }
