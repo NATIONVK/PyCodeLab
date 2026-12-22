@@ -36,7 +36,7 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var fileMessage by remember { mutableStateOf<String?>(null) }
+    var fileMessage by remember { mutableStateOf<String?>(null) }\n    var newProjectName by remember { mutableStateOf("") }
 
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
