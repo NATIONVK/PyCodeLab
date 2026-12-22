@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+data class EditorUiState(
     val sourceCode: String = "name = input(\"What is your name? \")\nprint(f\"Hello, {name}!\")",
-    val sourceCode: String = "name = input(\"What is your name? \\")\nprint(f\"Hello, {name}!\")",
     val standardInput: String = "Python Master",
     val isRunning: Boolean = false,
     val result: ExecutionResult? = null,
@@ -30,9 +30,7 @@ class EditorViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(EditorUiState())
     val uiState: StateFlow<EditorUiState> = _uiState.asStateFlow()
 
-    init {
-        refreshProjects()
-    }
+    init { refreshProjects() }
 
     fun updateCode(value: String) {
         _uiState.value = _uiState.value.copy(sourceCode = value)
@@ -46,7 +44,7 @@ class EditorViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching { projectRepository.listProjects() }
                 .onSuccess { _uiState.value = _uiState.value.copy(projects = it) }
-                .onFailure { _uiState.value = _uiState.value.copy(projectMessage = "Could not load projects: ${it.message}") }
+                .onFailure { _uiState.value = _uiState.value.copy(projectMessage = "Could not load projects: " + it.message) }
         }
     }
 
@@ -56,14 +54,15 @@ class EditorViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isProjectBusy = true, projectMessage = null)
             runCatching { projectRepository.createProject(name) }
                 .onSuccess { project ->
-                    val source = runCatching { projectRepository.readMainFile(project) }.getOrDefault("")
+                    val source = projectRepository.readMainFile(project)
+                    val projects = projectRepository.listProjects()
                     _uiState.value = _uiState.value.copy(
                         sourceCode = source,
                         projectName = project.name,
-                        projects = projectRepository.listProjects(),
+                        projects = projects,
                         isProjectBusy = false,
                         result = null,
-                        projectMessage = "Created project ${project.name}."
+                        projectMessage = "Created project " + project.name + "."
                     )
                 }
                 .onFailure {
@@ -83,7 +82,7 @@ class EditorViewModel @Inject constructor(
                         projectName = project.name,
                         isProjectBusy = false,
                         result = null,
-                        projectMessage = "Opened ${project.name}."
+                        projectMessage = "Opened " + project.name + "."
                     )
                 }
                 .onFailure {
@@ -103,7 +102,7 @@ class EditorViewModel @Inject constructor(
             _uiState.value = current.copy(isProjectBusy = true, projectMessage = null)
             runCatching { projectRepository.saveMainFile(LocalProject(name), current.sourceCode) }
                 .onSuccess {
-                    _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = "Saved ${name}/main.py.")
+                    _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = "Saved " + name + "/main.py.")
                 }
                 .onFailure {
                     _uiState.value = _uiState.value.copy(isProjectBusy = false, projectMessage = it.message ?: "Save failed.")
@@ -114,13 +113,9 @@ class EditorViewModel @Inject constructor(
     fun runCode() {
         val current = _uiState.value
         if (current.isRunning) return
-
         viewModelScope.launch {
             _uiState.value = current.copy(isRunning = true, result = null)
-            val result = pythonExecutor.execute(
-                sourceCode = current.sourceCode,
-                standardInput = current.standardInput
-            )
+            val result = pythonExecutor.execute(current.sourceCode, current.standardInput)
             _uiState.value = _uiState.value.copy(isRunning = false, result = result)
         }
     }
