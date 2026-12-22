@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.nationvk.pythonmaster.data.local.PythonMasterDatabase
 import com.nationvk.pythonmaster.data.local.UserProfileDao
+import com.nationvk.pythonmaster.data.local.LessonProgressDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -26,4 +27,8 @@ object DatabaseModule {
     @Provides
     fun provideUserProfileDao(database: PythonMasterDatabase): UserProfileDao =
         database.userProfileDao()
+
+    @Provides
+    fun provideLessonProgressDao(database: PythonMasterDatabase): LessonProgressDao =
+        database.lessonProgressDao()
 }
