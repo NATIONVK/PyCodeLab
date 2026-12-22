@@ -36,44 +36,37 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var fileMessage by remember { mutableStateOf<String?>(null) }\n    var newProjectName by remember { mutableStateOf("") }
+    var fileMessage by remember { mutableStateOf<String?>(null) }
+    var newProjectName by remember { mutableStateOf("") }
 
-    val importLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        if (uri != null) {
-            scope.launch {
-                runCatching {
-                    withContext(Dispatchers.IO) {
-                        context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                            ?: error("Unable to open the selected file.")
-                    }
-                }.onSuccess {
-                    viewModel.updateCode(it)
-                    fileMessage = "File imported into the active editor."
-                }.onFailure {
-                    fileMessage = "Import failed: ${it.message ?: "unknown error"}"
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                        ?: error("Unable to open the selected file.")
                 }
+            }.onSuccess {
+                viewModel.updateCode(it)
+                fileMessage = "File imported into the active editor."
+            }.onFailure {
+                fileMessage = "Import failed: " + (it.message ?: "unknown error")
             }
         }
     }
 
-    val exportLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.CreateDocument("text/x-python")
-    ) { uri ->
-        if (uri != null) {
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/x-python")) { uri ->
+        if (uri != null) scope.launch {
             val code = state.sourceCode
-            scope.launch {
-                runCatching {
-                    withContext(Dispatchers.IO) {
-                        context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(code) }
-                            ?: error("Unable to write to the selected location.")
-                    }
-                }.onSuccess {
-                    fileMessage = "Python file exported successfully."
-                }.onFailure {
-                    fileMessage = "Export failed: ${it.message ?: "unknown error"}"
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(code) }
+                        ?: error("Unable to write to the selected location.")
                 }
+            }.onSuccess {
+                fileMessage = "Python file exported successfully."
+            }.onFailure {
+                fileMessage = "Export failed: " + (it.message ?: "unknown error")
             }
         }
     }
@@ -86,6 +79,40 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
         Text("Embedded Python 3.12 • Offline execution", color = MaterialTheme.colorScheme.secondary)
         Text("CodeMirror 6 • Python syntax • Autocomplete • Multiple open tabs", color = MaterialTheme.colorScheme.secondary)
 
+        Text("Local Projects", style = MaterialTheme.typography.titleMedium)
+        OutlinedTextField(
+            value = newProjectName,
+            onValueChange = { newProjectName = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("New project name") },
+            singleLine = true
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(
+                onClick = { viewModel.createProject(newProjectName); newProjectName = "" },
+                enabled = newProjectName.isNotBlank() && !state.isProjectBusy
+            ) { Text("Create") }
+            Button(
+                onClick = viewModel::saveProject,
+                enabled = state.projectName != null && !state.isProjectBusy
+            ) { Text(if (state.isProjectBusy) "Working…" else "Save project") }
+        }
+        Text(
+            state.projectName?.let { "Active project: " + it + "/main.py" } ?: "No project opened",
+            color = MaterialTheme.colorScheme.secondary
+        )
+        if (state.projects.isNotEmpty()) {
+            Text("Open project", style = MaterialTheme.typography.labelLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                state.projects.forEach { project ->
+                    Button(onClick = { viewModel.openProject(project) }, enabled = !state.isProjectBusy) {
+                        Text(project.name)
+                    }
+                }
+            }
+        }
+        state.projectMessage?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
+
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { importLauncher.launch(arrayOf("text/*", "application/octet-stream")) }) {
                 Text("Import .py")
@@ -96,10 +123,7 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
         }
         fileMessage?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
 
-        EditorCodeEditor(
-            sourceCode = state.sourceCode,
-            onCodeChange = viewModel::updateCode
-        )
+        EditorCodeEditor(sourceCode = state.sourceCode, onCodeChange = viewModel::updateCode)
 
         OutlinedTextField(
             value = state.standardInput,
@@ -114,17 +138,14 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
         }
 
         state.result?.let { result ->
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = MaterialTheme.shapes.medium
-            ) {
+            Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium) {
                 Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         if (result.success) "Execution completed" else "Execution failed",
                         color = if (result.success) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
                         style = MaterialTheme.typography.titleMedium
                     )
-                    Text("Execution time: ${result.executionTimeMs} ms")
+                    Text("Execution time: " + result.executionTimeMs + " ms")
                     if (result.output.isNotEmpty()) {
                         Text("OUTPUT", style = MaterialTheme.typography.labelLarge)
                         Text(result.output, style = MaterialTheme.typography.bodyMedium)
