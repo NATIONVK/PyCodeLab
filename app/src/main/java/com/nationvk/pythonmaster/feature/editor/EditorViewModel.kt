@@ -152,7 +152,24 @@ class EditorViewModel @Inject constructor(
         if (current.isRunning) return
         viewModelScope.launch {
             _uiState.value = current.copy(isRunning = true, result = null)
-            val result = pythonExecutor.execute(current.sourceCode, current.standardInput)
+            val result = runCatching {
+                val projectName = current.projectName
+                if (projectName == null) {
+                    pythonExecutor.execute(current.sourceCode, current.standardInput)
+                } else {
+                    val project = LocalProject(projectName)
+                    val files = projectRepository.listFiles(project)
+                    val sources = files.associate { file ->
+                        file.relativePath to projectRepository.readFile(project, file.relativePath)
+                    }.toMutableMap()
+                    sources[current.activeFilePath] = current.sourceCode
+                    val mainSource = if (current.activeFilePath == "main.py") current.sourceCode
+                        else sources["main.py"] ?: error("Project main.py was not found.")
+                    pythonExecutor.executeProject(mainSource, current.standardInput, sources)
+                }
+            }.getOrElse { failure ->
+                ExecutionResult("", failure.message ?: "Could not prepare project execution.", "", 0, false)
+            }
             _uiState.value = _uiState.value.copy(isRunning = false, result = result)
         }
     }
