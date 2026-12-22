@@ -6,34 +6,57 @@ A native Android Python learning and development environment built with Kotlin a
 
 ## Current status
 
-Phase 1 foundation is being established. The current repository contains the Android application shell, Gradle version catalog, Compose theme, and five-destination navigation. Screens are intentionally marked as under development; no Python execution, lesson completion, quiz scoring, or progress tracking is claimed yet.
+Phase 1 foundation and the first Phase 2 runtime implementation have been pushed to `main`.
 
-## Technology direction
+Implemented:
+- Kotlin + Jetpack Compose + Material 3 application shell.
+- Five-destination navigation.
+- Hilt dependency injection.
+- Initial Room profile persistence and DataStore preferences.
+- Chaquopy 17.2.0 with embedded Python 3.12.
+- Kotlin execution interface and serialized runtime manager.
+- Python stdout, stderr, traceback, standard-input capture and output-size cap.
+- A temporary native Compose code surface connected to the actual embedded interpreter.
+
+Not yet verified:
+- A completed Android Gradle build.
+- Runtime execution on a physical Android device.
+- CodeMirror editor integration.
+- Runtime cancellation or strong isolation.
+
+## Technology
 
 - Kotlin + Jetpack Compose + Material 3
 - Clean Architecture / MVVM
 - Room + SQLite and DataStore
 - Hilt dependency injection
-- Chaquopy embedded Python runtime (Phase 2)
-- CodeMirror 6 in a local Android WebView (Phase 4)
+- Chaquopy 17.2.0 / Python 3.12
+- CodeMirror 6 in a local Android WebView (planned Phase 4)
 
 ## Build
 
-Open this repository in a compatible Android Studio installation with JDK 17. Allow Gradle to sync, then run:
+Open this repository in Android Studio with JDK 17. Allow Gradle to sync, then run:
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
 
-The Gradle wrapper and CI build workflow will be added after the Android build configuration is validated. Do not treat this initial foundation as a release-ready APK.
+GitHub Actions runs the debug build on pushes. The Gradle wrapper will be committed after the CI configuration is validated. No release APK is currently claimed.
 
-## Minimum platform
+## Supported runtime ABIs
 
-Android 10 (API 29).
+- `arm64-v8a` for current Android devices.
+- `x86_64` for compatible emulators.
 
-## Security note
+The Python interpreter is packaged into the application, so supported code execution does not require a separate Python installation or an internet connection.
 
-An embedded Python interpreter is not a secure sandbox. The initial product is intended as a trusted personal coding environment. Strong isolation requires a separately designed process or service.
+## Runtime behavior and limitations
+
+The first execution bridge supports multiline source, standard input supplied as newline-separated text, stdout, stderr, Python tracebacks, execution duration and a bounded captured-output size. Execution requests are serialized to avoid concurrent access to the embedded interpreter.
+
+This is not a secure sandbox. Python code runs within the app process and may access resources available to that process. Do not run untrusted code. Hard execution timeouts and safe interruption of arbitrary Python code are not provided by this first implementation.
+
+Third-party Python packages will be evaluated individually for Android wheel availability and compatibility before being advertised as supported.
 
 ## Roadmap
 
