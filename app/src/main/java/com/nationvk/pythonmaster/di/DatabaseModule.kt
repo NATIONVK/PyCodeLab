@@ -5,7 +5,9 @@ import androidx.room.Room
 import com.nationvk.pythonmaster.data.local.PythonMasterDatabase
 import com.nationvk.pythonmaster.data.local.UserProfileDao
 import com.nationvk.pythonmaster.data.local.LessonProgressDao
+import com.nationvk.pythonmaster.data.local.QuizAttemptDao
 import com.nationvk.pythonmaster.data.local.MIGRATION_1_2
+import com.nationvk.pythonmaster.data.local.MIGRATION_2_3
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -23,7 +25,7 @@ object DatabaseModule {
             context,
             PythonMasterDatabase::class.java,
             "python_master.db"
-        ).addMigrations(MIGRATION_1_2).build()
+        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
 
     @Provides
     fun provideUserProfileDao(database: PythonMasterDatabase): UserProfileDao =
@@ -32,4 +34,8 @@ object DatabaseModule {
     @Provides
     fun provideLessonProgressDao(database: PythonMasterDatabase): LessonProgressDao =
         database.lessonProgressDao()
+
+    @Provides
+    fun provideQuizAttemptDao(database: PythonMasterDatabase): QuizAttemptDao =
+        database.quizAttemptDao()
 }
