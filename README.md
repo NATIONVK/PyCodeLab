@@ -6,7 +6,7 @@ A native Android Python learning and development environment built with Kotlin a
 
 ## Current status
 
-Phase 1 foundation and the first Phase 2 runtime implementation have been pushed to `main`.
+Phase 1 foundation, the first Phase 2 runtime implementation, and the Phase 3 curriculum foundation have been pushed to `main`.
 
 Implemented:
 - Kotlin + Jetpack Compose + Material 3 application shell.
@@ -17,9 +17,12 @@ Implemented:
 - Kotlin execution interface and serialized runtime manager.
 - Python stdout, stderr, traceback, standard-input capture and output-size cap.
 - A temporary native Compose code surface connected to the actual embedded interpreter.
+- Bundled bilingual curriculum JSON with eight learning levels and five starter lessons.
+- A curriculum repository and lesson viewer with definitions, explanations, syntax, examples, expected output, real-world use, common mistakes, exercises, solutions and quick-check quizzes.
+- Bangla / English lesson-content switching.
 
 Not yet verified:
-- A completed Android Gradle build.
+- A completed Android Gradle build (CI verification in progress).
 - Runtime execution on a physical Android device.
 - CodeMirror editor integration.
 - Runtime cancellation or strong isolation.
@@ -35,7 +38,7 @@ Not yet verified:
 
 ## Build
 
-Open this repository in Android Studio with JDK 17. Allow Gradle to sync, then run:
+Open this repository in Android Studio with JDK 17 and allow Gradle to sync. The repository does not yet include a Gradle wrapper, so the following command requires a locally installed compatible Gradle 8.13:
 
 ```bash
 ./gradlew :app:assembleDebug
@@ -62,7 +65,7 @@ Third-party Python packages will be evaluated individually for Android wheel ava
 
 1. Foundation: Android project, theme, navigation, DI and persistence.
 2. Python runtime: Chaquopy bridge and real execution tests.
-3. Learning engine: structured bilingual curriculum and lesson progress.
+3. Learning engine: structured bilingual curriculum foundation added; persistent lesson progress remains to be implemented.
 4. Editor: local CodeMirror assets, WebView bridge and console.
 5. Practice and quiz engines.
 6. Project workspace and file import/export.
