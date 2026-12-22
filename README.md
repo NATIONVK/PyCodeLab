@@ -16,7 +16,7 @@ Implemented:
 - Chaquopy 17.2.0 with embedded Python 3.12.
 - Kotlin execution interface and serialized runtime manager.
 - Python stdout, stderr, traceback, standard-input capture and output-size cap.
-- A temporary native Compose code surface connected to the actual embedded interpreter.
+- A local WebView code editor connected to the actual embedded interpreter.
 - Bundled bilingual curriculum JSON with eight learning levels and five starter lessons.
 - A curriculum repository and lesson viewer with definitions, explanations, syntax, examples, expected output, real-world use, common mistakes, exercises, solutions and quick-check quizzes.
 - Bangla / English lesson-content switching.
@@ -24,7 +24,7 @@ Implemented:
 - Dashboard counters and recent-completion records sourced from the local database.
 - Android instrumentation tests for Room lesson persistence and duplicate completion updates.
 - Room-backed quiz attempt history with attempt and correct-answer counters, plus a version 2 to 3 migration.
-- A local WebView editor toolbar with undo, redo, select-all and clear controls.
+- Functional local editor controls: undo, redo, select-all and clear, plus automatic indentation, bracket pairing and cursor position.
 
 Not yet verified:
 - A completed Android Gradle build (CI verification in progress).
