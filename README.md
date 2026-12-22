@@ -78,3 +78,9 @@ Third-party Python packages will be evaluated individually for Android wheel ava
 ## Development policy
 
 Never claim a feature, test, build, or APK is complete until it has actually been implemented and verified.
+
+
+### Editor workspace update
+- Added an offline local WebView editor surface with line numbers, synchronized Kotlin state, and four-space Tab indentation.
+- The editor communicates changes through a narrow JavaScript interface and keeps Python execution in the existing Chaquopy runtime.
+- CodeMirror 6 integration, syntax highlighting, autocomplete, file tabs, and project file management remain pending; the current local editor is a lightweight foundation, not a CodeMirror implementation.
