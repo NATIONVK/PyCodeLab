@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.nationvk.pythonmaster.data.local.PythonMasterDatabase
 import com.nationvk.pythonmaster.data.local.UserProfileDao
 import com.nationvk.pythonmaster.data.local.LessonProgressDao
+import com.nationvk.pythonmaster.data.local.MIGRATION_1_2
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -22,7 +23,7 @@ object DatabaseModule {
             context,
             PythonMasterDatabase::class.java,
             "python_master.db"
-        ).build()
+        ).addMigrations(MIGRATION_1_2).build()
 
     @Provides
     fun provideUserProfileDao(database: PythonMasterDatabase): UserProfileDao =
