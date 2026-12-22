@@ -20,6 +20,8 @@ Implemented:
 - Bundled bilingual curriculum JSON with eight learning levels and five starter lessons.
 - A curriculum repository and lesson viewer with definitions, explanations, syntax, examples, expected output, real-world use, common mistakes, exercises, solutions and quick-check quizzes.
 - Bangla / English lesson-content switching.
+- Room-backed lesson completion records with a version 1 to 2 database migration.
+- Dashboard counters and recent-completion records sourced from the local database.
 
 Not yet verified:
 - A completed Android Gradle build (CI verification in progress).
@@ -65,7 +67,7 @@ Third-party Python packages will be evaluated individually for Android wheel ava
 
 1. Foundation: Android project, theme, navigation, DI and persistence.
 2. Python runtime: Chaquopy bridge and real execution tests.
-3. Learning engine: structured bilingual curriculum foundation added; persistent lesson progress remains to be implemented.
+3. Learning engine: structured bilingual curriculum foundation added; persistent lesson completion tracking is now implemented; richer analytics and achievement rules remain.
 4. Editor: local CodeMirror assets, WebView bridge and console.
 5. Practice and quiz engines.
 6. Project workspace and file import/export.
