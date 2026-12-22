@@ -73,6 +73,37 @@ class ChaquopyPythonExecutor @Inject constructor(
         }
     }
 
+    override suspend fun executeProject(
+        sourceCode: String,
+        standardInput: String,
+        projectFiles: Map<String, String>
+    ): ExecutionResult = withContext(Dispatchers.IO) {
+        executionMutex.withLock {
+            val startedAt = System.nanoTime()
+            try {
+                if (!Python.isStarted()) Python.start(AndroidPlatform(context))
+                val module = Python.getInstance().getModule("python_master.runtime")
+                val filesJson = JSONObject(projectFiles).toString()
+                val rawResult = module.callAttr(
+                    "execute_project", sourceCode, standardInput, filesJson, MAX_OUTPUT_CHARACTERS
+                ).toJava(String::class.java)
+                val payload = JSONObject(rawResult)
+                ExecutionResult(
+                    output = payload.optString("output"),
+                    error = payload.optString("error").takeIf { it.isNotBlank() && it != "null" },
+                    stderr = payload.optString("stderr"),
+                    executionTimeMs = (System.nanoTime() - startedAt) / 1_000_000,
+                    success = payload.optBoolean("success", false)
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                ExecutionResult("", failure.message ?: "Python project execution failed.", "",
+                    (System.nanoTime() - startedAt) / 1_000_000, false)
+            }
+        }
+    }
+
     private companion object {
         const val MAX_OUTPUT_CHARACTERS = 100_000
     }
