@@ -71,7 +71,7 @@ Third-party Python packages will be evaluated individually for Android wheel ava
 1. Foundation: Android project, theme, navigation, DI and persistence.
 2. Python runtime: Chaquopy bridge and real execution tests.
 3. Learning engine: structured bilingual curriculum foundation added; persistent lesson completion tracking and DAO instrumentation tests have been added; device execution and broader analytics remain.
-4. Editor: local CodeMirror assets, WebView bridge and console.
+4. Editor: CodeMirror 6 source integration and in-memory file tabs added; Android build verification, durable project storage, and Storage Access Framework import/export remain.
 5. Practice and quiz engines.
 6. Project workspace and file import/export.
 7. Dashboard, analytics, achievements and settings.
@@ -85,4 +85,4 @@ Never claim a feature, test, build, or APK is complete until it has actually bee
 ### Editor workspace update
 - Added an offline local WebView editor surface with line numbers, synchronized Kotlin state, and four-space Tab indentation.
 - The editor communicates changes through a narrow JavaScript interface and keeps Python execution in the existing Chaquopy runtime.
-- CodeMirror 6 integration, syntax highlighting, autocomplete, file tabs, and project file management remain pending; the current local editor is a lightweight foundation, not a CodeMirror implementation.
+- CodeMirror 6 is now integrated in the editor source and bundled by the Android CI workflow. File tabs currently live only in the editor session; persistent project storage and Android file import/export remain pending. The Android build and on-device behavior still require verification.
