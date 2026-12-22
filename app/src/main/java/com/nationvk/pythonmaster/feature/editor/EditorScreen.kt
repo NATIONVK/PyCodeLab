@@ -1,5 +1,7 @@
 package com.nationvk.pythonmaster.feature.editor
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,14 +17,66 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var fileMessage by remember { mutableStateOf<String?>(null) }
+
+    val importLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                runCatching {
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                            ?: error("Unable to open the selected file.")
+                    }
+                }.onSuccess {
+                    viewModel.updateCode(it)
+                    fileMessage = "File imported into the active editor."
+                }.onFailure {
+                    fileMessage = "Import failed: ${it.message ?: "unknown error"}"
+                }
+            }
+        }
+    }
+
+    val exportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/x-python")
+    ) { uri ->
+        if (uri != null) {
+            val code = state.sourceCode
+            scope.launch {
+                runCatching {
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(code) }
+                            ?: error("Unable to write to the selected location.")
+                    }
+                }.onSuccess {
+                    fileMessage = "Python file exported successfully."
+                }.onFailure {
+                    fileMessage = "Export failed: ${it.message ?: "unknown error"}"
+                }
+            }
+        }
+    }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -30,7 +84,17 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
     ) {
         Text("Python Workspace", style = MaterialTheme.typography.headlineMedium)
         Text("Embedded Python 3.12 • Offline execution", color = MaterialTheme.colorScheme.secondary)
-        Text("Local code editor • line numbers • Tab indentation", color = MaterialTheme.colorScheme.secondary)
+        Text("CodeMirror 6 • Python syntax • Autocomplete • Multiple open tabs", color = MaterialTheme.colorScheme.secondary)
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { importLauncher.launch(arrayOf("text/*", "application/octet-stream")) }) {
+                Text("Import .py")
+            }
+            Button(onClick = { exportLauncher.launch("main.py") }) {
+                Text("Export .py")
+            }
+        }
+        fileMessage?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
 
         EditorCodeEditor(
             sourceCode = state.sourceCode,
@@ -45,10 +109,8 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
             minLines = 2
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = viewModel::runCode, enabled = !state.isRunning) {
-                if (state.isRunning) CircularProgressIndicator() else Text("Run Python")
-            }
+        Button(onClick = viewModel::runCode, enabled = !state.isRunning) {
+            if (state.isRunning) CircularProgressIndicator() else Text("Run Python")
         }
 
         state.result?.let { result ->
