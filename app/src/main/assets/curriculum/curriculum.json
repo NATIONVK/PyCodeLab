@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "level-1",
+      "number": 1,
+      "title": {
+        "en": "Python Fundamentals",
+        "bn": "পাইথনের ভিত্তি"
+      },
+      "description": {
+        "en": "Start with syntax, values, variables and input/output.",
+        "bn": "Syntax, value, variable এবং input/output দিয়ে শুরু করুন।"
+      },
+      "lessons": [
+        {
+          "id": "l1-01",
+          "title": {
+            "en": "Meet Python",
+            "bn": "Python-এর পরিচয়"
+          },
+          "durationMinutes": 8,
+          "topic": "introduction",
+          "definition": {
+            "en": "Python is a high-level, general-purpose programming language known for readable syntax.",
+            "bn": "Python একটি high-level, general-purpose programming language, যার syntax সহজে পড়া ও বোঝা যায়।"
+          },
+          "explanation": {
+            "en": "A program is a set of instructions that a computer follows. Python lets us express instructions with relatively little syntax.",
+            "bn": "Program হলো কিছু নির্দেশনার সমষ্টি, যা computer অনুসরণ করে। Python-এ সহজ syntax দিয়ে নির্দেশনা লেখা যায়।"
+          },
+          "syntax": "print(\"Hello, Python!\")",
+          "example": "print(\"Hello, Python!\")\nprint(2 + 3)",
+          "expectedOutput": "Hello, Python!\n5",
+          "realWorld": {
+            "en": "Python is used in automation, data analysis, scientific computing, web backends and education.",
+            "bn": "Python automation, data analysis, scientific computing, web backend এবং শিক্ষাক্ষেত্রে ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Thinking Python is only for beginners. It is also used in production systems.",
+              "bn": "Python শুধু beginner-দের জন্য, এমন ভাবা ভুল। এটি production system-এও ব্যবহৃত হয়।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Write a program that prints your name.",
+              "bn": "আপনার নাম print করার একটি program লিখুন।"
+            },
+            "starterCode": "print(\"Your name\")",
+            "solution": "print(\"Joy\")"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which function displays text in Python?",
+              "bn": "Python-এ text দেখানোর জন্য কোন function?"
+            },
+            "options": [
+              {
+                "en": "show()",
+                "bn": "show()"
+              },
+              {
+                "en": "print()",
+                "bn": "print()"
+              },
+              {
+                "en": "writeLine()",
+                "bn": "writeLine()"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "print() writes values to standard output.",
+              "bn": "print() value-কে standard output-এ দেখায়।"
+            }
+          }
+        },
+        {
+          "id": "l1-02",
+          "title": {
+            "en": "Values and Data Types",
+            "bn": "Value ও Data Type"
+          },
+          "durationMinutes": 12,
+          "topic": "data-types",
+          "definition": {
+            "en": "A data type classifies the kind of value a program works with.",
+            "bn": "Data type একটি value কী ধরনের, তা নির্ধারণ করে।"
+          },
+          "explanation": {
+            "en": "Common built-in types include int for whole numbers, float for decimals, str for text and bool for True or False.",
+            "bn": "সাধারণ built-in type হলো পূর্ণসংখ্যার জন্য int, দশমিকের জন্য float, text-এর জন্য str এবং True/False-এর জন্য bool।"
+          },
+          "syntax": "type(value)",
+          "example": "age = 21\nheight = 1.72\nname = \"Joy\"\nis_student = True\nprint(type(age))\nprint(type(height))\nprint(type(name))\nprint(type(is_student))",
+          "expectedOutput": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
+          "realWorld": {
+            "en": "Appropriate types help validate, calculate and store information correctly.",
+            "bn": "সঠিক data type নির্বাচন করলে তথ্য যাচাই, হিসাব এবং সংরক্ষণ নির্ভুল হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Putting text inside quotes makes it a string, even if it looks like a number.",
+              "bn": "সংখ্যার মতো দেখালেও quotation-এর ভেতরে থাকলে সেটি string হয়।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create one integer, decimal, string and boolean variable. Print each value.",
+              "bn": "একটি integer, decimal, string ও boolean variable তৈরি করে print করুন।"
+            },
+            "starterCode": "# Write your code here",
+            "solution": "count = 10\nprice = 12.5\nname = \"Joy\"\nactive = True\nprint(count, price, name, active)"
+          },
+          "quiz": {
+            "question": {
+              "en": "What is the type of 3.14?",
+              "bn": "3.14-এর data type কী?"
+            },
+            "options": [
+              {
+                "en": "int",
+                "bn": "int"
+              },
+              {
+                "en": "float",
+                "bn": "float"
+              },
+              {
+                "en": "str",
+                "bn": "str"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "A decimal number is a float.",
+              "bn": "দশমিক সংখ্যার type হলো float।"
+            }
+          }
+        },
+        {
+          "id": "l1-03",
+          "title": {
+            "en": "Variables and Naming",
+            "bn": "Variable ও Naming"
+          },
+          "durationMinutes": 10,
+          "topic": "variables",
+          "definition": {
+            "en": "A variable is a name that refers to an object or value in a program.",
+            "bn": "Variable হলো program-এ কোনো object বা value-কে নির্দেশ করা একটি নাম।"
+          },
+          "explanation": {
+            "en": "Use = to assign a value. Names are case-sensitive and should describe their purpose.",
+            "bn": "Value assign করতে = ব্যবহার হয়। Variable name case-sensitive এবং অর্থবোধক হওয়া উচিত।"
+          },
+          "syntax": "variable_name = value",
+          "example": "student_name = \"Joy\"\nage = 21\nprint(student_name)\nprint(age)",
+          "expectedOutput": "Joy\n21",
+          "realWorld": {
+            "en": "Variables keep reusable information such as a user's name, score or account balance.",
+            "bn": "Variable-এ user name, score বা account balance-এর মতো তথ্য রাখা যায়।"
+          },
+          "mistakes": [
+            {
+              "en": "A name cannot begin with a digit and Python keywords cannot be variable names.",
+              "bn": "Variable name সংখ্যা দিয়ে শুরু হতে পারে না এবং Python keyword ব্যবহার করা যায় না।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Store your name and learning level in two variables, then print them.",
+              "bn": "দুটি variable-এ আপনার নাম ও learning level রেখে print করুন।"
+            },
+            "starterCode": "# Create two variables",
+            "solution": "name = \"Joy\"\nlevel = \"Beginner\"\nprint(name, level)"
+          },
+          "quiz": {
+            "question": {
+              "en": "Are name and Name the same variable?",
+              "bn": "name এবং Name কি একই variable?"
+            },
+            "options": [
+              {
+                "en": "Yes",
+                "bn": "হ্যাঁ"
+              },
+              {
+                "en": "No, Python is case-sensitive",
+                "bn": "না, Python case-sensitive"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "Uppercase and lowercase letters are treated differently.",
+              "bn": "বড় হাতের ও ছোট হাতের অক্ষর আলাদা হিসেবে গণ্য হয়।"
+            }
+          }
+        },
+        {
+          "id": "l1-04",
+          "title": {
+            "en": "Input and Output",
+            "bn": "Input ও Output"
+          },
+          "durationMinutes": 12,
+          "topic": "input-output",
+          "definition": {
+            "en": "Input receives data from a user; output presents information to the user.",
+            "bn": "Input user-এর কাছ থেকে data নেয় এবং output user-কে তথ্য দেখায়।"
+          },
+          "explanation": {
+            "en": "input() returns text (str). Convert it with int() or float() when numeric input is required.",
+            "bn": "input() text বা str return করে। সংখ্যার input প্রয়োজন হলে int() বা float() দিয়ে convert করতে হয়।"
+          },
+          "syntax": "value = input(\"Prompt: \")",
+          "example": "name = input(\"Enter your name: \")\nprint(\"Hello,\", name)",
+          "expectedOutput": "Enter your name: Joy\nHello, Joy",
+          "realWorld": {
+            "en": "Forms, command-line tools and interactive programs collect user input.",
+            "bn": "Form, command-line tool এবং interactive program-এ user input নেওয়া হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Forgetting that input() returns a string, so numeric calculations may require conversion.",
+              "bn": "input() string return করে, তাই numeric calculation-এর আগে conversion প্রয়োজন হতে পারে।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Ask for two whole numbers and print their sum.",
+              "bn": "দুটি পূর্ণসংখ্যা নিয়ে তাদের যোগফল print করুন।"
+            },
+            "starterCode": "a = int(input(\"First number: \"))\nb = int(input(\"Second number: \"))",
+            "solution": "a = int(input(\"First number: \"))\nb = int(input(\"Second number: \"))\nprint(a + b)"
+          },
+          "quiz": {
+            "question": {
+              "en": "What does input() return by default?",
+              "bn": "input() default হিসেবে কী return করে?"
+            },
+            "options": [
+              {
+                "en": "int",
+                "bn": "int"
+              },
+              {
+                "en": "str",
+                "bn": "str"
+              },
+              {
+                "en": "bool",
+                "bn": "bool"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "input() returns entered text as a string.",
+              "bn": "input() দেওয়া text-কে string হিসেবে return করে।"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "number": 2,
+      "title": {
+        "en": "Control Flow",
+        "bn": "Control Flow"
+      },
+      "description": {
+        "en": "Make decisions and repeat instructions with conditions and loops.",
+        "bn": "Condition ও loop দিয়ে সিদ্ধান্ত নিন এবং instruction পুনরাবৃত্তি করুন।"
+      },
+      "lessons": [
+        {
+          "id": "l2-01",
+          "title": {
+            "en": "Conditions: if, elif, else",
+            "bn": "Condition: if, elif, else"
+          },
+          "durationMinutes": 15,
+          "topic": "conditions",
+          "definition": {
+            "en": "Conditional statements execute code based on whether an expression is true or false.",
+            "bn": "Conditional statement কোনো expression True না False, তার ভিত্তিতে code চালায়।"
+          },
+          "explanation": {
+            "en": "Python uses indentation to define blocks. Use if for the first condition, elif for another and else as fallback.",
+            "bn": "Python block নির্ধারণে indentation ব্যবহার করে। প্রথম condition-এর জন্য if, বিকল্পের জন্য elif এবং অন্য সব ক্ষেত্রে else ব্যবহার হয়।"
+          },
+          "syntax": "if condition:\n    statement\nelse:\n    statement",
+          "example": "score = 76\nif score >= 80:\n    print(\"A+\")\nelif score >= 70:\n    print(\"A\")\nelse:\n    print(\"Keep practising\")",
+          "expectedOutput": "A",
+          "realWorld": {
+            "en": "Conditions are used for grading, access checks and business rules.",
+            "bn": "Grade নির্ধারণ, access check এবং business rule-এ condition ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Using = instead of == when comparing values.",
+              "bn": "Value compare করার সময় ==-এর বদলে = ব্যবহার করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Check whether a number is positive, negative or zero.",
+              "bn": "একটি সংখ্যা positive, negative নাকি zero তা নির্ধারণ করুন।"
+            },
+            "starterCode": "number = int(input(\"Number: \"))",
+            "solution": "number = int(input(\"Number: \"))\nif number > 0:\n    print(\"Positive\")\nelif number < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which keyword handles an alternative condition?",
+              "bn": "বিকল্প condition-এর জন্য কোন keyword?"
+            },
+            "options": [
+              {
+                "en": "elif",
+                "bn": "elif"
+              },
+              {
+                "en": "repeat",
+                "bn": "repeat"
+              },
+              {
+                "en": "case",
+                "bn": "case"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "elif means else if.",
+              "bn": "elif অর্থ else if।"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "number": 3,
+      "title": {
+        "en": "Data Structures",
+        "bn": "Data Structures"
+      },
+      "description": {
+        "en": "Work with lists, tuples, sets, dictionaries and strings.",
+        "bn": "List, tuple, set, dictionary এবং string নিয়ে কাজ করুন।"
+      },
+      "lessons": []
+    },
+    {
+      "id": "level-4",
+      "number": 4,
+      "title": {
+        "en": "Functions",
+        "bn": "Functions"
+      },
+      "description": {
+        "en": "Create reusable functions, parameters, return values and scope.",
+        "bn": "Reusable function, parameter, return value এবং scope শিখুন।"
+      },
+      "lessons": []
+    },
+    {
+      "id": "level-5",
+      "number": 5,
+      "title": {
+        "en": "Object-Oriented Python",
+        "bn": "Object-Oriented Python"
+      },
+      "description": {
+        "en": "Understand classes, objects, inheritance and encapsulation.",
+        "bn": "Class, object, inheritance এবং encapsulation বুঝুন।"
+      },
+      "lessons": []
+    },
+    {
+      "id": "level-6",
+      "number": 6,
+      "title": {
+        "en": "Advanced Python",
+        "bn": "Advanced Python"
+      },
+      "description": {
+        "en": "Explore exceptions, modules, files, iterators and decorators.",
+        "bn": "Exception, module, file, iterator এবং decorator শিখুন।"
+      },
+      "lessons": []
+    },
+    {
+      "id": "level-7",
+      "number": 7,
+      "title": {
+        "en": "Python Libraries",
+        "bn": "Python Libraries"
+      },
+      "description": {
+        "en": "Start working with useful standard and third-party libraries.",
+        "bn": "গুরুত্বপূর্ণ standard ও third-party library ব্যবহার শিখুন।"
+      },
+      "lessons": []
+    },
+    {
+      "id": "level-8",
+      "number": 8,
+      "title": {
+        "en": "Practical Projects",
+        "bn": "বাস্তব Project"
+      },
+      "description": {
+        "en": "Apply your skills in guided, portfolio-ready projects.",
+        "bn": "Guided project তৈরি করে শেখা দক্ষতা বাস্তবে প্রয়োগ করুন।"
+      },
+      "lessons": []
+    }
+  ]
+}
