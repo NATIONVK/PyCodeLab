@@ -8,10 +8,15 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun LearnScreen() {
     val context = LocalContext.current
+    val progressViewModel: LearningProgressViewModel = hiltViewModel()
+    val completed by progressViewModel.completedLessons.collectAsStateWithLifecycle()
+    val completedIds = remember(completed) { completed.map { it.lessonId }.toSet() }
     val levels = remember { runCatching { CurriculumRepository(context).loadLevels() }.getOrDefault(emptyList()) }
     var bangla by remember { mutableStateOf(true) }
     var selected by remember { mutableStateOf<Lesson?>(null) }
@@ -33,6 +38,12 @@ fun LearnScreen() {
             item { LessonSection("Syntax", lesson.syntax, true) }
             item { LessonSection(if (bangla) "উদাহরণ" else "Example", lesson.example, true) }
             item { LessonSection("Expected output", lesson.expectedOutput, true) }
+            item {
+                val isCompleted = lesson.id in completedIds
+                Button(onClick = { progressViewModel.markCompleted(lesson.id, answer == lesson.quiz.correctIndex) }, modifier = Modifier.fillMaxWidth(), enabled = !isCompleted) {
+                    Text(if (isCompleted) { if (bangla) "পাঠ সম্পন্ন হয়েছে ✓" else "Lesson completed ✓" } else { if (bangla) "পাঠ সম্পন্ন হিসেবে চিহ্নিত করুন" else "Mark lesson complete" })
+                }
+            }
             item { LessonSection(if (bangla) "বাস্তব প্রয়োগ" else "Real-world use", lesson.realWorld.text(bangla)) }
             item { LessonSection(if (bangla) "সাধারণ ভুল" else "Common mistakes", lesson.mistakes.joinToString("\n") { "• " + it.text(bangla) }) }
             item {
@@ -79,7 +90,7 @@ fun LearnScreen() {
                             Text(if (bangla) "এই level-এর lesson পরবর্তী update-এ যুক্ত হবে।" else "Lessons planned for a later content update.")
                         } else level.lessons.forEach { lesson ->
                             OutlinedButton(onClick = { selected = lesson }, modifier = Modifier.fillMaxWidth()) {
-                                Text(lesson.title.text(bangla) + " · " + lesson.durationMinutes + " min")
+                                Text((if (lesson.id in completedIds) "✓  " else "") + lesson.title.text(bangla) + " · " + lesson.durationMinutes + " min")
                             }
                         }
                     }
