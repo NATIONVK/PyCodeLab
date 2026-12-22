@@ -9,6 +9,9 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.nationvk.pythonmaster.feature.learn.CurriculumRepository
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -17,6 +20,8 @@ import com.nationvk.pythonmaster.feature.learn.LearningProgressViewModel
 
 @Composable
 fun DashboardScreen() {
+    val context = LocalContext.current
+    val lessonTitles = remember { runCatching { CurriculumRepository(context).loadLevels().flatMap { it.lessons }.associate { it.id to it.title.bn } }.getOrDefault(emptyMap()) }
     val progressViewModel: LearningProgressViewModel = hiltViewModel()
     val completedCount = progressViewModel.completedCount.collectAsStateWithLifecycle()
     val completed = progressViewModel.completedLessons.collectAsStateWithLifecycle()
@@ -39,7 +44,7 @@ fun DashboardScreen() {
             completed.value.take(5).forEach { item ->
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                     Column(Modifier.padding(14.dp)) {
-                        Text(item.lessonId, style = MaterialTheme.typography.titleMedium)
+                        Text(lessonTitles[item.lessonId] ?: item.lessonId, style = MaterialTheme.typography.titleMedium)
                         Text(if (item.quizCorrect) "Quiz answered correctly" else "Lesson marked complete")
                     }
                 }
