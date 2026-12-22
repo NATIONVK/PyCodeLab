@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101018;color:#e8e7f2;font-family:monospace}
-.workspace{display:flex;flex-direction:column;height:100%}.toolbar{display:flex;gap:6px;padding:7px 9px;background:#191927;border-bottom:1px solid #29283a;flex-wrap:wrap}.toolbar button{border:1px solid #39364f;border-radius:6px;background:#242238;color:#dcd8f4;padding:6px 10px;font:12px monospace}.toolbar button:active{background:#393052}.editor{display:flex;flex:1;min-height:0;overflow:hidden;background:#101018}.gutter{padding:14px 10px;color:#77758b;text-align:right;line-height:1.55;user-select:none;background:#151520;min-width:42px;white-space:pre}
-textarea{flex:1;resize:none;border:0;outline:0;padding:14px 12px;background:transparent;color:#e8e7f2;font:14px/1.55 monospace;tab-size:4;white-space:pre;overflow:auto}
+.workspace{display:flex;flex-direction:column;height:100%}.toolbar{display:flex;gap:6px;padding:7px 9px;background:#191927;border-bottom:1px solid #29283a;flex-wrap:wrap}.toolbar button{border:1px solid #39364f;border-radius:6px;background:#242238;color:#dcd8f4;padding:6px 10px;font:12px monospace}.toolbar button:active{background:#393052}
+#code-editor{flex:1;min-height:0;overflow:auto;font-size:14px}#code-editor .cm-editor{height:100%;background:#101018}#code-editor .cm-scroller{overflow:auto;font-family:monospace;line-height:1.55}#code-editor .cm-gutters{background:#151520;border-right:1px solid #29283a;color:#77758b}#code-editor .cm-activeLineGutter{background:#242238}
 .status{padding:5px 10px;background:#191927;border-top:1px solid #29283a;color:#aaa6c2;font:11px monospace}
 </style>
 </head>
@@ -15,29 +15,21 @@ textarea{flex:1;resize:none;border:0;outline:0;padding:14px 12px;background:tran
 <div class="toolbar" role="toolbar" aria-label="Editor actions">
 <button type="button" id="undo">Undo</button><button type="button" id="redo">Redo</button><button type="button" id="selectAll">Select all</button><button type="button" id="clear">Clear</button>
 </div>
-<div class="editor"><div id="gutter" class="gutter" aria-hidden="true">1</div><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python source code">print("Hello, Python Master!")</textarea></div>
+<div id="code-editor" aria-label="Python source editor"></div>
 <div id="status" class="status" aria-live="polite">Ln 1, Col 1</div>
 </div>
+<script src="./codemirror.js"></script>
 <script>
-const source=document.getElementById('source'),gutter=document.getElementById('gutter'),status=document.getElementById('status');
-function notify(){if(window.EditorBridge)EditorBridge.onCodeChanged(source.value)}
-function updateLines(){const count=source.value.split('\\n').length;gutter.textContent=Array.from({length:count},(_,i)=>i+1).join('\\n')}
-function updateStatus(){const before=source.value.slice(0,source.selectionStart),lines=before.split('\\n');status.textContent='Ln '+lines.length+', Col '+(lines[lines.length-1].length+1);updateLines()}
-source.addEventListener('input',()=>{updateStatus();notify()});
-source.addEventListener('click',updateStatus);source.addEventListener('keyup',updateStatus);
-source.addEventListener('scroll',()=>{gutter.scrollTop=source.scrollTop});
-source.addEventListener('keydown',e=>{
- if(e.key==='Tab'){e.preventDefault();const a=source.selectionStart,b=source.selectionEnd;source.setRangeText('    ',a,b,'end');source.dispatchEvent(new Event('input'));return}
- if(e.key==='Enter'){const start=source.selectionStart,line=source.value.slice(0,start).split('\\n').pop();const indent=(line.match(/^\\s*/)||[''])[0]+(/:\\s*$/.test(line)?'    ':'');e.preventDefault();source.setRangeText('\\n'+indent,start,source.selectionEnd,'end');source.dispatchEvent(new Event('input'));return}
- const pairs={'(':')','[':']','{':'}','"':'"',"'" :"'"};
- if(pairs[e.key]&&source.selectionStart===source.selectionEnd){const pos=source.selectionStart;source.setRangeText(e.key+pairs[e.key],pos,pos,'end');source.setSelectionRange(pos+1,pos+1);e.preventDefault();source.dispatchEvent(new Event('input'))}
+window.addEventListener('load',()=>{
+ const editor=window.PythonMasterEditor;
+ if(!editor){document.getElementById('status').textContent='Editor bundle unavailable';return}
+ editor.init('print("Hello, Python Master!")');
+ window.setEditorValue=editor.setEditorValue;
+ document.getElementById('undo').addEventListener('click',()=>editor.undo());
+ document.getElementById('redo').addEventListener('click',()=>editor.redo());
+ document.getElementById('selectAll').addEventListener('click',()=>editor.selectAll());
+ document.getElementById('clear').addEventListener('click',()=>editor.clear());
 });
-document.getElementById('undo').addEventListener('click',()=>{source.focus();document.execCommand('undo');updateStatus();notify()});
-document.getElementById('redo').addEventListener('click',()=>{source.focus();document.execCommand('redo');updateStatus();notify()});
-document.getElementById('selectAll').addEventListener('click',()=>{source.focus();source.select();updateStatus()});
-document.getElementById('clear').addEventListener('click',()=>{source.focus();source.value='';source.dispatchEvent(new Event('input'))});
-function setEditorValue(value){if(source.value!==value){source.value=value;updateStatus()}}
-updateStatus();
 </script>
 </body>
 </html>
