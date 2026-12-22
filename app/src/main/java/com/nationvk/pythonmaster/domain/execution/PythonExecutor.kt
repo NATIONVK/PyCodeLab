@@ -7,4 +7,10 @@ interface PythonExecutor {
         sourceCode: String,
         standardInput: String = ""
     ): ExecutionResult
+
+    suspend fun executeProject(
+        sourceCode: String,
+        standardInput: String,
+        projectFiles: Map<String, String>
+    ): ExecutionResult = execute(sourceCode, standardInput)
 }
