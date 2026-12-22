@@ -3,19 +3,23 @@
 ## Unreleased
 
 ### Added
-- Initial native Android project foundation.
-- Kotlin DSL Gradle configuration and version catalog.
-- Jetpack Compose Material 3 cosmic theme with dark and light palettes.
-- Five primary navigation destinations: Home, Learn, Practice, Code, Profile.
-- Initial screen shells with explicit development status.
-- Project README and implementation roadmap.
+- Native Android Kotlin and Jetpack Compose foundation.
+- Material 3 cosmic dark and light color schemes.
+- Five primary navigation destinations.
+- Hilt dependency injection.
+- Initial Room profile entity, DAO and database.
+- DataStore preferences for language, theme and daily goal.
+- Chaquopy 17.2.0 with embedded Python 3.12.
+- Python execution abstraction and singleton runtime implementation.
+- Serialized execution requests on an IO dispatcher.
+- Standard input, stdout, stderr and traceback capture.
+- Captured-output size limit.
+- Temporary Compose code editor surface connected to the interpreter.
+- Initial runtime result model tests.
+- GitHub Actions debug-build workflow.
 
-### Not yet implemented
-- Chaquopy Python execution.
-- Room entities, DAOs, and migrations.
-- DataStore preferences.
-- Full lesson content and lesson completion.
-- CodeMirror editor and WebView bridge.
-- Coding exercise evaluation and quiz engine.
-- Project file management, analytics, and achievements.
-- Verified Android build and APK.
+### Limitations
+- Android build and on-device Python execution are awaiting CI/device verification.
+- The temporary Compose editor will be replaced by CodeMirror 6 in Phase 4.
+- Arbitrary Python execution is not sandboxed and cannot yet be safely interrupted.
+- Full lesson curriculum, assessment engines, projects and analytics remain pending.
