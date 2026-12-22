@@ -75,5 +75,6 @@ window.PythonMasterEditor = {
     view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: "" } });
     view.focus();
   },
+  getValue: () => view ? view.state.doc.toString() : "",
   focus: () => view && view.focus()
 };
