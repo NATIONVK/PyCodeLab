@@ -27,6 +27,7 @@ Implemented:
 - CodeMirror 6 editor source with Python syntax highlighting, autocomplete, bracket matching, line numbers, undo/redo and a local WebView bridge.
 - Session-only multi-file editor tabs with create, rename and close actions.
 - Android Storage Access Framework import and export actions for Python source files (active editor content).
+- App-private persistent project folders with project creation, project listing, opening, and explicit save of `main.py`.
 
 Not yet verified:
 - A completed Android Gradle build (CI verification in progress).
@@ -73,9 +74,9 @@ Third-party Python packages will be evaluated individually for Android wheel ava
 1. Foundation: Android project, theme, navigation, DI and persistence.
 2. Python runtime: Chaquopy bridge and real execution tests.
 3. Learning engine: structured bilingual curriculum foundation added; persistent lesson completion tracking and DAO instrumentation tests have been added; device execution and broader analytics remain.
-4. Editor: CodeMirror 6 source integration, session-only file tabs, and SAF import/export for the active editor document added; persistent multi-file project storage and build/device verification remain.
+4. Editor: CodeMirror 6 source integration, session-only file tabs, SAF import/export, and app-private project folders with persistent `main.py` save/open added; persistent multi-file tabs and build/device verification remain.
 5. Practice and quiz engines.
-6. Durable project workspace, file restoration and multi-file import/export.
+6. Durable multi-file project workspace, tab restoration, and project-wide import/export.
 7. Dashboard, analytics, achievements and settings.
 8. QA and release packaging.
 
