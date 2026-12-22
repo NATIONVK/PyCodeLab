@@ -22,6 +22,7 @@ Implemented:
 - Bangla / English lesson-content switching.
 - Room-backed lesson completion records with a version 1 to 2 database migration.
 - Dashboard counters and recent-completion records sourced from the local database.
+- Android instrumentation tests for Room lesson persistence and duplicate completion updates.
 
 Not yet verified:
 - A completed Android Gradle build (CI verification in progress).
@@ -67,7 +68,7 @@ Third-party Python packages will be evaluated individually for Android wheel ava
 
 1. Foundation: Android project, theme, navigation, DI and persistence.
 2. Python runtime: Chaquopy bridge and real execution tests.
-3. Learning engine: structured bilingual curriculum foundation added; persistent lesson completion tracking is now implemented; richer analytics and achievement rules remain.
+3. Learning engine: structured bilingual curriculum foundation added; persistent lesson completion tracking and DAO instrumentation tests have been added; device execution and broader analytics remain.
 4. Editor: local CodeMirror assets, WebView bridge and console.
 5. Practice and quiz engines.
 6. Project workspace and file import/export.
