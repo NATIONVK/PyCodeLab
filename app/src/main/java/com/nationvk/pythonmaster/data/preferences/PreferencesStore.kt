@@ -1,0 +1,52 @@
+package com.nationvk.pythonmaster.data.preferences
+
+import android.content.Context
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
+
+private val Context.pythonMasterDataStore by preferencesDataStore(name = "python_master_preferences")
+
+data class AppPreferences(
+    val language: String = "en",
+    val theme: String = "system",
+    val dailyGoalMinutes: Int = 30
+)
+
+@Singleton
+class PreferencesStore @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
+    private object Keys {
+        val LANGUAGE = stringPreferencesKey("language")
+        val THEME = stringPreferencesKey("theme")
+        val DAILY_GOAL = intPreferencesKey("daily_goal_minutes")
+    }
+
+    val preferences: Flow<AppPreferences> = context.pythonMasterDataStore.data.map { values ->
+        AppPreferences(
+            language = values[Keys.LANGUAGE] ?: "en",
+            theme = values[Keys.THEME] ?: "system",
+            dailyGoalMinutes = values[Keys.DAILY_GOAL] ?: 30
+        )
+    }
+
+    suspend fun setLanguage(language: String) {
+        context.pythonMasterDataStore.edit { it[Keys.LANGUAGE] = language }
+    }
+
+    suspend fun setTheme(theme: String) {
+        context.pythonMasterDataStore.edit { it[Keys.THEME] = theme }
+    }
+
+    suspend fun setDailyGoal(minutes: Int) {
+        require(minutes in setOf(15, 30, 45, 60))
+        context.pythonMasterDataStore.edit { it[Keys.DAILY_GOAL] = minutes }
+    }
+}
