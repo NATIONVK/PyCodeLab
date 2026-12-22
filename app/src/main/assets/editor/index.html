@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101018;color:#e8e7f2;font-family:monospace}
+.editor{display:flex;height:100%;overflow:hidden;background:#101018}.gutter{padding:14px 10px;color:#77758b;text-align:right;line-height:1.55;user-select:none;background:#151520;min-width:42px;white-space:pre}
+textarea{flex:1;resize:none;border:0;outline:0;padding:14px 12px;background:transparent;color:#e8e7f2;font:14px/1.55 monospace;tab-size:4;white-space:pre;overflow:auto}
+</style>
+</head>
+<body>
+<div class="editor"><div id="gutter" class="gutter">1</div><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">print("Hello, Python Master!")</textarea></div>
+<script>
+const source=document.getElementById('source'),gutter=document.getElementById('gutter');
+function updateLines(){const count=source.value.split('\n').length;gutter.textContent=Array.from({length:count},(_,i)=>i+1).join('\n')}
+source.addEventListener('input',()=>{updateLines();if(window.EditorBridge)EditorBridge.onCodeChanged(source.value)});
+source.addEventListener('scroll',()=>{gutter.scrollTop=source.scrollTop});
+source.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const a=source.selectionStart,b=source.selectionEnd;source.setRangeText('    ',a,b,'end');source.dispatchEvent(new Event('input'))}});
+function setEditorValue(value){if(source.value!==value){source.value=value;updateLines()}}
+updateLines();
+</script>
+</body>
+</html>
