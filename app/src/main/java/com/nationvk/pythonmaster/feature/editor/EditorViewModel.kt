@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-data class EditorUiState(
+    val sourceCode: String = "name = input(\"What is your name? \")\nprint(f\"Hello, {name}!\")",
     val sourceCode: String = "name = input(\"What is your name? \\")\nprint(f\"Hello, {name}!\")",
     val standardInput: String = "Python Master",
     val isRunning: Boolean = false,
