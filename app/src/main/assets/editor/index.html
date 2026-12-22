@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101018;color:#e8e7f2;font-family:monospace}
-.editor{display:flex;height:100%;overflow:hidden;background:#101018}.gutter{padding:14px 10px;color:#77758b;text-align:right;line-height:1.55;user-select:none;background:#151520;min-width:42px;white-space:pre}
+.workspace{display:flex;flex-direction:column;height:100%}.toolbar{display:flex;gap:6px;padding:7px 9px;background:#191927;border-bottom:1px solid #29283a}.toolbar button{border:1px solid #39364f;border-radius:6px;background:#242238;color:#dcd8f4;padding:6px 10px;font:12px monospace}.toolbar button:active{background:#393052}.editor{display:flex;flex:1;min-height:0;height:100%;overflow:hidden;background:#101018}.gutter{padding:14px 10px;color:#77758b;text-align:right;line-height:1.55;user-select:none;background:#151520;min-width:42px;white-space:pre}
 textarea{flex:1;resize:none;border:0;outline:0;padding:14px 12px;background:transparent;color:#e8e7f2;font:14px/1.55 monospace;tab-size:4;white-space:pre;overflow:auto}
 </style>
 </head>
 <body>
-<div class="editor"><div id="gutter" class="gutter">1</div><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">print("Hello, Python Master!")</textarea></div>
+<div class="workspace"><div class="toolbar"><button type="button" id="undo">Undo</button><button type="button" id="redo">Redo</button><button type="button" id="selectAll">Select all</button><button type="button" id="clear">Clear</button></div><div class="editor"><div id="gutter" class="gutter">1</div><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">print("Hello, Python Master!")</textarea></div>
 <script>
 const source=document.getElementById('source'),gutter=document.getElementById('gutter');
 function updateLines(){const count=source.value.split('\n').length;gutter.textContent=Array.from({length:count},(_,i)=>i+1).join('\n')}
