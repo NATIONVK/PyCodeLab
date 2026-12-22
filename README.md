@@ -23,6 +23,8 @@ Implemented:
 - Room-backed lesson completion records with a version 1 to 2 database migration.
 - Dashboard counters and recent-completion records sourced from the local database.
 - Android instrumentation tests for Room lesson persistence and duplicate completion updates.
+- Room-backed quiz attempt history with attempt and correct-answer counters, plus a version 2 to 3 migration.
+- A local WebView editor toolbar with undo, redo, select-all and clear controls.
 
 Not yet verified:
 - A completed Android Gradle build (CI verification in progress).
