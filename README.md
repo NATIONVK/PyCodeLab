@@ -24,7 +24,9 @@ Implemented:
 - Dashboard counters and recent-completion records sourced from the local database.
 - Android instrumentation tests for Room lesson persistence and duplicate completion updates.
 - Room-backed quiz attempt history with attempt and correct-answer counters, plus a version 2 to 3 migration.
-- Functional local editor controls: undo, redo, select-all and clear, plus automatic indentation, bracket pairing and cursor position.
+- CodeMirror 6 editor source with Python syntax highlighting, autocomplete, bracket matching, line numbers, undo/redo and a local WebView bridge.
+- Session-only multi-file editor tabs with create, rename and close actions.
+- Android Storage Access Framework import and export actions for Python source files (active editor content).
 
 Not yet verified:
 - A completed Android Gradle build (CI verification in progress).
@@ -39,7 +41,7 @@ Not yet verified:
 - Room + SQLite and DataStore
 - Hilt dependency injection
 - Chaquopy 17.2.0 / Python 3.12
-- CodeMirror 6 in a local Android WebView (planned Phase 4)
+- CodeMirror 6 bundled into a local Android WebView
 
 ## Build
 
@@ -49,7 +51,7 @@ Open this repository in Android Studio with JDK 17 and allow Gradle to sync. The
 ./gradlew :app:assembleDebug
 ```
 
-GitHub Actions runs the debug build on pushes. The Gradle wrapper will be committed after the CI configuration is validated. No release APK is currently claimed.
+GitHub Actions runs the debug build on pushes. No release APK or successful build is currently claimed until the latest workflow completes.
 
 ## Supported runtime ABIs
 
@@ -71,9 +73,9 @@ Third-party Python packages will be evaluated individually for Android wheel ava
 1. Foundation: Android project, theme, navigation, DI and persistence.
 2. Python runtime: Chaquopy bridge and real execution tests.
 3. Learning engine: structured bilingual curriculum foundation added; persistent lesson completion tracking and DAO instrumentation tests have been added; device execution and broader analytics remain.
-4. Editor: CodeMirror 6 source integration and in-memory file tabs added; Android build verification, durable project storage, and Storage Access Framework import/export remain.
+4. Editor: CodeMirror 6 source integration, session-only file tabs, and SAF import/export for the active editor document added; persistent multi-file project storage and build/device verification remain.
 5. Practice and quiz engines.
-6. Project workspace and file import/export.
+6. Durable project workspace, file restoration and multi-file import/export.
 7. Dashboard, analytics, achievements and settings.
 8. QA and release packaging.
 
