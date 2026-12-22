@@ -1,19 +1,100 @@
 package com.nationvk.pythonmaster.feature.learn
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun LearnScreen() {
-    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Learn Python", style = MaterialTheme.typography.headlineMedium)
-        Text("The structured bilingual curriculum and lesson engine will be added in Phase 3.")
+    val context = LocalContext.current
+    val levels = remember { runCatching { CurriculumRepository(context).loadLevels() }.getOrDefault(emptyList()) }
+    var bangla by remember { mutableStateOf(true) }
+    var selected by remember { mutableStateOf<Lesson?>(null) }
+    var showSolution by remember { mutableStateOf(false) }
+    var answer by remember { mutableStateOf<Int?>(null) }
+
+    if (selected != null) {
+        val lesson = selected!!
+        LazyColumn(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                OutlinedButton(onClick = { selected = null; showSolution = false; answer = null }) {
+                    Text(if (bangla) "← পাঠসমূহ" else "← Lessons")
+                }
+                Text(lesson.title.text(bangla), style = MaterialTheme.typography.headlineMedium)
+                Text(lesson.durationMinutes.toString() + " min • " + lesson.topic)
+            }
+            item { LessonSection(if (bangla) "সংজ্ঞা" else "Definition", lesson.definition.text(bangla)) }
+            item { LessonSection(if (bangla) "সহজ ব্যাখ্যা" else "Explanation", lesson.explanation.text(bangla)) }
+            item { LessonSection("Syntax", lesson.syntax, true) }
+            item { LessonSection(if (bangla) "উদাহরণ" else "Example", lesson.example, true) }
+            item { LessonSection("Expected output", lesson.expectedOutput, true) }
+            item { LessonSection(if (bangla) "বাস্তব প্রয়োগ" else "Real-world use", lesson.realWorld.text(bangla)) }
+            item { LessonSection(if (bangla) "সাধারণ ভুল" else "Common mistakes", lesson.mistakes.joinToString("\n") { "• " + it.text(bangla) }) }
+            item {
+                LessonSection(if (bangla) "অনুশীলন" else "Exercise", lesson.exercise.prompt.text(bangla))
+                LessonSection("Starter code", lesson.exercise.starterCode, true)
+                OutlinedButton(onClick = { showSolution = !showSolution }) { Text(if (showSolution) "Hide solution" else "Show solution") }
+                if (showSolution) LessonSection("Solution", lesson.exercise.solution, true)
+            }
+            item {
+                LessonSection("Quick check", lesson.quiz.question.text(bangla))
+                lesson.quiz.options.forEachIndexed { index, option ->
+                    OutlinedButton(onClick = { answer = index }, modifier = Modifier.fillMaxWidth()) {
+                        Text((if (answer == index) "◉  " else "○  ") + option.text(bangla))
+                    }
+                }
+                if (answer != null) {
+                    val correct = answer == lesson.quiz.correctIndex
+                    Text(if (correct) "Correct! ✓" else "Not quite. Try again.",
+                        color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+                    if (correct) Text(lesson.quiz.explanation.text(bangla))
+                }
+            }
+        }
+    } else {
+        LazyColumn(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Column {
+                        Text("LEARN PYTHON", color = MaterialTheme.colorScheme.secondary)
+                        Text(if (bangla) "শেখার যাত্রা শুরু করুন" else "Your learning path", style = MaterialTheme.typography.headlineSmall)
+                    }
+                    OutlinedButton(onClick = { bangla = !bangla }) { Text(if (bangla) "বাংলা" else "English") }
+                }
+                Text(if (bangla) "৮টি ধাপে Python শিখুন, শূন্য থেকে বাস্তব project পর্যন্ত।" else "Eight learning stages, from zero to practical projects.")
+            }
+            if (levels.isEmpty()) item { Text("Curriculum could not be loaded.") }
+            items(levels, key = { it.id }) { level ->
+                Card {
+                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("LEVEL " + level.number, color = MaterialTheme.colorScheme.secondary)
+                        Text(level.title.text(bangla), style = MaterialTheme.typography.titleLarge)
+                        Text(level.description.text(bangla))
+                        if (level.lessons.isEmpty()) {
+                            Text(if (bangla) "এই level-এর lesson পরবর্তী update-এ যুক্ত হবে।" else "Lessons planned for a later content update.")
+                        } else level.lessons.forEach { lesson ->
+                            OutlinedButton(onClick = { selected = lesson }, modifier = Modifier.fillMaxWidth()) {
+                                Text(lesson.title.text(bangla) + " · " + lesson.durationMinutes + " min")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LessonSection(title: String, body: String, code: Boolean = false) {
+    Card(colors = CardDefaults.cardColors(containerColor = if (code) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(body, style = if (code) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge)
+        }
     }
 }
