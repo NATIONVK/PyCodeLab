@@ -2011,12 +2011,12 @@
           "example": "class Dog:\n    def speak(self):\n        return \"Bark\"\nclass Cat:\n    def speak(self):\n        return \"Meow\"\nfor animal in (Dog(), Cat()):\n    print(animal.speak())",
           "expectedOutput": "Bark\nMeow",
           "realWorld": {
-            "en": "Encapsulation protects application invariants; polymorphism lets code work with compatible object types.",
-            "bn": "Encapsulation application-এর নিয়ম রক্ষা করে; polymorphism compatible object type নিয়ে একই code চালাতে সাহায্য করে।"
+            "en": "Encapsulation protects application rules in accounts and inventory; polymorphism lets code work with compatible object types.",
+            "bn": "Account ও inventory-এর নিয়ম রক্ষা করতে encapsulation সাহায্য করে; polymorphism compatible object type নিয়ে একই code চালাতে সাহায্য করে।"
           },
           "mistakes": [
             {
-              "en": "Assuming underscore makes an attribute inaccessible.",
+              "en": "Assuming an underscore makes an attribute inaccessible.",
               "bn": "Underscore দিলে attribute access করা যায় না ভাবা।"
             },
             {
@@ -2038,34 +2038,28 @@
           },
           "quiz": {
             "question": {
-              "en": "1",
-              "bn": "6"
+              "en": "What does polymorphism allow?",
+              "bn": "Polymorphism কী করতে দেয়?"
             },
             "options": [
               {
-                "en": "W",
-                "bn": "h"
+                "en": "Different objects respond to a common operation in their own way.",
+                "bn": "ভিন্ন object একই operation-এর নিজস্ব response দিতে পারে।"
               },
               {
-                "en": "P",
-                "bn": "o"
+                "en": "All objects must have identical data.",
+                "bn": "সব object-এর data এক হতে হবে।"
+              },
+              {
+                "en": "A class can have only one method.",
+                "bn": "এক class-এ একটি method থাকতে পারে।"
               }
             ],
-            "correctIndex": [
-              [
-                "Different objects respond to a common operation in their own way.",
-                "ভিন্ন object একই operation-এর নিজস্ব response দিতে পারে।"
-              ],
-              [
-                "All objects must have identical data.",
-                "সব object-এর data এক হতে হবে।"
-              ],
-              [
-                "A class can have only one method.",
-                "এক class-এ একটি method থাকতে পারে।"
-              ]
-            ],
-            "explanation": {}
+            "correctIndex": 0,
+            "explanation": {
+              "en": "Polymorphism lets code call a common operation on different types and receive type-specific behaviour.",
+              "bn": "Polymorphism ভিন্ন type-এর object-এ common operation call করে type-specific behaviour দেয়।"
+            }
           },
           "keyPoints": [
             {
