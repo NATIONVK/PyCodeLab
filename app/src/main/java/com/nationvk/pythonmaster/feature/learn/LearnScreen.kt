@@ -29,6 +29,9 @@ fun LearnScreen() {
     var selected by remember { mutableStateOf<Lesson?>(null) }
     var showSolution by remember { mutableStateOf(false) }
     var answer by remember { mutableStateOf<Int?>(null) }
+    val allLessons = remember(levels) { levels.flatMap { it.lessons } }
+    val selectedIndex = remember(selected, allLessons) { allLessons.indexOfFirst { it.id == selected?.id } }
+    val nextLesson = allLessons.getOrNull(selectedIndex + 1)
 
     if (selected != null) {
         val lesson = selected!!
@@ -79,6 +82,27 @@ fun LearnScreen() {
                     Text(if (correct) "Correct! ✓" else "Not quite. Try again.",
                         color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                     if (correct) Text(lesson.quiz.explanation.text(bangla))
+                }
+            }
+            item {
+                if (nextLesson != null) {
+                    Button(
+                        onClick = {
+                            selected = nextLesson
+                            showSolution = false
+                            answer = null
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (bangla) "পরবর্তী পাঠ  →" else "Next lesson  →")
+                    }
+                } else {
+                    OutlinedButton(
+                        onClick = { selected = null; showSolution = false; answer = null },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (bangla) "সব পাঠের তালিকায় ফিরুন" else "Back to all lessons")
+                    }
                 }
             }
         }
