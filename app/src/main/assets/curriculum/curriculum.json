@@ -805,7 +805,364 @@
         "en": "Work with lists, tuples, sets, dictionaries and strings.",
         "bn": "List, tuple, set, dictionary এবং string নিয়ে কাজ করুন।"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "l3-01",
+          "title": {
+            "en": "Lists",
+            "bn": "List"
+          },
+          "durationMinutes": 18,
+          "topic": "list",
+          "definition": {
+            "en": "A list is an ordered, mutable collection that can store multiple values.",
+            "bn": "List হলো ordered ও mutable collection, যেখানে একাধিক value রাখা যায়।"
+          },
+          "explanation": {
+            "en": "Lists use square brackets. Items can be accessed by zero-based index, changed, added or removed. A list can contain values of different types.",
+            "bn": "List-এ square bracket ব্যবহার হয়। Zero-based index দিয়ে item access করা যায় এবং item পরিবর্তন, যোগ বা বাদ দেওয়া যায়। একই list-এ বিভিন্ন type-এর value থাকতে পারে।"
+          },
+          "syntax": "items = [10, 20, 30]\nitems[0]\nitems.append(40)",
+          "example": "fruits = [\"apple\", \"banana\", \"mango\"]\nfruits.append(\"orange\")\nprint(fruits)\nprint(fruits[1])",
+          "expectedOutput": "['apple', 'banana', 'mango', 'orange']\nbanana",
+          "realWorld": {
+            "en": "Lists are useful for storing collections such as marks, names, transactions and sensor readings.",
+            "bn": "নম্বর, নাম, লেনদেন ও sensor reading-এর মতো একাধিক data একসঙ্গে রাখতে list ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Indexing starts at zero.",
+              "bn": "Index শূন্য থেকে শুরু হয়।"
+            },
+            {
+              "en": "Accessing an index outside the list raises IndexError.",
+              "bn": "List-এর বাইরে index access করলে IndexError হয়।"
+            },
+            {
+              "en": "append() adds one item at the end.",
+              "bn": "append() শেষে একটি item যোগ করে।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a list of five numbers and print its first and last items.",
+              "bn": "পাঁচটি সংখ্যার list তৈরি করে প্রথম ও শেষ item print করুন।"
+            },
+            "starterCode": "numbers = [4, 8, 12, 16, 20]",
+            "solution": "numbers = [4, 8, 12, 16, 20]\nprint(numbers[0])\nprint(numbers[-1])"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which method adds an item to the end of a list?",
+              "bn": "List-এর শেষে item যোগ করে কোন method?"
+            },
+            "options": [
+              {
+                "en": "add()",
+                "bn": "add()"
+              },
+              {
+                "en": "append()",
+                "bn": "append()"
+              },
+              {
+                "en": "push()",
+                "bn": "push()"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "append() adds an item at the end of a list.",
+              "bn": "append() list-এর শেষে item যোগ করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Lists preserve item order.",
+              "bn": "List item-এর order বজায় রাখে।"
+            },
+            {
+              "en": "Lists are mutable.",
+              "bn": "List পরিবর্তনযোগ্য।"
+            },
+            {
+              "en": "The first item has index 0.",
+              "bn": "প্রথম item-এর index 0।"
+            },
+            {
+              "en": "Negative index -1 refers to the last item.",
+              "bn": "Negative index -1 শেষ item নির্দেশ করে।"
+            }
+          ]
+        },
+        {
+          "id": "l3-02",
+          "title": {
+            "en": "Tuples",
+            "bn": "Tuple"
+          },
+          "durationMinutes": 18,
+          "topic": "tuple",
+          "definition": {
+            "en": "A tuple is an ordered collection that cannot be changed after creation.",
+            "bn": "Tuple হলো ordered collection, যা তৈরি হওয়ার পর পরিবর্তন করা যায় না।"
+          },
+          "explanation": {
+            "en": "Tuples are commonly written with parentheses. They support indexing and iteration like lists, but are immutable. A one-item tuple needs a trailing comma.",
+            "bn": "Tuple সাধারণত parentheses দিয়ে লেখা হয়। List-এর মতো indexing ও iteration করা যায়, তবে এটি immutable। এক item-এর tuple-এ শেষে comma দিতে হয়।"
+          },
+          "syntax": "point = (4, 7)\nsingle = (5,)",
+          "example": "coordinates = (23.7, 90.4)\nprint(coordinates[0])\nprint(len(coordinates))",
+          "expectedOutput": "23.7\n2",
+          "realWorld": {
+            "en": "Tuples suit fixed records such as coordinates, RGB values and database rows.",
+            "bn": "Coordinate, RGB value এবং database row-এর মতো স্থির record রাখতে tuple উপযোগী।"
+          },
+          "mistakes": [
+            {
+              "en": "Trying to assign a new value to a tuple index.",
+              "bn": "Tuple-এর index-এ নতুন value assign করার চেষ্টা করা।"
+            },
+            {
+              "en": "Writing (5) and assuming it is a one-item tuple; it is an integer.",
+              "bn": "(5)-কে এক item-এর tuple ভাবা; এটি integer।"
+            },
+            {
+              "en": "Forgetting the comma in a one-item tuple.",
+              "bn": "এক item-এর tuple-এ comma দিতে ভুলে যাওয়া।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a tuple with three city names and print the second city.",
+              "bn": "তিনটি শহরের নাম দিয়ে tuple তৈরি করে দ্বিতীয় শহর print করুন।"
+            },
+            "starterCode": "cities = (\"Dhaka\", \"Chattogram\", \"Sylhet\")",
+            "solution": "cities = (\"Dhaka\", \"Chattogram\", \"Sylhet\")\nprint(cities[1])"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which statement about tuples is correct?",
+              "bn": "Tuple সম্পর্কে কোন বক্তব্যটি সঠিক?"
+            },
+            "options": [
+              {
+                "en": "Tuples are mutable.",
+                "bn": "Tuple পরিবর্তনযোগ্য।"
+              },
+              {
+                "en": "Tuples are immutable.",
+                "bn": "Tuple অপরিবর্তনযোগ্য।"
+              },
+              {
+                "en": "Tuples cannot contain strings.",
+                "bn": "Tuple-এ string রাখা যায় না।"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "A tuple is immutable after it is created.",
+              "bn": "Tuple তৈরি হওয়ার পর এর item পরিবর্তন করা যায় না।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Tuple items are ordered.",
+              "bn": "Tuple-এর item-এর order থাকে।"
+            },
+            {
+              "en": "Tuple supports indexing.",
+              "bn": "Tuple indexing সমর্থন করে।"
+            },
+            {
+              "en": "Tuples are immutable.",
+              "bn": "Tuple immutable।"
+            },
+            {
+              "en": "A one-item tuple uses a trailing comma.",
+              "bn": "এক item-এর tuple-এ শেষে comma লাগে।"
+            }
+          ]
+        },
+        {
+          "id": "l3-03",
+          "title": {
+            "en": "Sets",
+            "bn": "Set"
+          },
+          "durationMinutes": 18,
+          "topic": "set",
+          "definition": {
+            "en": "A set is an unordered collection of unique hashable elements.",
+            "bn": "Set হলো unique hashable element-এর unordered collection।"
+          },
+          "explanation": {
+            "en": "Sets automatically remove duplicates and support membership tests and mathematical operations such as union and intersection. Sets do not support positional indexing.",
+            "bn": "Set duplicate value বাদ দেয় এবং membership test, union ও intersection-এর মতো operation সমর্থন করে। Set-এ positional indexing নেই।"
+          },
+          "syntax": "unique = {1, 2, 3}\nunique.add(4)\n2 in unique",
+          "example": "numbers = {1, 2, 2, 3, 3}\nprint(numbers)\nprint(2 in numbers)",
+          "expectedOutput": "{1, 2, 3}\nTrue",
+          "realWorld": {
+            "en": "Sets are useful for removing duplicates and comparing groups of unique items.",
+            "bn": "Duplicate বাদ দিতে এবং unique item-এর group তুলনা করতে set কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Expecting a set to preserve a positional order.",
+              "bn": "Set positional order বজায় রাখবে ভাবা।"
+            },
+            {
+              "en": "Trying to add an unhashable list as a set element.",
+              "bn": "Set-এর element হিসেবে unhashable list যোগ করার চেষ্টা করা।"
+            },
+            {
+              "en": "Using {} for an empty set; it creates a dictionary.",
+              "bn": "খালি set-এর জন্য {} ব্যবহার করা; এটি dictionary তৈরি করে।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Remove duplicate values from the list [2, 2, 4, 4, 6] and print the result as a set.",
+              "bn": "[2, 2, 4, 4, 6] list থেকে duplicate বাদ দিয়ে set হিসেবে print করুন।"
+            },
+            "starterCode": "values = [2, 2, 4, 4, 6]",
+            "solution": "values = [2, 2, 4, 4, 6]\nprint(set(values))"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which feature makes a set useful for removing duplicates?",
+              "bn": "Duplicate বাদ দিতে set-এর কোন বৈশিষ্ট্যটি কাজে লাগে?"
+            },
+            "options": [
+              {
+                "en": "It stores only unique elements.",
+                "bn": "এটি শুধু unique element রাখে।"
+              },
+              {
+                "en": "It sorts all elements automatically.",
+                "bn": "এটি সব element স্বয়ংক্রিয়ভাবে sort করে।"
+              },
+              {
+                "en": "It uses numeric indexes.",
+                "bn": "এটি numeric index ব্যবহার করে।"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "A set cannot contain duplicate elements.",
+              "bn": "একটি set-এ duplicate element থাকে না।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Set elements are unique.",
+              "bn": "Set-এর element unique।"
+            },
+            {
+              "en": "Sets support membership tests with in.",
+              "bn": "in দিয়ে set-এ membership test করা যায়।"
+            },
+            {
+              "en": "Sets do not support indexing.",
+              "bn": "Set indexing সমর্থন করে না।"
+            },
+            {
+              "en": "An empty set is created with set().",
+              "bn": "খালি set তৈরি করতে set() ব্যবহার হয়।"
+            }
+          ]
+        },
+        {
+          "id": "l3-04",
+          "title": {
+            "en": "Dictionaries",
+            "bn": "Dictionary"
+          },
+          "durationMinutes": 18,
+          "topic": "dictionary",
+          "definition": {
+            "en": "A dictionary stores data as key-value pairs.",
+            "bn": "Dictionary key-value pair আকারে data সংরক্ষণ করে।"
+          },
+          "explanation": {
+            "en": "Keys are unique and must be hashable. Values can be any type. Access values by key, use get() for a safe lookup, and update or add entries with assignment.",
+            "bn": "Key unique হতে হয় এবং hashable হতে হয়। Value যেকোনো type-এর হতে পারে। Key দিয়ে value access করুন, safe lookup-এর জন্য get() ব্যবহার করুন এবং assignment দিয়ে entry যোগ বা update করুন।"
+          },
+          "syntax": "student = {\"name\": \"Asha\", \"age\": 20}\nstudent[\"age\"] = 21",
+          "example": "student = {\"name\": \"Asha\", \"department\": \"Statistics\"}\nprint(student[\"name\"])\nprint(student.get(\"age\", \"Not set\"))",
+          "expectedOutput": "Asha\nNot set",
+          "realWorld": {
+            "en": "Dictionaries are useful for structured records, configuration, counting and fast lookup by key.",
+            "bn": "Structured record, configuration, counting এবং key দিয়ে দ্রুত data খুঁজতে dictionary ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Trying to access a missing key with square brackets causes KeyError.",
+              "bn": "না থাকা key square bracket দিয়ে access করলে KeyError হয়।"
+            },
+            {
+              "en": "Using a mutable object such as a list as a dictionary key.",
+              "bn": "Dictionary key হিসেবে list-এর মতো mutable object ব্যবহার করা।"
+            },
+            {
+              "en": "Confusing keys() with values().",
+              "bn": "keys() ও values()-এর কাজ গুলিয়ে ফেলা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a dictionary for a book with title and year, then print the title.",
+              "bn": "title ও year দিয়ে একটি book dictionary তৈরি করে title print করুন।"
+            },
+            "starterCode": "book = {\"title\": \"Python Basics\", \"year\": 2025}",
+            "solution": "book = {\"title\": \"Python Basics\", \"year\": 2025}\nprint(book[\"title\"])"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which method safely returns a default when a key is missing?",
+              "bn": "কোন method key না থাকলে default value ফেরত দিতে পারে?"
+            },
+            "options": [
+              {
+                "en": "get()",
+                "bn": "get()"
+              },
+              {
+                "en": "append()",
+                "bn": "append()"
+              },
+              {
+                "en": "add()",
+                "bn": "add()"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "dict.get(key, default) returns the default instead of raising KeyError when the key is missing.",
+              "bn": "key না থাকলে dict.get(key, default) KeyError না দিয়ে default ফেরত দেয়।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Dictionaries store key-value pairs.",
+              "bn": "Dictionary key-value pair রাখে।"
+            },
+            {
+              "en": "Keys are unique.",
+              "bn": "Key unique হয়।"
+            },
+            {
+              "en": "Values can be of different types.",
+              "bn": "Value বিভিন্ন type-এর হতে পারে।"
+            },
+            {
+              "en": "get() supports a default value.",
+              "bn": "get() default value সমর্থন করে।"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "level-4",
