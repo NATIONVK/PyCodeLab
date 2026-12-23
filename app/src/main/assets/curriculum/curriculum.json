@@ -2883,7 +2883,413 @@
         "en": "Apply your skills in guided, portfolio-ready projects.",
         "bn": "Guided project তৈরি করে শেখা দক্ষতা বাস্তবে প্রয়োগ করুন।"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "l8-01",
+          "title": {
+            "en": "Project 1: Command-Line To-Do Manager",
+            "bn": "Project 1: Command-Line To-Do Manager"
+          },
+          "durationMinutes": 35,
+          "topic": "project-todo",
+          "definition": {
+            "en": "A to-do manager stores tasks, lets users add and list them, and marks work as complete.",
+            "bn": "To-do manager এমন একটি program যেখানে task যোগ, দেখা এবং complete হিসেবে চিহ্নিত করা যায়।"
+          },
+          "explanation": {
+            "en": "Build a menu-driven command-line app using a list of dictionaries. Each task has a title and a done flag. Keep the program running until the user chooses to exit. This first version stores data in memory, so tasks reset when the program ends.",
+            "bn": "List of dictionary ব্যবহার করে menu-driven command-line app তৈরি করুন। প্রতিটি task-এ title ও done flag থাকবে। User exit না করা পর্যন্ত menu চলবে। প্রথম version-এ data memory-তে থাকবে, তাই program বন্ধ হলে task মুছে যাবে।"
+          },
+          "syntax": "tasks = []\\ntasks.append({\"title\": \"Study Python\", \"done\": False})",
+          "example": "tasks = []\\nwhile True:\\n    print(\"1. Add  2. List  3. Complete  4. Exit\")\\n    choice = input(\"Choice: \").strip()\\n    if choice == \"1\":\\n        title = input(\"Task: \").strip()\\n        if title:\\n            tasks.append({\"title\": title, \"done\": False})\\n    elif choice == \"2\":\\n        for number, task in enumerate(tasks, 1):\\n            mark = \"✓\" if task[\"done\"] else \" \"\\n            print(f\"{number}. [{mark}] {task['title']}\")\\n    elif choice == \"3\":\\n        try:\\n            number = int(input(\"Task number: \"))\\n            if 1 <= number <= len(tasks):\\n                tasks[number - 1][\"done\"] = True\\n            else:\\n                print(\"Task number not found\")\\n        except ValueError:\\n            print(\"Enter a valid number\")\\n    elif choice == \"4\":\\n        break\\n    else:\\n        print(\"Choose 1, 2, 3 or 4\")",
+          "expectedOutput": "1. Add  2. List  3. Complete  4. Exit\\nChoice: 1\\nTask: Study Python\\n1. Add  2. List  3. Complete  4. Exit\\nChoice: 2\\n1. [ ] Study Python",
+          "realWorld": {
+            "en": "Task managers use the same basic ideas: records, status updates, input validation and menus.",
+            "bn": "Task manager-এ record, status update, input validation ও menu-এর একই ধারণা ব্যবহার হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Assuming a task number is valid without checking its range.",
+              "bn": "Task number-এর range যাচাই না করে ধরে নেওয়া যে এটি valid।"
+            },
+            {
+              "en": "Forgetting that input() returns text, so convert numeric choices carefully.",
+              "bn": "input() text return করে, তাই numeric input সাবধানে convert করতে হবে।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Add a feature that removes a task by its displayed number, after validating the number.",
+              "bn": "দেখানো number দিয়ে একটি task delete করার feature যোগ করুন এবং number validate করুন।"
+            },
+            "starterCode": "tasks = [{\"title\": \"Read\", \"done\": False}, {\"title\": \"Practise\", \"done\": False}]\\n# Print tasks, ask for a number, then remove a valid task",
+            "solution": "tasks = [{\"title\": \"Read\", \"done\": False}, {\"title\": \"Practise\", \"done\": False}]\\nfor number, task in enumerate(tasks, 1):\\n    print(number, task[\"title\"])\\ntry:\\n    number = int(input(\"Remove task number: \"))\\n    if 1 <= number <= len(tasks):\\n        removed = tasks.pop(number - 1)\\n        print(\"Removed:\", removed[\"title\"])\\n    else:\\n        print(\"Task number not found\")\\nexcept ValueError:\\n    print(\"Enter a valid number\")"
+          },
+          "quiz": {
+            "question": {
+              "en": "Why should a task number be range-checked before indexing the list?",
+              "bn": "List index করার আগে task number-এর range যাচাই করা কেন দরকার?"
+            },
+            "options": [
+              {
+                "en": "To avoid invalid indexes",
+                "bn": "Invalid index এড়াতে"
+              },
+              {
+                "en": "To change the task title",
+                "bn": "Task title পরিবর্তন করতে"
+              },
+              {
+                "en": "To sort the list",
+                "bn": "List sort করতে"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "Range checking prevents invalid indexes and gives the user a clear message.",
+              "bn": "Range checking invalid index প্রতিরোধ করে এবং user-কে পরিষ্কার message দেয়।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Use a list to keep task records and dictionaries for each task.",
+              "bn": "Task record রাখার জন্য list এবং প্রতিটি task-এর জন্য dictionary ব্যবহার করুন।"
+            },
+            {
+              "en": "Use a loop to keep the menu active until exit.",
+              "bn": "Exit না করা পর্যন্ত menu চালু রাখতে loop ব্যবহার করুন।"
+            },
+            {
+              "en": "Validate user input before indexing or changing data.",
+              "bn": "Index বা data পরিবর্তনের আগে user input validate করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l8-02",
+          "title": {
+            "en": "Project 2: Personal Expense Tracker",
+            "bn": "Project 2: Personal Expense Tracker"
+          },
+          "durationMinutes": 40,
+          "topic": "project-expense-tracker",
+          "definition": {
+            "en": "An expense tracker records spending entries and calculates totals by category.",
+            "bn": "Expense tracker খরচের তথ্য সংরক্ষণ করে এবং category অনুযায়ী মোট হিসাব করে।"
+          },
+          "explanation": {
+            "en": "Represent each expense as a dictionary containing description, category and amount. Validate amounts as positive numbers. Use functions to add expenses and calculate totals. This version keeps entries in memory; file persistence is a later extension.",
+            "bn": "প্রতিটি expense-কে description, category ও amount-সহ dictionary হিসেবে রাখুন। Amount positive number কি না যাচাই করুন। Expense যোগ ও total হিসাবের জন্য function ব্যবহার করুন। এই version data memory-তে রাখে; file persistence পরে যোগ করা যাবে।"
+          },
+          "syntax": "expense = {\"item\": \"Lunch\", \"category\": \"Food\", \"amount\": 120.0}",
+          "example": "expenses = []\\ndef add_expense(item, category, amount):\\n    if amount <= 0:\\n        raise ValueError(\"Amount must be positive\")\\n    expenses.append({\"item\": item, \"category\": category, \"amount\": amount})\\ndef total_by_category():\\n    totals = {}\\n    for expense in expenses:\\n        category = expense[\"category\"]\\n        totals[category] = totals.get(category, 0) + expense[\"amount\"]\\n    return totals\\nadd_expense(\"Lunch\", \"Food\", 120)\\nadd_expense(\"Bus\", \"Travel\", 30)\\nadd_expense(\"Tea\", \"Food\", 20)\\nfor category, total in total_by_category().items():\\n    print(f\"{category}: {total:.2f}\")",
+          "expectedOutput": "Food: 140.00\\nTravel: 30.00",
+          "realWorld": {
+            "en": "Budgeting tools summarize transactions and group spending to help people understand their habits.",
+            "bn": "Budgeting tool transaction summarize করে এবং খরচের category তৈরি করে spending pattern বুঝতে সাহায্য করে।"
+          },
+          "mistakes": [
+            {
+              "en": "Accepting zero, negative or non-numeric amounts without validation.",
+              "bn": "Zero, negative বা non-numeric amount যাচাই ছাড়া গ্রহণ করা।"
+            },
+            {
+              "en": "Using inconsistent category names such as Food and food.",
+              "bn": "Food ও food-এর মতো অসামঞ্জস্যপূর্ণ category name ব্যবহার করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Add a function that returns the grand total of all expenses.",
+              "bn": "সব expense-এর grand total return করে এমন function লিখুন।"
+            },
+            "starterCode": "expenses = [{\"item\": \"Book\", \"category\": \"Study\", \"amount\": 250.0}, {\"item\": \"Bus\", \"category\": \"Travel\", \"amount\": 40.0}]\\ndef grand_total():\\n    # calculate and return the total",
+            "solution": "expenses = [{\"item\": \"Book\", \"category\": \"Study\", \"amount\": 250.0}, {\"item\": \"Bus\", \"category\": \"Travel\", \"amount\": 40.0}]\\ndef grand_total():\\n    return sum(expense[\"amount\"] for expense in expenses)\\nprint(f\"Total: {grand_total():.2f}\")"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which structure is suitable for storing one expense with named fields?",
+              "bn": "Named field-সহ একটি expense রাখার জন্য কোন structure উপযুক্ত?"
+            },
+            "options": [
+              {
+                "en": "Dictionary",
+                "bn": "Dictionary"
+              },
+              {
+                "en": "Integer",
+                "bn": "Integer"
+              },
+              {
+                "en": "Boolean",
+                "bn": "Boolean"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "A dictionary maps descriptive keys such as item and amount to values.",
+              "bn": "Dictionary-তে item ও amount-এর মতো key-এর সঙ্গে value রাখা যায়।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Store each transaction as a structured record.",
+              "bn": "প্রতিটি transaction structured record হিসেবে রাখুন।"
+            },
+            {
+              "en": "Use functions to separate input, validation and calculations.",
+              "bn": "Input, validation ও calculation আলাদা রাখতে function ব্যবহার করুন।"
+            },
+            {
+              "en": "Group totals with a dictionary and sum numeric amounts.",
+              "bn": "Dictionary দিয়ে category-wise total group করুন এবং numeric amount যোগ করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l8-03",
+          "title": {
+            "en": "Project 3: CSV Student Gradebook",
+            "bn": "Project 3: CSV Student Gradebook"
+          },
+          "durationMinutes": 45,
+          "topic": "project-gradebook",
+          "definition": {
+            "en": "A gradebook stores student scores, calculates averages and exports records to a CSV file.",
+            "bn": "Gradebook শিক্ষার্থীর নম্বর সংরক্ষণ করে, average হিসাব করে এবং CSV file-এ record export করে।"
+          },
+          "explanation": {
+            "en": "Use dictionaries for student records and the csv module for file output. Validate scores before storing them. The example writes to a relative file named gradebook.csv in the app's current working directory; it does not assume a particular Android storage path.",
+            "bn": "Student record-এর জন্য dictionary এবং file output-এর জন্য csv module ব্যবহার করুন। Score সংরক্ষণের আগে validate করুন। Example-টি current working directory-তে gradebook.csv নামে relative file তৈরি করে; নির্দিষ্ট Android storage path ধরে নেয় না।"
+          },
+          "syntax": "import csv\\nwith open(\"gradebook.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as file:",
+          "example": "import csv\\nstudents = [\\n    {\"name\": \"Asha\", \"score\": 86},\\n    {\"name\": \"Rafi\", \"score\": 92},\\n    {\"name\": \"Nila\", \"score\": 78},\\n]\\nfor student in students:\\n    if not 0 <= student[\"score\"] <= 100:\\n        raise ValueError(\"Score must be between 0 and 100\")\\naverage = sum(s[\"score\"] for s in students) / len(students)\\nwith open(\"gradebook.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as file:\\n    writer = csv.DictWriter(file, fieldnames=[\"name\", \"score\"])\\n    writer.writeheader()\\n    writer.writerows(students)\\nprint(f\"Average: {average:.2f}\")",
+          "expectedOutput": "Average: 85.33",
+          "realWorld": {
+            "en": "Schools and reporting systems use tabular files to exchange structured records.",
+            "bn": "School ও reporting system structured record আদান-প্রদানে tabular file ব্যবহার করে।"
+          },
+          "mistakes": [
+            {
+              "en": "Opening CSV files without newline=\"\", which can cause extra blank lines on some platforms.",
+              "bn": "newline=\"\" ছাড়া CSV file খোলা, এতে কিছু platform-এ অতিরিক্ত blank line হতে পারে।"
+            },
+            {
+              "en": "Writing unvalidated scores outside the expected range.",
+              "bn": "Expected range-এর বাইরে score যাচাই ছাড়া লেখা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Read gradebook.csv with csv.DictReader and print each student's name.",
+              "bn": "csv.DictReader দিয়ে gradebook.csv পড়ে প্রতিটি শিক্ষার্থীর নাম print করুন।"
+            },
+            "starterCode": "import csv\\n# Open gradebook.csv and iterate through DictReader",
+            "solution": "import csv\\nwith open(\"gradebook.csv\", newline=\"\", encoding=\"utf-8\") as file:\\n    reader = csv.DictReader(file)\\n    for row in reader:\\n        print(row[\"name\"])"
+          },
+          "quiz": {
+            "question": {
+              "en": "Why is newline=\"\" recommended when opening a CSV file for writing?",
+              "bn": "CSV file write করার সময় newline=\"\" ব্যবহার করার পরামর্শ দেওয়া হয় কেন?"
+            },
+            "options": [
+              {
+                "en": "It lets the csv module handle newline characters correctly",
+                "bn": "csv module-কে newline সঠিকভাবে handle করতে দেয়"
+              },
+              {
+                "en": "It encrypts the file",
+                "bn": "File encrypt করে"
+              },
+              {
+                "en": "It sorts all rows",
+                "bn": "সব row sort করে"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "The csv module manages CSV newline handling itself when the file is opened with newline=\"\".",
+              "bn": "File newline=\"\" দিয়ে খুললে csv module নিজেই CSV newline handling করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Use DictWriter and DictReader for named CSV columns.",
+              "bn": "Named CSV column-এর জন্য DictWriter ও DictReader ব্যবহার করুন।"
+            },
+            {
+              "en": "Use newline=\"\" and an explicit text encoding.",
+              "bn": "newline=\"\" এবং নির্দিষ্ট text encoding ব্যবহার করুন।"
+            },
+            {
+              "en": "Validate scores and handle empty datasets before calculating averages.",
+              "bn": "Average হিসাবের আগে score validate করুন এবং empty dataset handle করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l8-04",
+          "title": {
+            "en": "Project 4: Multiple-Choice Quiz App",
+            "bn": "Project 4: Multiple-Choice Quiz App"
+          },
+          "durationMinutes": 40,
+          "topic": "project-quiz-app",
+          "definition": {
+            "en": "A quiz app presents questions, checks selected answers and calculates a final score.",
+            "bn": "Quiz app প্রশ্ন দেখায়, নির্বাচিত উত্তর যাচাই করে এবং final score হিসাব করে।"
+          },
+          "explanation": {
+            "en": "Keep questions as a list of dictionaries with a question, options and correct answer index. Use enumerate() to display options. Validate the user's choice and update the score only for a correct answer.",
+            "bn": "Question, options ও correct answer index-সহ dictionary-এর list রাখুন। Option দেখাতে enumerate() ব্যবহার করুন। User choice validate করে সঠিক উত্তর হলে score বাড়ান।"
+          },
+          "syntax": "question = {\"text\": \"2 + 2?\", \"options\": [\"3\", \"4\", \"5\"], \"answer\": 1}",
+          "example": "questions = [\\n    {\"text\": \"What is 2 + 2?\", \"options\": [\"3\", \"4\", \"5\"], \"answer\": 1},\\n    {\"text\": \"Which type stores text?\", \"options\": [\"int\", \"str\", \"bool\"], \"answer\": 1},\\n]\\nscore = 0\\nfor question in questions:\\n    print(question[\"text\"])\\n    for number, option in enumerate(question[\"options\"], 1):\\n        print(f\"{number}. {option}\")\\n    try:\\n        choice = int(input(\"Answer number: \"))\\n        if 1 <= choice <= len(question[\"options\"]):\\n            if choice - 1 == question[\"answer\"]:\\n                print(\"Correct!\")\\n                score += 1\\n            else:\\n                print(\"Not quite.\")\\n        else:\\n            print(\"Invalid choice.\")\\n    except ValueError:\\n        print(\"Enter a number.\")\\nprint(f\"Score: {score}/{len(questions)}\")",
+          "expectedOutput": "What is 2 + 2?\\n1. 3\\n2. 4\\n3. 5\\nAnswer number: 2\\nCorrect!\\nWhat is 2 + 2?\\n1. 3\\n2. 4\\n3. 5\\nAnswer number: 2\\nCorrect!\\nScore: 2/2",
+          "realWorld": {
+            "en": "Online assessments use question banks, answer validation, scoring and feedback.",
+            "bn": "Online assessment-এ question bank, answer validation, scoring ও feedback ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Mixing zero-based answer indexes with one-based displayed option numbers.",
+              "bn": "Zero-based answer index ও one-based displayed option number গুলিয়ে ফেলা।"
+            },
+            {
+              "en": "Allowing invalid input to change the score.",
+              "bn": "Invalid input-এ score পরিবর্তিত হতে দেওয়া।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Track the number of attempted questions and print both score and attempts.",
+              "bn": "কতটি প্রশ্ন attempt করা হয়েছে তা track করে score ও attempts print করুন।"
+            },
+            "starterCode": "attempts = 0\\nscore = 0\\n# Increase attempts when a valid answer is submitted",
+            "solution": "questions = [{\"text\": \"Capital of Bangladesh?\", \"options\": [\"Dhaka\", \"Khulna\"], \"answer\": 0}]\\nattempts = 0\\nscore = 0\\nfor question in questions:\\n    print(question[\"text\"])\\n    for number, option in enumerate(question[\"options\"], 1):\\n        print(number, option)\\n    try:\\n        choice = int(input(\"Answer: \"))\\n        if 1 <= choice <= len(question[\"options\"]):\\n            attempts += 1\\n            if choice - 1 == question[\"answer\"]:\\n                score += 1\\n    except ValueError:\\n        print(\"Invalid input\")\\nprint(f\"Score: {score}/{attempts}; attempts: {attempts}\")"
+          },
+          "quiz": {
+            "question": {
+              "en": "Why does a displayed option number usually need to be reduced by one before comparing it to a Python list index?",
+              "bn": "Displayed option number-এর সঙ্গে Python list index তুলনা করার আগে সাধারণত এক কমাতে হয় কেন?"
+            },
+            "options": [
+              {
+                "en": "Users see options starting at 1, but list indexes start at 0",
+                "bn": "User option 1 থেকে দেখে, কিন্তু list index 0 থেকে শুরু হয়"
+              },
+              {
+                "en": "Python lists cannot store strings",
+                "bn": "Python list string রাখতে পারে না"
+              },
+              {
+                "en": "The score must always be negative",
+                "bn": "Score সবসময় negative হতে হয়"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "The user-facing numbering is one-based, while Python sequence indexing is zero-based.",
+              "bn": "User-facing numbering one-based, কিন্তু Python sequence indexing zero-based।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Store questions and answer indexes as structured data.",
+              "bn": "Question ও answer index structured data হিসেবে রাখুন।"
+            },
+            {
+              "en": "Use enumerate() to display numbered choices.",
+              "bn": "Numbered choice দেখাতে enumerate() ব্যবহার করুন।"
+            },
+            {
+              "en": "Validate input and keep scoring logic separate from display logic.",
+              "bn": "Input validate করুন এবং scoring logic display logic থেকে আলাদা রাখুন।"
+            }
+          ]
+        },
+        {
+          "id": "l8-05",
+          "title": {
+            "en": "Project 5: Secure Password Generator",
+            "bn": "Project 5: Secure Password Generator"
+          },
+          "durationMinutes": 35,
+          "topic": "project-password-generator",
+          "definition": {
+            "en": "A password generator creates random strings that meet a chosen length and character policy.",
+            "bn": "Password generator নির্দিষ্ট length ও character policy অনুযায়ী random string তৈরি করে।"
+          },
+          "explanation": {
+            "en": "Use Python's secrets module for security-sensitive randomness. Build a character pool based on selected groups, validate the requested length, and use secrets.choice() to select each character. This example demonstrates generation only; users should store passwords in a trusted password manager.",
+            "bn": "Security-sensitive randomness-এর জন্য Python-এর secrets module ব্যবহার করুন। নির্বাচিত character group দিয়ে pool তৈরি করুন, length validate করুন এবং প্রতিটি character বাছতে secrets.choice() ব্যবহার করুন। এটি শুধু password generation দেখায়; password trusted password manager-এ সংরক্ষণ করা উচিত।"
+          },
+          "syntax": "import secrets\\npassword = \"\".join(secrets.choice(alphabet) for _ in range(length))",
+          "example": "import secrets\\nimport string\\ndef generate_password(length=16):\\n    if length < 12:\\n        raise ValueError(\"Use at least 12 characters\")\\n    alphabet = string.ascii_letters + string.digits + \"!@#$%^&*\"\\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\\npassword = generate_password(16)\\nprint(\"Password length:\", len(password))",
+          "expectedOutput": "Password length: 16",
+          "realWorld": {
+            "en": "Password tools need cryptographically strong randomness rather than predictable pseudo-random choices.",
+            "bn": "Password tool-এ predictable pseudo-random choice-এর বদলে cryptographically strong randomness দরকার।"
+          },
+          "mistakes": [
+            {
+              "en": "Using random.choice() for security-sensitive password generation instead of secrets.choice().",
+              "bn": "Security-sensitive password generation-এ secrets.choice() এর বদলে random.choice() ব্যবহার করা।"
+            },
+            {
+              "en": "Printing or logging generated passwords unnecessarily.",
+              "bn": "প্রয়োজন ছাড়া generated password print বা log করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Add an option to include or exclude punctuation characters while retaining secrets.choice().",
+              "bn": "secrets.choice() ব্যবহার বজায় রেখে punctuation character include বা exclude করার option যোগ করুন।"
+            },
+            "starterCode": "import secrets\\nimport string\\ndef generate_password(length, include_symbols=True):\\n    alphabet = string.ascii_letters + string.digits\\n    # Optionally add symbols and generate the password",
+            "solution": "import secrets\\nimport string\\ndef generate_password(length, include_symbols=True):\\n    if length < 12:\\n        raise ValueError(\"Use at least 12 characters\")\\n    alphabet = string.ascii_letters + string.digits\\n    if include_symbols:\\n        alphabet += \"!@#$%^&*\"\\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\\nprint(\"Password length:\", len(generate_password(16, False)))"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which module is recommended for security-sensitive random choices?",
+              "bn": "Security-sensitive random choice-এর জন্য কোন module ব্যবহার করা উচিত?"
+            },
+            "options": [
+              {
+                "en": "secrets",
+                "bn": "secrets"
+              },
+              {
+                "en": "random",
+                "bn": "random"
+              },
+              {
+                "en": "calendar",
+                "bn": "calendar"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "The secrets module is designed for cryptographically strong random values.",
+              "bn": "secrets module cryptographically strong random value তৈরির জন্য তৈরি।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Use secrets rather than the ordinary random module for security-sensitive choices.",
+              "bn": "Security-sensitive choice-এর জন্য সাধারণ random module নয়, secrets ব্যবহার করুন।"
+            },
+            {
+              "en": "Validate length and clearly define the allowed character set.",
+              "bn": "Length validate করুন এবং allowed character set নির্দিষ্ট করুন।"
+            },
+            {
+              "en": "Avoid exposing generated passwords in logs, screenshots or shared output.",
+              "bn": "Generated password log, screenshot বা shared output-এ প্রকাশ করা এড়িয়ে চলুন।"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
