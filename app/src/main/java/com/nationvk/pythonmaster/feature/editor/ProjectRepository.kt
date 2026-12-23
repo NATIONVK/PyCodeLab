@@ -47,6 +47,25 @@ class ProjectRepository @Inject constructor(
         LocalProjectFile(file.relativeTo(projectDirectory(project)).invariantSeparatorsPath)
     }
 
+    suspend fun renameFile(project: LocalProject, oldPath: String, newPath: String): LocalProjectFile = withContext(Dispatchers.IO) {
+        val source = resolveFile(project, oldPath)
+        val target = resolveFile(project, newPath)
+        require(source.extension == "py" && target.extension == "py") { "Only Python .py files are supported." }
+        check(source.isFile) { "Project file was not found." }
+        check(oldPath != "main.py") { "The main.py entry file cannot be renamed." }
+        check(!target.exists()) { "A file with this name already exists." }
+        check(target.parentFile?.let { it.isDirectory || it.mkdirs() } == true) { "Could not create the destination folder." }
+        check(source.renameTo(target)) { "Could not rename the project file." }
+        LocalProjectFile(target.relativeTo(projectDirectory(project)).invariantSeparatorsPath)
+    }
+
+    suspend fun deleteFile(project: LocalProject, relativePath: String) = withContext(Dispatchers.IO) {
+        require(relativePath != "main.py") { "The main.py entry file cannot be deleted." }
+        val file = resolveFile(project, relativePath)
+        check(file.isFile) { "Project file was not found." }
+        check(file.delete()) { "Could not delete the project file." }
+    }
+
     suspend fun readFile(project: LocalProject, relativePath: String): String = withContext(Dispatchers.IO) {
         val file = resolveFile(project, relativePath)
         check(file.isFile) { "Project file was not found." }
