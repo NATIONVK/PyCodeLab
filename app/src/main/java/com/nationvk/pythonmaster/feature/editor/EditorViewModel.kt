@@ -219,6 +219,24 @@ class EditorViewModel @Inject constructor(
         }
     }
 
+    /**
+     * Executes lesson-editor code as a standalone snippet.
+     * Lesson execution must not accidentally run the currently opened project.
+     */
+    fun runLessonCode(sourceCode: String, standardInput: String) {
+        val current = _uiState.value
+        if (current.isRunning) return
+        viewModelScope.launch {
+            _uiState.value = current.copy(isRunning = true, result = null)
+            val result = runCatching {
+                pythonExecutor.execute(sourceCode, standardInput)
+            }.getOrElse { failure ->
+                ExecutionResult("", failure.message ?: "Could not execute lesson code.", "", 0, false)
+            }
+            _uiState.value = _uiState.value.copy(isRunning = false, result = result)
+        }
+    }
+
     fun runCode() {
         val current = _uiState.value
         if (current.isRunning) return
