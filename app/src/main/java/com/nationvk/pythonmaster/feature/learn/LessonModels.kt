@@ -15,6 +15,8 @@ data class Lesson(
     val learningObjectives: List<BilingualText> = emptyList(),
     val lineByLine: List<LessonCodeLine> = emptyList(),
     val practiceChallenges: List<BilingualText> = emptyList(),
-    val visualFlow: List<BilingualText> = emptyList()
+    val visualFlow: List<BilingualText> = emptyList(),
+    val requiredConcepts: List<String> = emptyList(),
+    val developmentSteps: List<BilingualText> = emptyList()
 )
 data class LearningLevel(val id: String, val number: Int, val title: BilingualText, val description: BilingualText, val lessons: List<Lesson>)
