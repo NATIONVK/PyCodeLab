@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import org.json.JSONObject
@@ -25,11 +26,12 @@ private class EditorBridge(private val onCodeChanged: (String) -> Unit) {
 fun EditorCodeEditor(
     sourceCode: String,
     onCodeChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    editorHeight: Dp = 320.dp
 ) {
     val bridge = remember(onCodeChange) { EditorBridge(onCodeChange) }
     AndroidView(
-        modifier = modifier.fillMaxWidth().height(320.dp),
+        modifier = modifier.fillMaxWidth().height(editorHeight),
         factory = { context ->
             WebView(context).apply {
                 setBackgroundColor(android.graphics.Color.rgb(16, 16, 24))
