@@ -32,7 +32,8 @@ class CurriculumRepository(private val context: Context) {
                         quiz = lesson.getJSONObject("quiz").let {
                             LessonQuiz(it.getJSONObject("question").bilingual(), it.getJSONArray("options").objects { option -> option.bilingual() },
                                 it.getInt("correctIndex"), it.getJSONObject("explanation").bilingual())
-                        }
+                        },
+                        keyPoints = lesson.optJSONArray("keyPoints")?.objects { it.bilingual() } ?: emptyList()
                     )
                 }
             )
