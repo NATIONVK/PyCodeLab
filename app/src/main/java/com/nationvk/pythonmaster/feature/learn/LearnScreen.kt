@@ -67,6 +67,14 @@ fun LearnScreen() {
                 LessonSection(if (bangla) "গুরুত্বপূর্ণ বিষয়" else "Key concepts",
                     lesson.keyPoints.mapIndexed { index, point -> "${index + 1}. ${point.text(bangla)}" }.joinToString("\n"))
             }
+            if (lesson.requiredConcepts.isNotEmpty()) item {
+                LessonSection(if (bangla) "প্রয়োজনীয় Python Concepts" else "Required Python concepts",
+                    lesson.requiredConcepts.joinToString("\n") { "• " + it })
+            }
+            if (lesson.developmentSteps.isNotEmpty()) item {
+                LessonSection(if (bangla) "ধাপে ধাপে Project Development" else "Step-by-step project development",
+                    lesson.developmentSteps.mapIndexed { index, step -> (index + 1).toString() + ". " + step.text(bangla) }.joinToString("\n"))
+            }
             item { LessonSection("Syntax", lesson.syntax, true) }
             item { LessonSection(if (bangla) "সম্পূর্ণ Code Example" else "Complete code example", lesson.example, true) }
             if (lesson.lineByLine.isNotEmpty()) item {
