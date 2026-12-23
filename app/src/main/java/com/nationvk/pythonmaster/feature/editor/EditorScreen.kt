@@ -39,6 +39,7 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
     var fileMessage by remember { mutableStateOf<String?>(null) }
     var newProjectName by remember { mutableStateOf("") }
     var newFilePath by remember { mutableStateOf("utils.py") }
+    var renameFilePath by remember { mutableStateOf("") }
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
@@ -131,7 +132,30 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
                     modifier = Modifier.fillMaxWidth()
                 ) { Text(if (file.relativePath == state.activeFilePath) "● " + file.relativePath else file.relativePath) }
             }
-            Text("Active file: " + state.activeFilePath, color = MaterialTheme.colorScheme.secondary)
+            Text(
+                "Active file: " + state.activeFilePath + if (state.isDirty) " • Unsaved changes" else " • Saved",
+                color = if (state.isDirty) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary
+            )
+            if (state.activeFilePath != "main.py") {
+                OutlinedTextField(
+                    value = renameFilePath,
+                    onValueChange = { renameFilePath = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Rename active file to") },
+                    placeholder = { Text("modules/helper.py") },
+                    singleLine = true
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = { viewModel.renameActiveFile(renameFilePath); renameFilePath = "" },
+                        enabled = renameFilePath.isNotBlank() && !state.isProjectBusy
+                    ) { Text("Rename file") }
+                    Button(
+                        onClick = viewModel::deleteActiveFile,
+                        enabled = !state.isProjectBusy
+                    ) { Text("Delete active file") }
+                }
+            }
         }
         state.projectMessage?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
 
