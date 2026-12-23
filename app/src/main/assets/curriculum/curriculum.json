@@ -6319,6 +6319,34 @@
               "en": "Challenge 2: Allow the user to repeat calculations until choosing Exit.",
               "bn": "Challenge 2: Allow the user to repeat calculations until choosing Exit."
             }
+          ],
+          "requiredConcepts": [
+            "Functions",
+            "float conversion",
+            "if/elif",
+            "exceptions"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Define calculation operations",
+              "bn": "Define calculation operations"
+            },
+            {
+              "en": "Collect and convert operands",
+              "bn": "Collect and convert operands"
+            },
+            {
+              "en": "Validate the selected operator",
+              "bn": "Validate the selected operator"
+            },
+            {
+              "en": "Handle division by zero",
+              "bn": "Handle division by zero"
+            },
+            {
+              "en": "Print the result",
+              "bn": "Print the result"
+            }
           ]
         },
         {
@@ -6432,6 +6460,34 @@
             {
               "en": "Challenge 2: Ask whether the player wants another round.",
               "bn": "Challenge 2: Ask whether the player wants another round."
+            }
+          ],
+          "requiredConcepts": [
+            "random",
+            "while loop",
+            "comparison operators",
+            "try/except"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Generate a hidden target",
+              "bn": "Generate a hidden target"
+            },
+            {
+              "en": "Read and validate a guess",
+              "bn": "Read and validate a guess"
+            },
+            {
+              "en": "Compare guess with target",
+              "bn": "Compare guess with target"
+            },
+            {
+              "en": "Give a directional hint",
+              "bn": "Give a directional hint"
+            },
+            {
+              "en": "Stop when the player wins",
+              "bn": "Stop when the player wins"
             }
           ]
         },
@@ -6547,6 +6603,34 @@
               "en": "Challenge 2: Add filters for pending and completed tasks.",
               "bn": "Challenge 2: Add filters for pending and completed tasks."
             }
+          ],
+          "requiredConcepts": [
+            "lists",
+            "dictionaries",
+            "enumerate",
+            "functions"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Create a task collection",
+              "bn": "Create a task collection"
+            },
+            {
+              "en": "Define add and display operations",
+              "bn": "Define add and display operations"
+            },
+            {
+              "en": "Track completion state",
+              "bn": "Track completion state"
+            },
+            {
+              "en": "Validate menu indexes",
+              "bn": "Validate menu indexes"
+            },
+            {
+              "en": "Add safe deletion",
+              "bn": "Add safe deletion"
+            }
           ]
         },
         {
@@ -6660,6 +6744,34 @@
             {
               "en": "Challenge 2: Add a copy-safe reveal/hide design in a future UI integration.",
               "bn": "Challenge 2: Add a copy-safe reveal/hide design in a future UI integration."
+            }
+          ],
+          "requiredConcepts": [
+            "secrets",
+            "string constants",
+            "functions",
+            "validation"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Choose a minimum password length",
+              "bn": "Choose a minimum password length"
+            },
+            {
+              "en": "Build an allowed character alphabet",
+              "bn": "Build an allowed character alphabet"
+            },
+            {
+              "en": "Select characters with secrets.choice",
+              "bn": "Select characters with secrets.choice"
+            },
+            {
+              "en": "Join characters into a password",
+              "bn": "Join characters into a password"
+            },
+            {
+              "en": "Avoid exposing the secret",
+              "bn": "Avoid exposing the secret"
             }
           ]
         },
@@ -6775,6 +6887,35 @@
               "en": "Challenge 2: Add categories and a final performance summary.",
               "bn": "Challenge 2: Add categories and a final performance summary."
             }
+          ],
+          "requiredConcepts": [
+            "lists",
+            "dictionaries",
+            "loops",
+            "indexing",
+            "scoring"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Create a question bank",
+              "bn": "Create a question bank"
+            },
+            {
+              "en": "Display numbered options",
+              "bn": "Display numbered options"
+            },
+            {
+              "en": "Read and validate the answer",
+              "bn": "Read and validate the answer"
+            },
+            {
+              "en": "Compare the zero-based answer index",
+              "bn": "Compare the zero-based answer index"
+            },
+            {
+              "en": "Calculate and display the score",
+              "bn": "Calculate and display the score"
+            }
           ]
         },
         {
@@ -6888,6 +7029,34 @@
             {
               "en": "Challenge 2: Build a Compose clock screen using lifecycle-aware updates.",
               "bn": "Challenge 2: Build a Compose clock screen using lifecycle-aware updates."
+            }
+          ],
+          "requiredConcepts": [
+            "datetime",
+            "strftime",
+            "loops",
+            "time"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Read local device time",
+              "bn": "Read local device time"
+            },
+            {
+              "en": "Format the time string",
+              "bn": "Format the time string"
+            },
+            {
+              "en": "Display the formatted value",
+              "bn": "Display the formatted value"
+            },
+            {
+              "en": "Wait before refreshing",
+              "bn": "Wait before refreshing"
+            },
+            {
+              "en": "Keep the console demonstration bounded",
+              "bn": "Keep the console demonstration bounded"
             }
           ]
         },
@@ -7003,6 +7172,35 @@
               "en": "Challenge 2: Store expenses in JSON and reload them next time.",
               "bn": "Challenge 2: Store expenses in JSON and reload them next time."
             }
+          ],
+          "requiredConcepts": [
+            "dictionaries",
+            "lists",
+            "functions",
+            "sum",
+            "validation"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Define an expense record",
+              "bn": "Define an expense record"
+            },
+            {
+              "en": "Validate positive amounts",
+              "bn": "Validate positive amounts"
+            },
+            {
+              "en": "Store expenses in a list",
+              "bn": "Store expenses in a list"
+            },
+            {
+              "en": "Aggregate totals by category",
+              "bn": "Aggregate totals by category"
+            },
+            {
+              "en": "Display the grand total",
+              "bn": "Display the grand total"
+            }
           ]
         },
         {
@@ -7116,6 +7314,34 @@
             {
               "en": "Challenge 2: Persist contacts to a JSON file with a backup option.",
               "bn": "Challenge 2: Persist contacts to a JSON file with a backup option."
+            }
+          ],
+          "requiredConcepts": [
+            "dictionaries",
+            "casefold",
+            "functions",
+            "CRUD"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Choose a normalized contact key",
+              "bn": "Choose a normalized contact key"
+            },
+            {
+              "en": "Create contact records",
+              "bn": "Create contact records"
+            },
+            {
+              "en": "Add a search function",
+              "bn": "Add a search function"
+            },
+            {
+              "en": "Handle missing contacts",
+              "bn": "Handle missing contacts"
+            },
+            {
+              "en": "Extend with update and delete",
+              "bn": "Extend with update and delete"
             }
           ]
         },
@@ -7231,6 +7457,34 @@
               "en": "Challenge 2: Allow the player to play multiple rounds.",
               "bn": "Challenge 2: Allow the player to play multiple rounds."
             }
+          ],
+          "requiredConcepts": [
+            "tuples",
+            "random.choice",
+            "membership",
+            "conditions"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Define allowed moves",
+              "bn": "Define allowed moves"
+            },
+            {
+              "en": "Read and normalize player choice",
+              "bn": "Read and normalize player choice"
+            },
+            {
+              "en": "Reject invalid moves",
+              "bn": "Reject invalid moves"
+            },
+            {
+              "en": "Generate the computer move",
+              "bn": "Generate the computer move"
+            },
+            {
+              "en": "Evaluate draw, win or loss",
+              "bn": "Evaluate draw, win or loss"
+            }
           ]
         },
         {
@@ -7344,6 +7598,35 @@
             {
               "en": "Challenge 2: Save and load the student database using JSON.",
               "bn": "Challenge 2: Save and load the student database using JSON."
+            }
+          ],
+          "requiredConcepts": [
+            "dictionaries",
+            "unique identifiers",
+            "functions",
+            "validation",
+            "aggregation"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Choose a unique student ID",
+              "bn": "Choose a unique student ID"
+            },
+            {
+              "en": "Validate name and score",
+              "bn": "Validate name and score"
+            },
+            {
+              "en": "Add student records",
+              "bn": "Add student records"
+            },
+            {
+              "en": "Search and display records",
+              "bn": "Search and display records"
+            },
+            {
+              "en": "Calculate class statistics",
+              "bn": "Calculate class statistics"
             }
           ]
         }
@@ -7473,6 +7756,34 @@
               "en": "Challenge 2: Draw a simple flowchart for one user journey.",
               "bn": "Challenge 2: Draw a simple flowchart for one user journey."
             }
+          ],
+          "requiredConcepts": [
+            "requirements",
+            "acceptance criteria",
+            "decomposition",
+            "flowcharts"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Write a concise problem statement",
+              "bn": "Write a concise problem statement"
+            },
+            {
+              "en": "Identify users and constraints",
+              "bn": "Identify users and constraints"
+            },
+            {
+              "en": "List measurable requirements",
+              "bn": "List measurable requirements"
+            },
+            {
+              "en": "Split features into small tasks",
+              "bn": "Split features into small tasks"
+            },
+            {
+              "en": "Plan edge-case tests",
+              "bn": "Plan edge-case tests"
+            }
           ]
         },
         {
@@ -7586,6 +7897,34 @@
             {
               "en": "Challenge 2: Find and fix a deliberate off-by-one bug.",
               "bn": "Challenge 2: Find and fix a deliberate off-by-one bug."
+            }
+          ],
+          "requiredConcepts": [
+            "tracebacks",
+            "assertions",
+            "exceptions",
+            "test cases"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Reproduce the failure",
+              "bn": "Reproduce the failure"
+            },
+            {
+              "en": "Read the traceback",
+              "bn": "Read the traceback"
+            },
+            {
+              "en": "Reduce to a minimal example",
+              "bn": "Reduce to a minimal example"
+            },
+            {
+              "en": "Test a hypothesis with one change",
+              "bn": "Test a hypothesis with one change"
+            },
+            {
+              "en": "Run regression and edge-case tests",
+              "bn": "Run regression and edge-case tests"
             }
           ]
         },
@@ -7701,6 +8040,34 @@
               "en": "Challenge 2: Create a package with __init__.py and a clear folder structure.",
               "bn": "Challenge 2: Create a package with __init__.py and a clear folder structure."
             }
+          ],
+          "requiredConcepts": [
+            "modules",
+            "imports",
+            "functions",
+            "packages"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Identify separate responsibilities",
+              "bn": "Identify separate responsibilities"
+            },
+            {
+              "en": "Move related logic into modules",
+              "bn": "Move related logic into modules"
+            },
+            {
+              "en": "Define a small public interface",
+              "bn": "Define a small public interface"
+            },
+            {
+              "en": "Import modules without circular dependencies",
+              "bn": "Import modules without circular dependencies"
+            },
+            {
+              "en": "Test each module independently",
+              "bn": "Test each module independently"
+            }
           ]
         },
         {
@@ -7815,6 +8182,34 @@
               "en": "Challenge 2: Write a backup before replacing an existing data file.",
               "bn": "Challenge 2: Write a backup before replacing an existing data file."
             }
+          ],
+          "requiredConcepts": [
+            "pathlib",
+            "json",
+            "context managers",
+            "exceptions"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Choose a data format",
+              "bn": "Choose a data format"
+            },
+            {
+              "en": "Build a safe file path",
+              "bn": "Build a safe file path"
+            },
+            {
+              "en": "Write data with explicit encoding",
+              "bn": "Write data with explicit encoding"
+            },
+            {
+              "en": "Read and validate stored data",
+              "bn": "Read and validate stored data"
+            },
+            {
+              "en": "Handle missing or malformed files",
+              "bn": "Handle missing or malformed files"
+            }
           ]
         },
         {
@@ -7928,6 +8323,35 @@
             {
               "en": "Challenge 2: Review accessibility, privacy and error messages before release.",
               "bn": "Challenge 2: Review accessibility, privacy and error messages before release."
+            }
+          ],
+          "requiredConcepts": [
+            "problem solving",
+            "functions",
+            "testing",
+            "documentation",
+            "review"
+          ],
+          "developmentSteps": [
+            {
+              "en": "Choose a useful real problem",
+              "bn": "Choose a useful real problem"
+            },
+            {
+              "en": "Define acceptance criteria",
+              "bn": "Define acceptance criteria"
+            },
+            {
+              "en": "Build a minimum working version",
+              "bn": "Build a minimum working version"
+            },
+            {
+              "en": "Test edge cases and fix defects",
+              "bn": "Test edge cases and fix defects"
+            },
+            {
+              "en": "Document usage and limitations",
+              "bn": "Document usage and limitations"
             }
           ]
         }
