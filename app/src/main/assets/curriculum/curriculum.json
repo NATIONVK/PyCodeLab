@@ -74,7 +74,25 @@
               "en": "print() writes values to standard output.",
               "bn": "print() value-কে standard output-এ দেখায়।"
             }
-          }
+          },
+          "keyPoints": [
+            {
+              "en": "A Python program is a sequence of instructions executed by the interpreter.",
+              "bn": "Python program হলো interpreter দ্বারা চালানো নির্দেশনার ধারাবাহিকতা।"
+            },
+            {
+              "en": "print() displays values; parentheses hold the function argument.",
+              "bn": "print() value দেখায় এবং parentheses-এর মধ্যে function argument থাকে।"
+            },
+            {
+              "en": "Text values are written inside matching single or double quotation marks.",
+              "bn": "Text value single অথবা double quotation mark-এর মধ্যে লিখতে হয়।"
+            },
+            {
+              "en": "Python runs statements in order unless control flow changes that order.",
+              "bn": "Control flow পরিবর্তন না করলে Python statement-গুলো ধারাবাহিকভাবে চালায়।"
+            }
+          ]
         },
         {
           "id": "l1-02",
@@ -137,7 +155,25 @@
               "en": "A decimal number is a float.",
               "bn": "দশমিক সংখ্যার type হলো float।"
             }
-          }
+          },
+          "keyPoints": [
+            {
+              "en": "int represents whole numbers such as -4, 0 and 25.",
+              "bn": "int দিয়ে -4, 0 এবং 25-এর মতো পূর্ণসংখ্যা প্রকাশ করা হয়।"
+            },
+            {
+              "en": "float represents numbers with a fractional part, such as 3.14.",
+              "bn": "float দিয়ে 3.14-এর মতো ভগ্নাংশযুক্ত সংখ্যা প্রকাশ করা হয়।"
+            },
+            {
+              "en": "str stores text and bool stores either True or False.",
+              "bn": "str text সংরক্ষণ করে এবং bool শুধু True অথবা False রাখে।"
+            },
+            {
+              "en": "Use type(value) to inspect the type of a value.",
+              "bn": "কোনো value-এর type জানতে type(value) ব্যবহার করুন।"
+            }
+          ]
         },
         {
           "id": "l1-03",
@@ -196,7 +232,25 @@
               "en": "Uppercase and lowercase letters are treated differently.",
               "bn": "বড় হাতের ও ছোট হাতের অক্ষর আলাদা হিসেবে গণ্য হয়।"
             }
-          }
+          },
+          "keyPoints": [
+            {
+              "en": "Assignment with = binds a name to a value; it is not a comparison.",
+              "bn": "= দিয়ে variable-এ value assign করা হয়; এটি comparison নয়।"
+            },
+            {
+              "en": "Python variable names are case-sensitive: score and Score are different.",
+              "bn": "Python variable name case-sensitive, তাই score এবং Score আলাদা।"
+            },
+            {
+              "en": "Use descriptive snake_case names such as total_marks.",
+              "bn": "total_marks-এর মতো অর্থবোধক snake_case নাম ব্যবহার করুন।"
+            },
+            {
+              "en": "A variable can be reassigned to refer to another value.",
+              "bn": "একটি variable-এ পরবর্তীতে নতুন value assign করা যায়।"
+            }
+          ]
         },
         {
           "id": "l1-04",
@@ -259,7 +313,25 @@
               "en": "input() returns entered text as a string.",
               "bn": "input() দেওয়া text-কে string হিসেবে return করে।"
             }
-          }
+          },
+          "keyPoints": [
+            {
+              "en": "input() pauses and reads a line of text from standard input.",
+              "bn": "input() অপেক্ষা করে standard input থেকে এক লাইন text নেয়।"
+            },
+            {
+              "en": "Convert numeric text with int() or float() before arithmetic.",
+              "bn": "গণনার আগে numeric text-কে int() অথবা float() দিয়ে convert করুন।"
+            },
+            {
+              "en": "print() can display multiple values separated by commas.",
+              "bn": "print() comma দিয়ে আলাদা করে একাধিক value দেখাতে পারে।"
+            },
+            {
+              "en": "An f-string inserts expressions inside braces, for example f'Hi {name}'.",
+              "bn": "f-string-এর braces-এর মধ্যে expression বসানো যায়, যেমন f'Hi {name}'।"
+            }
+          ]
         }
       ]
     },
@@ -336,7 +408,25 @@
               "en": "elif means else if.",
               "bn": "elif অর্থ else if।"
             }
-          }
+          },
+          "keyPoints": [
+            {
+              "en": "An if block runs only when its condition evaluates to True.",
+              "bn": "if block-এর condition True হলে তবেই block-এর code চলে।"
+            },
+            {
+              "en": "elif checks another condition when earlier conditions were False.",
+              "bn": "আগের condition False হলে elif আরেকটি condition পরীক্ষা করে।"
+            },
+            {
+              "en": "else handles the remaining cases and does not take a condition.",
+              "bn": "বাকি সব ক্ষেত্রে else চলে এবং এর পাশে condition লাগে না।"
+            },
+            {
+              "en": "Indentation defines the body of each conditional block.",
+              "bn": "Indentation দিয়ে conditional block-এর ভেতরের code নির্ধারিত হয়।"
+            }
+          ]
         }
       ]
     },
