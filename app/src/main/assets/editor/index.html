@@ -43,7 +43,7 @@ window.addEventListener('load',()=>{
  }
  editor.init(active().code);
  editor.getValue=()=>window.PythonMasterEditor.getValue();
- window.setEditorValue=value=>{active().code=value;editor.setEditorValue(value)};
+ window.setEditorValue=value=>{const next=String(value??"");if(editor.getValue()===next)return;active().code=next;editor.setEditorValue(next)};
  renderTabs();
  document.getElementById('newFile').addEventListener('click',()=>{
   const name=prompt('New Python file name','untitled.py');if(!name)return;
