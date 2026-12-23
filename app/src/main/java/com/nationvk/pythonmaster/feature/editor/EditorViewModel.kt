@@ -203,6 +203,7 @@ class EditorViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = before.copy(isProjectBusy = true, projectMessage = null)
             runCatching {
+                saveActiveIfDirty(before)
                 val project = LocalProject(name)
                 projectRepository.deleteFile(project, before.activeFilePath)
                 projectRepository.readFile(project, "main.py") to projectRepository.listFiles(project)
