@@ -2484,7 +2484,393 @@
         "en": "Start working with useful standard and third-party libraries.",
         "bn": "গুরুত্বপূর্ণ standard ও third-party library ব্যবহার শিখুন।"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "l7-01",
+          "title": {
+            "en": "Python Collections: Counter and deque",
+            "bn": "Python Collections: Counter and deque"
+          },
+          "durationMinutes": 24,
+          "topic": "collections",
+          "definition": {
+            "en": "The collections module provides specialized containers beyond built-in lists and dictionaries.",
+            "bn": "collections module built-in list ও dictionary-এর বাইরে বিশেষ container দেয়।"
+          },
+          "explanation": {
+            "en": "Use Counter for frequency counts, defaultdict for automatic defaults and deque for efficient operations at both ends.",
+            "bn": "Frequency count-এর জন্য Counter, automatic default-এর জন্য defaultdict এবং দুই প্রান্তে efficient operation-এর জন্য deque ব্যবহার করুন।"
+          },
+          "syntax": "from collections import Counter, deque",
+          "example": "from collections import Counter, deque\nwords = [\"python\", \"code\", \"python\"]\nprint(Counter(words)[\"python\"])\nqueue = deque([\"A\", \"B\"])\nqueue.append(\"C\")\nprint(queue.popleft())",
+          "expectedOutput": "2\nA",
+          "realWorld": {
+            "en": "Useful for real applications, data processing and automation.",
+            "bn": "বাস্তব application, data processing ও automation-এ কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Check inputs and handle expected errors.",
+              "bn": "Input যাচাই করুন এবং সম্ভাব্য error handle করুন।"
+            },
+            {
+              "en": "Use the documented API correctly.",
+              "bn": "Documented API সঠিকভাবে ব্যবহার করুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Count the letter a in banana using Counter.",
+              "bn": "Count the letter a in banana using Counter."
+            },
+            "starterCode": "from collections import Counter\nword = \"banana\"",
+            "solution": "from collections import Counter\nword = \"banana\"\nprint(Counter(word)[\"a\"])"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which type supports efficient operations at both ends?",
+              "bn": "Which type supports efficient operations at both ends?"
+            },
+            "options": [
+              {
+                "en": "deque",
+                "bn": "deque"
+              },
+              {
+                "en": "float",
+                "bn": "float"
+              },
+              {
+                "en": "range",
+                "bn": "range"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "deque supports efficient operations at both ends.",
+              "bn": "deque supports efficient operations at both ends."
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Understand the concept and its purpose.",
+              "bn": "Concept ও এর ব্যবহার বুঝুন।"
+            },
+            {
+              "en": "Practise with small examples.",
+              "bn": "ছোট example দিয়ে practice করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l7-02",
+          "title": {
+            "en": "Date and Time with datetime",
+            "bn": "Date and Time with datetime"
+          },
+          "durationMinutes": 24,
+          "topic": "datetime",
+          "definition": {
+            "en": "The datetime module works with dates, times, durations and time zones.",
+            "bn": "datetime module date, time, duration ও time zone নিয়ে কাজ করে।"
+          },
+          "explanation": {
+            "en": "Use date.today(), datetime.now(), timedelta for arithmetic and strftime() for formatting. Prefer timezone-aware values across regions.",
+            "bn": "date.today(), datetime.now(), হিসাবের জন্য timedelta এবং format-এর জন্য strftime() ব্যবহার করুন। বিভিন্ন অঞ্চলে timezone-aware value ব্যবহার করুন।"
+          },
+          "syntax": "from datetime import date, timedelta",
+          "example": "from datetime import date, timedelta\ntoday = date(2026, 12, 23)\nprint((today + timedelta(days=7)).isoformat())",
+          "expectedOutput": "2026-12-30",
+          "realWorld": {
+            "en": "Useful for real applications, data processing and automation.",
+            "bn": "বাস্তব application, data processing ও automation-এ কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Check inputs and handle expected errors.",
+              "bn": "Input যাচাই করুন এবং সম্ভাব্য error handle করুন।"
+            },
+            {
+              "en": "Use the documented API correctly.",
+              "bn": "Documented API সঠিকভাবে ব্যবহার করুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create 2026-01-01 and print the date 10 days later.",
+              "bn": "Create 2026-01-01 and print the date 10 days later."
+            },
+            "starterCode": "from datetime import date, timedelta\nstart = date(2026, 1, 1)",
+            "solution": "from datetime import date, timedelta\nstart = date(2026, 1, 1)\nprint((start + timedelta(days=10)).isoformat())"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which class represents a duration?",
+              "bn": "Which class represents a duration?"
+            },
+            "options": [
+              {
+                "en": "timedelta",
+                "bn": "timedelta"
+              },
+              {
+                "en": "datetime",
+                "bn": "datetime"
+              },
+              {
+                "en": "date",
+                "bn": "date"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "timedelta represents a duration between dates or times.",
+              "bn": "timedelta represents a duration between dates or times."
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Understand the concept and its purpose.",
+              "bn": "Concept ও এর ব্যবহার বুঝুন।"
+            },
+            {
+              "en": "Practise with small examples.",
+              "bn": "ছোট example দিয়ে practice করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l7-03",
+          "title": {
+            "en": "CSV and pathlib",
+            "bn": "CSV and pathlib"
+          },
+          "durationMinutes": 24,
+          "topic": "csv-pathlib",
+          "definition": {
+            "en": "The csv module reads and writes tabular text data, while pathlib provides object-oriented filesystem paths.",
+            "bn": "csv module tabular text data পড়ে ও লেখে, আর pathlib object-oriented file path দেয়।"
+          },
+          "explanation": {
+            "en": "Use csv.DictReader and DictWriter for named columns. Use Path to build and inspect paths. Open CSV files with newline=\"\" and explicit encoding.",
+            "bn": "Named column-এর জন্য csv.DictReader ও DictWriter ব্যবহার করুন। Path দিয়ে path তৈরি ও পরীক্ষা করুন। CSV খুলতে newline=\"\" ও encoding নির্দিষ্ট করুন।"
+          },
+          "syntax": "import csv\nfrom pathlib import Path",
+          "example": "from pathlib import Path\nfile_path = Path(\"report.csv\")\nprint(file_path.suffix)",
+          "expectedOutput": ".csv",
+          "realWorld": {
+            "en": "Useful for real applications, data processing and automation.",
+            "bn": "বাস্তব application, data processing ও automation-এ কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Check inputs and handle expected errors.",
+              "bn": "Input যাচাই করুন এবং সম্ভাব্য error handle করুন।"
+            },
+            {
+              "en": "Use the documented API correctly.",
+              "bn": "Documented API সঠিকভাবে ব্যবহার করুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a Path for report.csv and print its suffix.",
+              "bn": "Create a Path for report.csv and print its suffix."
+            },
+            "starterCode": "from pathlib import Path\nfile_path = Path(\"report.csv\")",
+            "solution": "from pathlib import Path\nfile_path = Path(\"report.csv\")\nprint(file_path.suffix)"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which object represents filesystem paths?",
+              "bn": "Which object represents filesystem paths?"
+            },
+            "options": [
+              {
+                "en": "pathlib.Path",
+                "bn": "pathlib.Path"
+              },
+              {
+                "en": "math.sqrt",
+                "bn": "math.sqrt"
+              },
+              {
+                "en": "json.loads",
+                "bn": "json.loads"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "pathlib.Path represents filesystem paths with useful methods.",
+              "bn": "pathlib.Path represents filesystem paths with useful methods."
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Understand the concept and its purpose.",
+              "bn": "Concept ও এর ব্যবহার বুঝুন।"
+            },
+            {
+              "en": "Practise with small examples.",
+              "bn": "ছোট example দিয়ে practice করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l7-04",
+          "title": {
+            "en": "JSON Data Handling",
+            "bn": "JSON Data Handling"
+          },
+          "durationMinutes": 24,
+          "topic": "json",
+          "definition": {
+            "en": "JSON is a text format for exchanging structured data such as objects, arrays, strings and numbers.",
+            "bn": "JSON হলো object, array, string ও number-এর মতো structured data আদান-প্রদানের text format।"
+          },
+          "explanation": {
+            "en": "Use json.dumps() to convert Python data to JSON text and json.loads() to parse JSON text. For files, use json.dump() and json.load().",
+            "bn": "Python data-কে JSON text করতে json.dumps() এবং JSON parse করতে json.loads() ব্যবহার করুন। File-এর জন্য json.dump() ও json.load() ব্যবহার করুন।"
+          },
+          "syntax": "json_text = json.dumps(data)\ndata = json.loads(json_text)",
+          "example": "import json\nstudent = {\"name\": \"Rafi\", \"score\": 88}\ntext = json.dumps(student)\nrestored = json.loads(text)\nprint(restored[\"score\"])",
+          "expectedOutput": "88",
+          "realWorld": {
+            "en": "Useful for real applications, data processing and automation.",
+            "bn": "বাস্তব application, data processing ও automation-এ কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Check inputs and handle expected errors.",
+              "bn": "Input যাচাই করুন এবং সম্ভাব্য error handle করুন।"
+            },
+            {
+              "en": "Use the documented API correctly.",
+              "bn": "Documented API সঠিকভাবে ব্যবহার করুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Convert a city dictionary to JSON text and parse it back.",
+              "bn": "Convert a city dictionary to JSON text and parse it back."
+            },
+            "starterCode": "import json\nplace = {\"city\": \"Dhaka\"}",
+            "solution": "import json\nplace = {\"city\": \"Dhaka\"}\ntext = json.dumps(place)\nprint(json.loads(text)[\"city\"])"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which function parses JSON text into Python data?",
+              "bn": "Which function parses JSON text into Python data?"
+            },
+            "options": [
+              {
+                "en": "json.loads()",
+                "bn": "json.loads()"
+              },
+              {
+                "en": "json.dumps()",
+                "bn": "json.dumps()"
+              },
+              {
+                "en": "json.dump()",
+                "bn": "json.dump()"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "json.loads() parses a JSON string into Python objects.",
+              "bn": "json.loads() parses a JSON string into Python objects."
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Understand the concept and its purpose.",
+              "bn": "Concept ও এর ব্যবহার বুঝুন।"
+            },
+            {
+              "en": "Practise with small examples.",
+              "bn": "ছোট example দিয়ে practice করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l7-05",
+          "title": {
+            "en": "HTTP APIs and urllib",
+            "bn": "HTTP APIs and urllib"
+          },
+          "durationMinutes": 24,
+          "topic": "http-api",
+          "definition": {
+            "en": "An API lets programs exchange data; HTTP APIs commonly return structured responses such as JSON.",
+            "bn": "API program-কে data আদান-প্রদান করতে দেয়; HTTP API সাধারণত JSON-এর মতো structured response দেয়।"
+          },
+          "explanation": {
+            "en": "Use urllib.request.Request to construct a request and urlopen() to send it. Read and decode the response, then parse JSON. Handle network errors and keep credentials out of source code.",
+            "bn": "Request তৈরিতে urllib.request.Request এবং পাঠাতে urlopen() ব্যবহার করুন। Response পড়ে decode করে JSON parse করুন। Network error handle করুন এবং credential source code-এ রাখবেন না।"
+          },
+          "syntax": "from urllib.request import Request, urlopen",
+          "example": "from urllib.request import Request\nrequest = Request(\"https://example.com/data.json\", headers={\"Accept\": \"application/json\"})\nprint(request.get_header(\"Accept\"))",
+          "expectedOutput": "application/json",
+          "realWorld": {
+            "en": "Useful for real applications, data processing and automation.",
+            "bn": "বাস্তব application, data processing ও automation-এ কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Check inputs and handle expected errors.",
+              "bn": "Input যাচাই করুন এবং সম্ভাব্য error handle করুন।"
+            },
+            {
+              "en": "Use the documented API correctly.",
+              "bn": "Documented API সঠিকভাবে ব্যবহার করুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a Request for a JSON endpoint with an Accept header. Do not send a network request.",
+              "bn": "Create a Request for a JSON endpoint with an Accept header. Do not send a network request."
+            },
+            "starterCode": "from urllib.request import Request\nurl = \"https://example.com/data.json\"",
+            "solution": "from urllib.request import Request\nrequest = Request(\"https://example.com/data.json\", headers={\"Accept\": \"application/json\"})\nprint(request.get_header(\"Accept\"))"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which function opens an HTTP URL request?",
+              "bn": "Which function opens an HTTP URL request?"
+            },
+            "options": [
+              {
+                "en": "urlopen()",
+                "bn": "urlopen()"
+              },
+              {
+                "en": "json.dumps()",
+                "bn": "json.dumps()"
+              },
+              {
+                "en": "Path()",
+                "bn": "Path()"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "urllib.request.urlopen() opens the URL and returns a response object.",
+              "bn": "urllib.request.urlopen() opens the URL and returns a response object."
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Understand the concept and its purpose.",
+              "bn": "Concept ও এর ব্যবহার বুঝুন।"
+            },
+            {
+              "en": "Practise with small examples.",
+              "bn": "ছোট example দিয়ে practice করুন।"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "level-8",
