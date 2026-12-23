@@ -6211,24 +6211,24 @@
           "id": "l9-01",
           "title": {
             "en": "Mini Project 1: Calculator Application",
-            "bn": "Mini Project 1: Calculator Application"
+            "bn": "মিনি প্রজেক্ট ১: ক্যালকুলেটর অ্যাপ্লিকেশন"
           },
           "durationMinutes": 35,
           "topic": "mini-calculator",
           "definition": {
             "en": "A calculator reads two numbers and performs a selected arithmetic operation.",
-            "bn": "A calculator reads two numbers and performs a selected arithmetic operation."
+            "bn": "Calculator দুইটি সংখ্যা নিয়ে নির্বাচিত গাণিতিক কাজ সম্পন্ন করে।"
           },
           "explanation": {
             "en": "Build a menu-driven calculator. Convert text input to float, validate the operator, and handle division by zero. Functions keep each operation small and testable.",
-            "bn": "Build a menu-driven calculator. Convert text input to float, validate the operator, and handle division by zero. Functions keep each operation small and testable."
+            "bn": "Menu-driven calculator তৈরি করুন। Text input-কে float-এ রূপান্তর করুন, operator যাচাই করুন এবং শূন্য দিয়ে ভাগ প্রতিরোধ করুন। Function ব্যবহার করলে প্রতিটি operation আলাদা ও পরীক্ষা করা সহজ হয়।"
           },
           "syntax": "def calculate(a, operator, b):",
           "example": "def calculate(a, operator, b):\n    if operator == \"+\":\n        return a + b\n    if operator == \"-\":\n        return a - b\n    if operator == \"*\":\n        return a * b\n    if operator == \"/\":\n        if b == 0:\n            raise ZeroDivisionError(\"Cannot divide by zero\")\n        return a / b\n    raise ValueError(\"Unknown operator\")\n\ntry:\n    first = float(input(\"First number: \"))\n    operator = input(\"Operator (+, -, *, /): \").strip()\n    second = float(input(\"Second number: \"))\n    print(\"Result:\", calculate(first, operator, second))\nexcept ValueError as error:\n    print(\"Input error:\", error)\nexcept ZeroDivisionError as error:\n    print(\"Math error:\", error)",
           "expectedOutput": "First number: 12\nOperator (+, -, *, /): *\nSecond number: 3\nResult: 36.0",
           "realWorld": {
             "en": "A calculator demonstrates input conversion, branching, functions and error handling.",
-            "bn": "A calculator demonstrates input conversion, branching, functions and error handling."
+            "bn": "Calculator input conversion, branching, function এবং error handling শেখায়।"
           },
           "mistakes": [
             {
@@ -6243,7 +6243,7 @@
           "exercise": {
             "prompt": {
               "en": "Add exponentiation and remainder operations.",
-              "bn": "Add exponentiation and remainder operations."
+              "bn": "দুইটি সংখ্যা নিয়ে যোগ, বিয়োগ, গুণ ও ভাগ করার calculator তৈরি করুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "def calculate(a, operator, b):\n    if operator == \"+\": return a + b\n    if operator == \"-\": return a - b\n    if operator == \"*\": return a * b\n    if operator == \"/\":\n        if b == 0: raise ZeroDivisionError(\"Cannot divide by zero\")\n        return a / b\n    if operator == \"**\": return a ** b\n    if operator == \"%\":\n        if b == 0: raise ZeroDivisionError(\"Cannot take remainder with zero\")\n        return a % b\n    raise ValueError(\"Unknown operator\")\nprint(calculate(2, \"**\", 5))"
@@ -6251,7 +6251,7 @@
           "quiz": {
             "question": {
               "en": "Which error should be handled when dividing by zero?",
-              "bn": "Which error should be handled when dividing by zero?"
+              "bn": "শূন্য দিয়ে ভাগ করলে কোন error handle করতে হবে?"
             },
             "options": [
               {
@@ -6270,7 +6270,7 @@
             "correctIndex": 0,
             "explanation": {
               "en": "Python raises ZeroDivisionError when a number is divided by zero.",
-              "bn": "Python raises ZeroDivisionError when a number is divided by zero."
+              "bn": "শূন্য দিয়ে ভাগ করলে Python ZeroDivisionError দেয়।"
             }
           },
           "keyPoints": [
@@ -6292,21 +6292,21 @@
               "code": "def calculate(a, operator, b):",
               "explanation": {
                 "en": "The function receives two operands and an operator.",
-                "bn": "The function receives two operands and an operator."
+                "bn": "এই লাইনে def calculate(a, operator, b): অংশটি the function receives two operands and an operator."
               }
             },
             {
               "code": "if operator == \"+\":",
               "explanation": {
                 "en": "This branch checks whether addition was selected.",
-                "bn": "This branch checks whether addition was selected."
+                "bn": "এই লাইনে if operator == \"+\": অংশটি this branch checks whether addition was selected."
               }
             },
             {
               "code": "raise ZeroDivisionError(...)",
               "explanation": {
                 "en": "This stops the calculation with a clear arithmetic error.",
-                "bn": "This stops the calculation with a clear arithmetic error."
+                "bn": "এই লাইনে raise ZeroDivisionError(...) অংশটি this stops the calculation with a clear arithmetic error."
               }
             }
           ],
@@ -6353,24 +6353,24 @@
           "id": "l9-02",
           "title": {
             "en": "Mini Project 2: Number Guessing Game",
-            "bn": "Mini Project 2: Number Guessing Game"
+            "bn": "মিনি প্রজেক্ট ২: Number Guessing Game"
           },
           "durationMinutes": 30,
           "topic": "mini-guessing-game",
           "definition": {
             "en": "A number guessing game gives feedback until the player finds a hidden number.",
-            "bn": "A number guessing game gives feedback until the player finds a hidden number."
+            "bn": "Number guessing game-এ player একটি গোপন সংখ্যা অনুমান করে এবং সঠিক না হওয়া পর্যন্ত hint পায়।"
           },
           "explanation": {
             "en": "Use random.randint to choose a target. A loop repeats guesses, comparisons provide hints, and a counter records attempts. Validate numeric input with try/except.",
-            "bn": "Use random.randint to choose a target. A loop repeats guesses, comparisons provide hints, and a counter records attempts. Validate numeric input with try/except."
+            "bn": "random.randint দিয়ে target নির্বাচন করুন। Loop বারবার guess নেয়, comparison hint দেয় এবং counter attempt গুনে রাখে। try/except দিয়ে non-numeric input যাচাই করুন।"
           },
           "syntax": "target = random.randint(1, 20)",
           "example": "import random\ntarget = random.randint(1, 20)\nattempts = 0\nwhile True:\n    try:\n        guess = int(input(\"Guess 1-20: \"))\n    except ValueError:\n        print(\"Enter a whole number.\")\n        continue\n    if not 1 <= guess <= 20:\n        print(\"Choose a number from 1 to 20.\")\n        continue\n    attempts += 1\n    if guess < target:\n        print(\"Too low\")\n    elif guess > target:\n        print(\"Too high\")\n    else:\n        print(f\"Correct in {attempts} attempts!\")\n        break",
           "expectedOutput": "Guess 1-20: 10\nToo low\nGuess 1-20: 16\nCorrect in 2 attempts!",
           "realWorld": {
             "en": "Guessing games teach loops, conditions, random values and robust input handling.",
-            "bn": "Guessing games teach loops, conditions, random values and robust input handling."
+            "bn": "এই game loop, condition, random value এবং input handling শেখায়।"
           },
           "mistakes": [
             {
@@ -6385,7 +6385,7 @@
           "exercise": {
             "prompt": {
               "en": "Add a maximum of six valid attempts and reveal the answer if the player loses.",
-              "bn": "Add a maximum of six valid attempts and reveal the answer if the player loses."
+              "bn": "সর্বোচ্চ ছয়টি valid attempt-এর সুযোগ দিন এবং হেরে গেলে সঠিক সংখ্যা দেখান।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "import random\ntarget = random.randint(1, 20)\nfor attempt in range(1, 7):\n    try:\n        guess = int(input(\"Guess 1-20: \"))\n    except ValueError:\n        print(\"Enter a whole number.\")\n        continue\n    if not 1 <= guess <= 20:\n        print(\"Out of range\")\n        continue\n    if guess == target:\n        print(\"You won in\", attempt, \"attempts\")\n        break\n    print(\"Too low\" if guess < target else \"Too high\")\nelse:\n    print(\"The answer was\", target)"
@@ -6393,7 +6393,7 @@
           "quiz": {
             "question": {
               "en": "Which function selects a random integer from an inclusive range?",
-              "bn": "Which function selects a random integer from an inclusive range?"
+              "bn": "কোন function নির্দিষ্ট range থেকে random integer নির্বাচন করে?"
             },
             "options": [
               {
@@ -6412,7 +6412,7 @@
             "correctIndex": 0,
             "explanation": {
               "en": "random.randint(a, b) can return either endpoint a or b.",
-              "bn": "random.randint(a, b) can return either endpoint a or b."
+              "bn": "random.randint(a, b) উভয় endpoint-সহ integer দিতে পারে।"
             }
           },
           "keyPoints": [
@@ -6434,21 +6434,21 @@
               "code": "target = random.randint(1, 20)",
               "explanation": {
                 "en": "The target is selected randomly between 1 and 20, including both endpoints.",
-                "bn": "The target is selected randomly between 1 and 20, including both endpoints."
+                "bn": "এই লাইনে target = random.randint(1, 20) অংশটি the target is selected randomly between 1 and 20, including both endpoints."
               }
             },
             {
               "code": "while True:",
               "explanation": {
                 "en": "The loop continues until a break statement ends the game.",
-                "bn": "The loop continues until a break statement ends the game."
+                "bn": "এই লাইনে while True: অংশটি the loop continues until a break statement ends the game."
               }
             },
             {
               "code": "if guess < target:",
               "explanation": {
                 "en": "The comparison decides which hint to show.",
-                "bn": "The comparison decides which hint to show."
+                "bn": "এই লাইনে if guess < target: অংশটি the comparison decides which hint to show."
               }
             }
           ],
@@ -6495,24 +6495,24 @@
           "id": "l9-03",
           "title": {
             "en": "Mini Project 3: To-Do List Manager",
-            "bn": "Mini Project 3: To-Do List Manager"
+            "bn": "মিনি প্রজেক্ট ৩: To-Do List Manager"
           },
           "durationMinutes": 35,
           "topic": "mini-todo",
           "definition": {
             "en": "A to-do manager stores tasks and lets a user add, view, complete and remove them.",
-            "bn": "A to-do manager stores tasks and lets a user add, view, complete and remove them."
+            "bn": "To-do manager task সংরক্ষণ করে এবং task যোগ, দেখা, complete ও delete করতে দেয়।"
           },
           "explanation": {
             "en": "Represent each task as a dictionary with title and completed fields. A list stores all tasks. Use numbered menu choices and validate indexes before changing the list.",
-            "bn": "Represent each task as a dictionary with title and completed fields. A list stores all tasks. Use numbered menu choices and validate indexes before changing the list."
+            "bn": "প্রতিটি task-কে title ও completed field-সহ dictionary হিসেবে রাখুন। সব task একটি list-এ রাখুন। Menu choice এবং list index পরিবর্তনের আগে যাচাই করুন।"
           },
           "syntax": "tasks = []",
           "example": "tasks = []\n\ndef show_tasks():\n    if not tasks:\n        print(\"No tasks yet.\")\n    for number, task in enumerate(tasks, 1):\n        mark = \"x\" if task[\"done\"] else \" \"\n        print(f\"{number}. [{mark}] {task['title']}\")\n\ndef add_task(title):\n    if title.strip():\n        tasks.append({\"title\": title.strip(), \"done\": False})\n\nadd_task(\"Practise Python\")\nadd_task(\"Review functions\")\nshow_tasks()\ntasks[0][\"done\"] = True\nshow_tasks()",
           "expectedOutput": "1. [ ] Practise Python\n2. [ ] Review functions\n1. [x] Practise Python\n2. [ ] Review functions",
           "realWorld": {
             "en": "Task lists model everyday productivity tools and practise mutable data structures.",
-            "bn": "Task lists model everyday productivity tools and practise mutable data structures."
+            "bn": "Task list দৈনন্দিন productivity tool-এর ধারণা শেখায় এবং mutable data structure অনুশীলন করায়।"
           },
           "mistakes": [
             {
@@ -6527,7 +6527,7 @@
           "exercise": {
             "prompt": {
               "en": "Add a remove_task(number) function that safely rejects invalid task numbers.",
-              "bn": "Add a remove_task(number) function that safely rejects invalid task numbers."
+              "bn": "নিরাপদে task delete করার জন্য remove_task(number) function যোগ করুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "tasks = [{\"title\": \"Read\", \"done\": False}, {\"title\": \"Code\", \"done\": True}]\ndef remove_task(number):\n    if 1 <= number <= len(tasks):\n        return tasks.pop(number - 1)\n    raise IndexError(\"Task number does not exist\")\nremoved = remove_task(1)\nprint(\"Removed:\", removed[\"title\"])\nprint(\"Remaining:\", len(tasks))"
@@ -6535,26 +6535,26 @@
           "quiz": {
             "question": {
               "en": "Why does a displayed task number use number - 1 for list access?",
-              "bn": "Why does a displayed task number use number - 1 for list access?"
+              "bn": "List access-এর আগে displayed task number থেকে এক কমানো হয় কেন?"
             },
             "options": [
               {
                 "en": "Displayed numbers start at 1; list indexes start at 0",
-                "bn": "Displayed numbers start at 1; list indexes start at 0"
+                "bn": "Displayed number 1 থেকে শুরু, list index 0 থেকে"
               },
               {
                 "en": "Python lists start at 1",
-                "bn": "Python lists start at 1"
+                "bn": "Python list 1 থেকে শুরু"
               },
               {
                 "en": "It sorts tasks",
-                "bn": "It sorts tasks"
+                "bn": "এতে list sort হয়"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "Python sequences use zero-based indexes, while menu numbering is easier for people starting at one.",
-              "bn": "Python sequences use zero-based indexes, while menu numbering is easier for people starting at one."
+              "bn": "Python sequence index শূন্য থেকে শুরু হয়, কিন্তু user-friendly menu numbering এক থেকে শুরু হয়।"
             }
           },
           "keyPoints": [
@@ -6576,21 +6576,21 @@
               "code": "tasks = []",
               "explanation": {
                 "en": "The list starts empty and will hold task dictionaries.",
-                "bn": "The list starts empty and will hold task dictionaries."
+                "bn": "এই লাইনে tasks = [] অংশটি the list starts empty and will hold task dictionaries."
               }
             },
             {
               "code": "enumerate(tasks, 1)",
               "explanation": {
                 "en": "The second argument makes displayed numbering start at one.",
-                "bn": "The second argument makes displayed numbering start at one."
+                "bn": "এই লাইনে enumerate(tasks, 1) অংশটি the second argument makes displayed numbering start at one."
               }
             },
             {
               "code": "tasks[0][\"done\"] = True",
               "explanation": {
                 "en": "This updates the done field in the first task dictionary.",
-                "bn": "This updates the done field in the first task dictionary."
+                "bn": "এই লাইনে tasks[0][\"done\"] = True অংশটি this updates the done field in the first task dictionary."
               }
             }
           ],
@@ -6637,24 +6637,24 @@
           "id": "l9-04",
           "title": {
             "en": "Mini Project 4: Password Generator",
-            "bn": "Mini Project 4: Password Generator"
+            "bn": "মিনি প্রজেক্ট ৪: Password Generator"
           },
           "durationMinutes": 30,
           "topic": "mini-password",
           "definition": {
             "en": "A password generator creates a random string from a defined character set.",
-            "bn": "A password generator creates a random string from a defined character set."
+            "bn": "Password generator নির্দিষ্ট character set থেকে random password তৈরি করে।"
           },
           "explanation": {
             "en": "Use secrets.choice rather than random.choice for security-sensitive randomness. Validate the requested length and avoid printing or logging real passwords unnecessarily.",
-            "bn": "Use secrets.choice rather than random.choice for security-sensitive randomness. Validate the requested length and avoid printing or logging real passwords unnecessarily."
+            "bn": "Security-sensitive random selection-এর জন্য random.choice নয়, secrets.choice ব্যবহার করুন। Password length যাচাই করুন এবং বাস্তব password অপ্রয়োজনে print বা log করবেন না।"
           },
           "syntax": "secrets.choice(alphabet)",
           "example": "import secrets\nimport string\n\ndef generate_password(length=16, symbols=True):\n    if length < 12:\n        raise ValueError(\"Choose at least 12 characters\")\n    alphabet = string.ascii_letters + string.digits\n    if symbols:\n        alphabet += \"!@#$%^&*()-_\"\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\n\npassword = generate_password(18)\nprint(\"Generated password length:\", len(password))",
           "expectedOutput": "Generated password length: 18",
           "realWorld": {
             "en": "Password tools demonstrate secure random selection, string constants and validation.",
-            "bn": "Password tools demonstrate secure random selection, string constants and validation."
+            "bn": "Password generator secure random selection, string constant এবং validation শেখায়।"
           },
           "mistakes": [
             {
@@ -6669,7 +6669,7 @@
           "exercise": {
             "prompt": {
               "en": "Add an option that guarantees at least one uppercase, lowercase, digit and symbol.",
-              "bn": "Add an option that guarantees at least one uppercase, lowercase, digit and symbol."
+              "bn": "কমপক্ষে একটি uppercase, lowercase, digit ও symbol নিশ্চিত করার option যোগ করুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "import secrets\nimport string\ndef generate_password(length=16):\n    if length < 12: raise ValueError(\"Minimum length is 12\")\n    groups = [string.ascii_lowercase, string.ascii_uppercase, string.digits, \"!@#$%\"]\n    chars = [secrets.choice(group) for group in groups]\n    alphabet = \"\".join(groups)\n    chars.extend(secrets.choice(alphabet) for _ in range(length - len(chars)))\n    secrets.SystemRandom().shuffle(chars)\n    return \"\".join(chars)\nprint(\"Length:\", len(generate_password()))"
@@ -6677,7 +6677,7 @@
           "quiz": {
             "question": {
               "en": "Which module is designed for security-sensitive random choices?",
-              "bn": "Which module is designed for security-sensitive random choices?"
+              "bn": "Security-sensitive random choice-এর জন্য কোন module উপযুক্ত?"
             },
             "options": [
               {
@@ -6696,7 +6696,7 @@
             "correctIndex": 0,
             "explanation": {
               "en": "The secrets module provides cryptographically strong random values.",
-              "bn": "The secrets module provides cryptographically strong random values."
+              "bn": "secrets module cryptographically strong random value তৈরির জন্য তৈরি।"
             }
           },
           "keyPoints": [
@@ -6718,21 +6718,21 @@
               "code": "if length < 12:",
               "explanation": {
                 "en": "The function rejects lengths below the chosen minimum policy.",
-                "bn": "The function rejects lengths below the chosen minimum policy."
+                "bn": "এই লাইনে if length < 12: অংশটি the function rejects lengths below the chosen minimum policy."
               }
             },
             {
               "code": "alphabet += \"!@#$%^&*()-_\"",
               "explanation": {
                 "en": "Symbols are added only when the caller enables them.",
-                "bn": "Symbols are added only when the caller enables them."
+                "bn": "এই লাইনে alphabet += \"!@#$%^&*()-_\" অংশটি symbols are added only when the caller enables them."
               }
             },
             {
               "code": "secrets.choice(alphabet)",
               "explanation": {
                 "en": "A character is selected using the secrets module.",
-                "bn": "A character is selected using the secrets module."
+                "bn": "এই লাইনে secrets.choice(alphabet) অংশটি a character is selected using the secrets module."
               }
             }
           ],
@@ -6779,24 +6779,24 @@
           "id": "l9-05",
           "title": {
             "en": "Mini Project 5: Quiz Application",
-            "bn": "Mini Project 5: Quiz Application"
+            "bn": "মিনি প্রজেক্ট ৫: Quiz Application"
           },
           "durationMinutes": 35,
           "topic": "mini-quiz",
           "definition": {
             "en": "A quiz app presents questions, checks answers and calculates a score.",
-            "bn": "A quiz app presents questions, checks answers and calculates a score."
+            "bn": "Quiz app প্রশ্ন দেখায়, উত্তর যাচাই করে এবং score হিসাব করে।"
           },
           "explanation": {
             "en": "Store each question, options and correct index in a dictionary. Display one-based options, convert the chosen number to a zero-based index, and update the score only for valid answers.",
-            "bn": "Store each question, options and correct index in a dictionary. Display one-based options, convert the chosen number to a zero-based index, and update the score only for valid answers."
+            "bn": "প্রতিটি question, option ও correct index-কে dictionary-তে রাখুন। Option এক থেকে নম্বর দিন, কিন্তু user-এর choice list index-এর সঙ্গে তুলনা করার আগে এক কমান।"
           },
           "syntax": "questions = [{\"question\": \"...\", \"options\": [], \"answer\": 0}]",
           "example": "questions = [\n    {\"question\": \"Which type stores text?\", \"options\": [\"int\", \"str\", \"bool\"], \"answer\": 1},\n    {\"question\": \"What does len() return?\", \"options\": [\"Length\", \"Type\", \"Index\"], \"answer\": 0},\n]\nscore = 0\nfor item in questions:\n    print(item[\"question\"])\n    for number, option in enumerate(item[\"options\"], 1):\n        print(f\"{number}. {option}\")\n    try:\n        choice = int(input(\"Answer: \"))\n    except ValueError:\n        print(\"Invalid answer\")\n        continue\n    if 1 <= choice <= len(item[\"options\"]):\n        if choice - 1 == item[\"answer\"]:\n            score += 1\n            print(\"Correct!\")\n        else:\n            print(\"Incorrect\")\n    else:\n        print(\"Out of range\")\nprint(f\"Final score: {score}/{len(questions)}\")",
           "expectedOutput": "Which type stores text?\n1. int\n2. str\n3. bool\nAnswer: 2\nCorrect!\nFinal score: 1/2",
           "realWorld": {
             "en": "Quiz software combines structured data, iteration, validation and scoring.",
-            "bn": "Quiz software combines structured data, iteration, validation and scoring."
+            "bn": "Quiz software structured data, iteration, validation ও scoring একসঙ্গে শেখায়।"
           },
           "mistakes": [
             {
@@ -6811,7 +6811,7 @@
           "exercise": {
             "prompt": {
               "en": "Add a percentage score and show the correct answer after a wrong response.",
-              "bn": "Add a percentage score and show the correct answer after a wrong response."
+              "bn": "Percentage score হিসাব করুন এবং ভুল উত্তরের পরে সঠিক উত্তর দেখান।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "questions = [{\"question\": \"2 + 2?\", \"options\": [\"3\", \"4\"], \"answer\": 1}]\nscore = 0\nfor item in questions:\n    print(item[\"question\"])\n    for n, option in enumerate(item[\"options\"], 1): print(n, option)\n    try: choice = int(input(\"Answer: \"))\n    except ValueError: continue\n    if 1 <= choice <= len(item[\"options\"]):\n        if choice - 1 == item[\"answer\"]: score += 1\n        else: print(\"Correct answer:\", item[\"options\"][item[\"answer\"]])\npercent = score / len(questions) * 100\nprint(f\"Score: {score}/{len(questions)} ({percent:.0f}%)\")"
@@ -6819,26 +6819,26 @@
           "quiz": {
             "question": {
               "en": "Why is choice - 1 compared with the answer index?",
-              "bn": "Why is choice - 1 compared with the answer index?"
+              "bn": "Answer index-এর সঙ্গে তুলনার আগে choice থেকে এক কমানো হয় কেন?"
             },
             "options": [
               {
                 "en": "Menu choices start at 1 but indexes start at 0",
-                "bn": "Menu choices start at 1 but indexes start at 0"
+                "bn": "Menu choice 1 থেকে, index 0 থেকে"
               },
               {
                 "en": "To reverse the list",
-                "bn": "To reverse the list"
+                "bn": "List reverse করতে"
               },
               {
                 "en": "To convert text to float",
-                "bn": "To convert text to float"
+                "bn": "Text-কে float করতে"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "The visible option numbering starts at one, while Python list indexes start at zero.",
-              "bn": "The visible option numbering starts at one, while Python list indexes start at zero."
+              "bn": "User-এর option numbering এক থেকে শুরু, কিন্তু Python list index শূন্য থেকে শুরু।"
             }
           },
           "keyPoints": [
@@ -6860,21 +6860,21 @@
               "code": "for item in questions:",
               "explanation": {
                 "en": "The loop processes each question in order.",
-                "bn": "The loop processes each question in order."
+                "bn": "এই লাইনে for item in questions: অংশটি the loop processes each question in order."
               }
             },
             {
               "code": "enumerate(item[\"options\"], 1)",
               "explanation": {
                 "en": "This displays options using human-friendly one-based numbering.",
-                "bn": "This displays options using human-friendly one-based numbering."
+                "bn": "এই লাইনে enumerate(item[\"options\"], 1) অংশটি this displays options using human-friendly one-based numbering."
               }
             },
             {
               "code": "if choice - 1 == item[\"answer\"]:",
               "explanation": {
                 "en": "The entered number is converted to a list index before comparison.",
-                "bn": "The entered number is converted to a list index before comparison."
+                "bn": "এই লাইনে if choice - 1 == item[\"answer\"]: অংশটি the entered number is converted to a list index before comparison."
               }
             }
           ],
@@ -6922,24 +6922,24 @@
           "id": "l9-06",
           "title": {
             "en": "Mini Project 6: Digital Clock",
-            "bn": "Mini Project 6: Digital Clock"
+            "bn": "মিনি প্রজেক্ট ৬: Digital Clock"
           },
           "durationMinutes": 25,
           "topic": "mini-digital-clock",
           "definition": {
             "en": "A digital clock displays the current local time and refreshes it periodically.",
-            "bn": "A digital clock displays the current local time and refreshes it periodically."
+            "bn": "Digital clock বর্তমান local time দেখায় এবং নির্দিষ্ট বিরতিতে সময় refresh করে।"
           },
           "explanation": {
             "en": "Use datetime.now() to read local device time and strftime() to format it. A console version can refresh using time.sleep(); in an Android app, the UI should own its lifecycle rather than running an endless background loop.",
-            "bn": "Use datetime.now() to read local device time and strftime() to format it. A console version can refresh using time.sleep(); in an Android app, the UI should own its lifecycle rather than running an endless background loop."
+            "bn": "datetime.now() দিয়ে device-এর local time নিন এবং strftime() দিয়ে format করুন। Console example-এ time.sleep() ব্যবহার করা যায়। Android UI-তে endless background loop না চালিয়ে lifecycle-aware update ব্যবহার করা উচিত।"
           },
           "syntax": "datetime.now().strftime(\"%H:%M:%S\")",
           "example": "from datetime import datetime\nimport time\n\nfor _ in range(3):\n    current_time = datetime.now().strftime(\"%H:%M:%S\")\n    print(\"Current time:\", current_time)\n    time.sleep(1)",
           "expectedOutput": "Current time: 14:05:10\nCurrent time: 14:05:11\nCurrent time: 14:05:12",
           "realWorld": {
             "en": "Clocks demonstrate date-time APIs, formatting and periodic updates.",
-            "bn": "Clocks demonstrate date-time APIs, formatting and periodic updates."
+            "bn": "Clock project date-time API, formatting ও periodic update শেখায়।"
           },
           "mistakes": [
             {
@@ -6954,7 +6954,7 @@
           "exercise": {
             "prompt": {
               "en": "Display the date and use a 12-hour clock with AM/PM.",
-              "bn": "Display the date and use a 12-hour clock with AM/PM."
+              "bn": "তারিখ দেখান এবং AM/PM-সহ 12-hour clock ব্যবহার করুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "from datetime import datetime\nnow = datetime.now()\nprint(now.strftime(\"%A, %d %B %Y\"))\nprint(now.strftime(\"%I:%M:%S %p\"))"
@@ -6962,7 +6962,7 @@
           "quiz": {
             "question": {
               "en": "Which method formats a datetime using a format string?",
-              "bn": "Which method formats a datetime using a format string?"
+              "bn": "datetime format করার জন্য কোন method ব্যবহৃত হয়?"
             },
             "options": [
               {
@@ -6981,7 +6981,7 @@
             "correctIndex": 0,
             "explanation": {
               "en": "strftime() returns a formatted string representation of a date or time.",
-              "bn": "strftime() returns a formatted string representation of a date or time."
+              "bn": "strftime() format code ব্যবহার করে date বা time-কে text-এ রূপান্তর করে।"
             }
           },
           "keyPoints": [
@@ -7003,21 +7003,21 @@
               "code": "datetime.now()",
               "explanation": {
                 "en": "This obtains the current local date and time.",
-                "bn": "This obtains the current local date and time."
+                "bn": "এই লাইনে datetime.now() অংশটি this obtains the current local date and time."
               }
             },
             {
               "code": "strftime(\"%H:%M:%S\")",
               "explanation": {
                 "en": "The format produces a 24-hour time with seconds.",
-                "bn": "The format produces a 24-hour time with seconds."
+                "bn": "এই লাইনে strftime(\"%H:%M:%S\") অংশটি the format produces a 24-hour time with seconds."
               }
             },
             {
               "code": "time.sleep(1)",
               "explanation": {
                 "en": "The program waits one second before the next update.",
-                "bn": "The program waits one second before the next update."
+                "bn": "এই লাইনে time.sleep(1) অংশটি the program waits one second before the next update."
               }
             }
           ],
@@ -7064,24 +7064,24 @@
           "id": "l9-07",
           "title": {
             "en": "Mini Project 7: Expense Tracker",
-            "bn": "Mini Project 7: Expense Tracker"
+            "bn": "মিনি প্রজেক্ট ৭: Expense Tracker"
           },
           "durationMinutes": 40,
           "topic": "mini-expense",
           "definition": {
             "en": "An expense tracker records spending and summarizes totals by category.",
-            "bn": "An expense tracker records spending and summarizes totals by category."
+            "bn": "Expense tracker খরচের তথ্য সংরক্ষণ করে এবং category অনুযায়ী মোট খরচ দেখায়।"
           },
           "explanation": {
             "en": "Store each expense as a dictionary. Validate positive amounts, use a dictionary to accumulate category totals, and use sum() for the grand total. This in-memory version does not persist after exit.",
-            "bn": "Store each expense as a dictionary. Validate positive amounts, use a dictionary to accumulate category totals, and use sum() for the grand total. This in-memory version does not persist after exit."
+            "bn": "প্রতিটি expense dictionary হিসেবে রাখুন। Amount positive কি না যাচাই করুন, category-wise total-এর জন্য dictionary ব্যবহার করুন এবং sum() দিয়ে grand total বের করুন।"
           },
           "syntax": "totals[category] = totals.get(category, 0) + amount",
           "example": "expenses = []\ndef add_expense(item, category, amount):\n    if amount <= 0:\n        raise ValueError(\"Amount must be positive\")\n    expenses.append({\"item\": item, \"category\": category, \"amount\": amount})\ndef report():\n    totals = {}\n    for expense in expenses:\n        category = expense[\"category\"]\n        totals[category] = totals.get(category, 0) + expense[\"amount\"]\n    return totals\nadd_expense(\"Lunch\", \"Food\", 120)\nadd_expense(\"Bus\", \"Travel\", 40)\nadd_expense(\"Tea\", \"Food\", 20)\nfor category, amount in report().items():\n    print(f\"{category}: {amount:.2f}\")\nprint(\"Grand total:\", sum(x[\"amount\"] for x in expenses))",
           "expectedOutput": "Food: 140.00\nTravel: 40.00\nGrand total: 180",
           "realWorld": {
             "en": "Budgeting tools help people group spending, compare categories and understand totals.",
-            "bn": "Budgeting tools help people group spending, compare categories and understand totals."
+            "bn": "Budgeting tool-এ খরচের category তৈরি ও মোট হিসাব বোঝার জন্য এই project উপকারী।"
           },
           "mistakes": [
             {
@@ -7096,7 +7096,7 @@
           "exercise": {
             "prompt": {
               "en": "Add a monthly filter using a date field on every expense.",
-              "bn": "Add a monthly filter using a date field on every expense."
+              "bn": "প্রতিটি expense-এর date field ব্যবহার করে monthly filter যোগ করুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "expenses = [{\"item\": \"Book\", \"category\": \"Study\", \"amount\": 250.0}, {\"item\": \"Bus\", \"category\": \"Travel\", \"amount\": 40.0}]\ndef grand_total(records):\n    return sum(item[\"amount\"] for item in records)\nprint(f\"Total: {grand_total(expenses):.2f}\")"
@@ -7104,7 +7104,7 @@
           "quiz": {
             "question": {
               "en": "Which dictionary method provides a fallback when a key is absent?",
-              "bn": "Which dictionary method provides a fallback when a key is absent?"
+              "bn": "Dictionary-এর কোন method key না থাকলে default value দিতে পারে?"
             },
             "options": [
               {
@@ -7123,7 +7123,7 @@
             "correctIndex": 0,
             "explanation": {
               "en": "dict.get(key, default) returns the stored value or a fallback.",
-              "bn": "dict.get(key, default) returns the stored value or a fallback."
+              "bn": "dict.get(key, default) key না থাকলে default value return করে।"
             }
           },
           "keyPoints": [
@@ -7145,21 +7145,21 @@
               "code": "if amount <= 0:",
               "explanation": {
                 "en": "The function rejects zero and negative expenses.",
-                "bn": "The function rejects zero and negative expenses."
+                "bn": "এই লাইনে if amount <= 0: অংশটি the function rejects zero and negative expenses."
               }
             },
             {
               "code": "expenses.append({...})",
               "explanation": {
                 "en": "A dictionary record is appended to the expense list.",
-                "bn": "A dictionary record is appended to the expense list."
+                "bn": "এই লাইনে expenses.append({...}) অংশটি a dictionary record is appended to the expense list."
               }
             },
             {
               "code": "totals.get(category, 0) + amount",
               "explanation": {
                 "en": "The current category total is read and increased by the new amount.",
-                "bn": "The current category total is read and increased by the new amount."
+                "bn": "এই লাইনে totals.get(category, 0) + amount অংশটি the current category total is read and increased by the new amount."
               }
             }
           ],
@@ -7207,24 +7207,24 @@
           "id": "l9-08",
           "title": {
             "en": "Mini Project 8: Contact Book",
-            "bn": "Mini Project 8: Contact Book"
+            "bn": "মিনি প্রজেক্ট ৮: Contact Book"
           },
           "durationMinutes": 40,
           "topic": "mini-contact-book",
           "definition": {
             "en": "A contact book stores names and contact details and supports search and update.",
-            "bn": "A contact book stores names and contact details and supports search and update."
+            "bn": "Contact book নাম ও যোগাযোগের তথ্য রাখে এবং search ও update করতে দেয়।"
           },
           "explanation": {
             "en": "Use a dictionary keyed by a normalized name for simple lookup. Validate empty names and avoid assuming that a contact exists before reading or deleting it. For real personal data, add appropriate privacy and storage protections.",
-            "bn": "Use a dictionary keyed by a normalized name for simple lookup. Validate empty names and avoid assuming that a contact exists before reading or deleting it. For real personal data, add appropriate privacy and storage protections."
+            "bn": "Lookup সহজ করতে normalized name-কে dictionary key হিসেবে ব্যবহার করুন। খালি নাম গ্রহণ করবেন না এবং contact আছে কি না যাচাই করে তারপর তথ্য পড়ুন বা delete করুন।"
           },
           "syntax": "contacts[name.casefold()] = {\"phone\": phone, \"email\": email}",
           "example": "contacts = {}\ndef add_contact(name, phone, email):\n    key = name.strip().casefold()\n    if not key:\n        raise ValueError(\"Name cannot be empty\")\n    contacts[key] = {\"name\": name.strip(), \"phone\": phone.strip(), \"email\": email.strip()}\ndef search_contact(name):\n    return contacts.get(name.strip().casefold())\nadd_contact(\"Asha\", \"01700000000\", \"asha@example.com\")\nresult = search_contact(\"ASHA\")\nif result:\n    print(result[\"name\"], result[\"phone\"], result[\"email\"])\nelse:\n    print(\"Contact not found\")",
           "expectedOutput": "Asha 01700000000 asha@example.com",
           "realWorld": {
             "en": "Contact books teach dictionaries, normalization, lookup and CRUD operations.",
-            "bn": "Contact books teach dictionaries, normalization, lookup and CRUD operations."
+            "bn": "Contact book dictionary, normalization, lookup ও CRUD operation শেখায়।"
           },
           "mistakes": [
             {
@@ -7239,7 +7239,7 @@
           "exercise": {
             "prompt": {
               "en": "Add a function to update only the phone number of an existing contact.",
-              "bn": "Add a function to update only the phone number of an existing contact."
+              "bn": "আগে থেকে থাকা contact-এর phone number update করার function যোগ করুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "contacts = {\"asha\": {\"name\": \"Asha\", \"phone\": \"01700000000\"}}\ndef update_phone(name, phone):\n    key = name.strip().casefold()\n    if key not in contacts:\n        return False\n    contacts[key][\"phone\"] = phone.strip()\n    return True\nprint(update_phone(\"ASHA\", \"01800000000\"))\nprint(contacts[\"asha\"][\"phone\"])"
@@ -7247,7 +7247,7 @@
           "quiz": {
             "question": {
               "en": "What does casefold() help with here?",
-              "bn": "What does casefold() help with here?"
+              "bn": "casefold() এখানে কী কাজে লাগে?"
             },
             "options": [
               {
@@ -7256,17 +7256,17 @@
               },
               {
                 "en": "Encrypting a phone number",
-                "bn": "Encrypting a phone number"
+                "bn": "Phone number encrypt করা"
               },
               {
                 "en": "Sorting a list",
-                "bn": "Sorting a list"
+                "bn": "List sort করা"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "casefold() normalizes text for more reliable case-insensitive comparisons.",
-              "bn": "casefold() normalizes text for more reliable case-insensitive comparisons."
+              "bn": "casefold() text normalize করে case-insensitive comparison সহজ করে।"
             }
           },
           "keyPoints": [
@@ -7288,21 +7288,21 @@
               "code": "name.strip().casefold()",
               "explanation": {
                 "en": "Whitespace is removed and the key is normalized for case-insensitive lookup.",
-                "bn": "Whitespace is removed and the key is normalized for case-insensitive lookup."
+                "bn": "এই লাইনে name.strip().casefold() অংশটি whitespace is removed and the key is normalized for case-insensitive lookup."
               }
             },
             {
               "code": "contacts[key] = {...}",
               "explanation": {
                 "en": "The contact record is stored under the normalized key.",
-                "bn": "The contact record is stored under the normalized key."
+                "bn": "এই লাইনে contacts[key] = {...} অংশটি the contact record is stored under the normalized key."
               }
             },
             {
               "code": "contacts.get(name.strip().casefold())",
               "explanation": {
                 "en": "The lookup safely returns None when no matching contact exists.",
-                "bn": "The lookup safely returns None when no matching contact exists."
+                "bn": "এই লাইনে contacts.get(name.strip().casefold()) অংশটি the lookup safely returns none when no matching contact exists."
               }
             }
           ],
@@ -7349,24 +7349,24 @@
           "id": "l9-09",
           "title": {
             "en": "Mini Project 9: Rock Paper Scissors",
-            "bn": "Mini Project 9: Rock Paper Scissors"
+            "bn": "মিনি প্রজেক্ট ৯: Rock Paper Scissors Game"
           },
           "durationMinutes": 25,
           "topic": "mini-rps",
           "definition": {
             "en": "Rock Paper Scissors compares a player's choice with a computer's random choice.",
-            "bn": "Rock Paper Scissors compares a player's choice with a computer's random choice."
+            "bn": "Rock Paper Scissors player ও computer-এর নির্বাচিত move তুলনা করে ফলাফল দেখায়।"
           },
           "explanation": {
             "en": "Use a tuple for the allowed choices and random.choice() for the computer. Conditions determine a draw, a win or a loss. Unlike password generation, this is a game and random is appropriate.",
-            "bn": "Use a tuple for the allowed choices and random.choice() for the computer. Conditions determine a draw, a win or a loss. Unlike password generation, this is a game and random is appropriate."
+            "bn": "Allowed move-গুলো tuple-এ রাখুন এবং computer-এর move random.choice দিয়ে নিন। Condition দিয়ে draw, win ও loss নির্ধারণ করুন।"
           },
           "syntax": "computer = random.choice(choices)",
           "example": "import random\nchoices = (\"rock\", \"paper\", \"scissors\")\nplayer = input(\"Choose rock, paper or scissors: \").strip().lower()\nif player not in choices:\n    print(\"Invalid choice\")\nelse:\n    computer = random.choice(choices)\n    print(\"Computer:\", computer)\n    if player == computer:\n        print(\"Draw\")\n    elif (player, computer) in ((\"rock\", \"scissors\"), (\"paper\", \"rock\"), (\"scissors\", \"paper\")):\n        print(\"You win\")\n    else:\n        print(\"Computer wins\")",
           "expectedOutput": "Choose rock, paper or scissors: rock\nComputer: scissors\nYou win",
           "realWorld": {
             "en": "This game practises tuples, membership checks, random selection and compound conditions.",
-            "bn": "This game practises tuples, membership checks, random selection and compound conditions."
+            "bn": "এই game tuple, membership check, random selection ও compound condition শেখায়।"
           },
           "mistakes": [
             {
@@ -7381,7 +7381,7 @@
           "exercise": {
             "prompt": {
               "en": "Run five rounds and display the final wins, losses and draws.",
-              "bn": "Run five rounds and display the final wins, losses and draws."
+              "bn": "পাঁচটি round চালিয়ে wins, losses ও draws-এর final score দেখান।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "choices = (\"rock\", \"paper\", \"scissors\")\nbeats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"}\nplayer, computer = \"paper\", \"rock\"\nif player == computer: result = \"Draw\"\nelif beats[player] == computer: result = \"Win\"\nelse: result = \"Loss\"\nprint(result)"
@@ -7389,26 +7389,26 @@
           "quiz": {
             "question": {
               "en": "Why is random.choice() suitable for the computer's game move?",
-              "bn": "Why is random.choice() suitable for the computer's game move?"
+              "bn": "Computer-এর move নির্বাচনের জন্য random.choice() কেন উপযুক্ত?"
             },
             "options": [
               {
                 "en": "It selects one item from a sequence",
-                "bn": "It selects one item from a sequence"
+                "bn": "Sequence থেকে একটি item নেয়"
               },
               {
                 "en": "It validates a password",
-                "bn": "It validates a password"
+                "bn": "Password validate করে"
               },
               {
                 "en": "It sorts the choices",
-                "bn": "It sorts the choices"
+                "bn": "Choice sort করে"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "random.choice() selects one element from a non-empty sequence.",
-              "bn": "random.choice() selects one element from a non-empty sequence."
+              "bn": "random.choice() একটি non-empty sequence থেকে একটি item নির্বাচন করে।"
             }
           },
           "keyPoints": [
@@ -7430,21 +7430,21 @@
               "code": "choices = (...)",
               "explanation": {
                 "en": "The tuple defines the only valid game moves.",
-                "bn": "The tuple defines the only valid game moves."
+                "bn": "এই লাইনে choices = (...) অংশটি the tuple defines the only valid game moves."
               }
             },
             {
               "code": "player not in choices",
               "explanation": {
                 "en": "This rejects an input that is not one of the allowed choices.",
-                "bn": "This rejects an input that is not one of the allowed choices."
+                "bn": "এই লাইনে player not in choices অংশটি this rejects an input that is not one of the allowed choices."
               }
             },
             {
               "code": "beats relation condition",
               "explanation": {
                 "en": "The condition checks the three winning combinations for the player.",
-                "bn": "The condition checks the three winning combinations for the player."
+                "bn": "এই লাইনে beats relation condition অংশটি the condition checks the three winning combinations for the player."
               }
             }
           ],
@@ -7491,24 +7491,24 @@
           "id": "l9-10",
           "title": {
             "en": "Mini Project 10: Student Management System",
-            "bn": "Mini Project 10: Student Management System"
+            "bn": "মিনি প্রজেক্ট ১০: Student Management System"
           },
           "durationMinutes": 50,
           "topic": "mini-student-system",
           "definition": {
             "en": "A student management system stores student records and supports add, search, update and reporting.",
-            "bn": "A student management system stores student records and supports add, search, update and reporting."
+            "bn": "Student management system শিক্ষার্থীর record সংরক্ষণ করে এবং add, search, update ও report তৈরি করতে পারে।"
           },
           "explanation": {
             "en": "Use a dictionary keyed by student ID so each record can be found efficiently. Validate scores, keep operations in functions and avoid duplicate IDs. This introductory version stores data in memory; persistence is an extension.",
-            "bn": "Use a dictionary keyed by student ID so each record can be found efficiently. Validate scores, keep operations in functions and avoid duplicate IDs. This introductory version stores data in memory; persistence is an extension."
+            "bn": "Unique student ID-কে dictionary key হিসেবে ব্যবহার করুন। Score validate করুন, duplicate ID আটকান এবং প্রতিটি operation আলাদা function-এ রাখুন।"
           },
           "syntax": "students[student_id] = {\"name\": name, \"score\": score}",
           "example": "students = {}\ndef add_student(student_id, name, score):\n    if student_id in students:\n        raise ValueError(\"Student ID already exists\")\n    if not 0 <= score <= 100:\n        raise ValueError(\"Score must be between 0 and 100\")\n    students[student_id] = {\"name\": name.strip(), \"score\": score}\ndef show_students():\n    for student_id, student in students.items():\n        print(student_id, student[\"name\"], student[\"score\"])\nadd_student(\"S101\", \"Asha\", 88)\nadd_student(\"S102\", \"Rafi\", 92)\nshow_students()\naverage = sum(s[\"score\"] for s in students.values()) / len(students)\nprint(f\"Average: {average:.2f}\")",
           "expectedOutput": "S101 Asha 88\nS102 Rafi 92\nAverage: 90.00",
           "realWorld": {
             "en": "Student systems combine structured records, validation, functions and summary calculations.",
-            "bn": "Student systems combine structured records, validation, functions and summary calculations."
+            "bn": "Student system structured record, validation, function ও summary calculation শেখায়।"
           },
           "mistakes": [
             {
@@ -7523,7 +7523,7 @@
           "exercise": {
             "prompt": {
               "en": "Add a search-by-ID function and handle a missing student gracefully.",
-              "bn": "Add a search-by-ID function and handle a missing student gracefully."
+              "bn": "Student ID দিয়ে search করার function যোগ করুন এবং record না পেলে সুন্দর message দেখান।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "students = {\"S101\": {\"name\": \"Asha\", \"score\": 88}}\ndef find_student(student_id):\n    student = students.get(student_id)\n    if student is None:\n        return \"Student not found\"\n    return f\"{student['name']}: {student['score']}\"\nprint(find_student(\"S101\"))\nprint(find_student(\"S999\"))"
@@ -7531,26 +7531,26 @@
           "quiz": {
             "question": {
               "en": "Why is a dictionary useful for student records keyed by ID?",
-              "bn": "Why is a dictionary useful for student records keyed by ID?"
+              "bn": "Student record-এর জন্য ID-keyed dictionary উপযুক্ত কেন?"
             },
             "options": [
               {
                 "en": "It supports direct lookup by a unique key",
-                "bn": "It supports direct lookup by a unique key"
+                "bn": "Unique key দিয়ে সরাসরি record খোঁজা যায়"
               },
               {
                 "en": "It only stores numbers",
-                "bn": "It only stores numbers"
+                "bn": "শুধু number রাখে"
               },
               {
                 "en": "It automatically draws charts",
-                "bn": "It automatically draws charts"
+                "bn": "নিজে chart তৈরি করে"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "A dictionary maps a unique student ID to that student's record.",
-              "bn": "A dictionary maps a unique student ID to that student's record."
+              "bn": "Dictionary unique student ID-কে সংশ্লিষ্ট record-এর সঙ্গে map করে।"
             }
           },
           "keyPoints": [
@@ -7572,21 +7572,21 @@
               "code": "if student_id in students:",
               "explanation": {
                 "en": "This prevents overwriting an existing record with the same ID.",
-                "bn": "This prevents overwriting an existing record with the same ID."
+                "bn": "এই লাইনে if student_id in students: অংশটি this prevents overwriting an existing record with the same id."
               }
             },
             {
               "code": "if not 0 <= score <= 100:",
               "explanation": {
                 "en": "The condition enforces the valid score range.",
-                "bn": "The condition enforces the valid score range."
+                "bn": "এই লাইনে if not 0 <= score <= 100: অংশটি the condition enforces the valid score range."
               }
             },
             {
               "code": "students.items()",
               "explanation": {
                 "en": "This iterates over each ID and its corresponding student record.",
-                "bn": "This iterates over each ID and its corresponding student record."
+                "bn": "এই লাইনে students.items() অংশটি this iterates over each id and its corresponding student record."
               }
             }
           ],
@@ -7637,7 +7637,7 @@
       "number": 10,
       "title": {
         "en": "Project Development & Advanced Practice",
-        "bn": "Project Development & Advanced Practice"
+        "bn": "Project Development ও Advanced Practice"
       },
       "description": {
         "en": "Plan, debug, refactor, test and deliver independent projects.",
@@ -7648,24 +7648,24 @@
           "id": "l10-01",
           "title": {
             "en": "Advanced Practice 1: Design Before Coding",
-            "bn": "Advanced Practice 1: Design Before Coding"
+            "bn": "Advanced Practice 1: Code লেখার আগে Design"
           },
           "durationMinutes": 35,
           "topic": "advanced-design",
           "definition": {
             "en": "A project begins with a clear problem statement, users, inputs, outputs and constraints.",
-            "bn": "A project begins with a clear problem statement, users, inputs, outputs and constraints."
+            "bn": "Project শুরু হয় problem, user, input, output ও constraint পরিষ্কার করার মাধ্যমে।"
           },
           "explanation": {
             "en": "Turn a broad idea into small requirements. Define the minimum viable version, list edge cases and sketch functions before writing code. A simple design reduces rework and makes tests possible.",
-            "bn": "Turn a broad idea into small requirements. Define the minimum viable version, list edge cases and sketch functions before writing code. A simple design reduces rework and makes tests possible."
+            "bn": "বড় idea-কে ছোট requirement-এ ভাগ করুন। Minimum viable version নির্ধারণ করুন, edge case লিখুন এবং code লেখার আগে function পরিকল্পনা করুন।"
           },
           "syntax": "requirements = [\"add record\", \"find record\", \"save records\"]",
           "example": "requirements = [\"add record\", \"find record\", \"save records\"]\nfor number, requirement in enumerate(requirements, 1):\n    print(f\"{number}. {requirement}\")\n\ndef project_plan(problem, requirements):\n    return {\"problem\": problem, \"requirements\": requirements, \"tests\": []}\nplan = project_plan(\"Track study sessions\", requirements)\nprint(\"Requirements:\", len(plan[\"requirements\"]))",
           "expectedOutput": "1. add record\n2. find record\n3. save records\nRequirements: 3",
           "realWorld": {
             "en": "Software teams use requirements and small deliverables to keep projects understandable and testable.",
-            "bn": "Software teams use requirements and small deliverables to keep projects understandable and testable."
+            "bn": "Software team requirement ও ছোট deliverable ব্যবহার করে কাজকে বোধগম্য ও testable রাখে।"
           },
           "mistakes": [
             {
@@ -7680,7 +7680,7 @@
           "exercise": {
             "prompt": {
               "en": "Write three acceptance criteria for a study-session tracker and identify two invalid input cases.",
-              "bn": "Write three acceptance criteria for a study-session tracker and identify two invalid input cases."
+              "bn": "একটি study-session tracker-এর তিনটি acceptance criteria এবং দুইটি invalid input case লিখুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "criteria = [\"A user can add a session\", \"A user can list sessions\", \"A user can see total minutes\"]\ninvalid_cases = [\"negative duration\", \"empty subject\"]\nprint(len(criteria), len(invalid_cases))"
@@ -7688,26 +7688,26 @@
           "quiz": {
             "question": {
               "en": "What is an acceptance criterion?",
-              "bn": "What is an acceptance criterion?"
+              "bn": "Acceptance criterion কী?"
             },
             "options": [
               {
                 "en": "A condition that defines when a requirement is satisfied",
-                "bn": "A condition that defines when a requirement is satisfied"
+                "bn": "Requirement পূরণ হয়েছে কি না বোঝার শর্ত"
               },
               {
                 "en": "A Python keyword",
-                "bn": "A Python keyword"
+                "bn": "Python keyword"
               },
               {
                 "en": "A random output",
-                "bn": "A random output"
+                "bn": "Random output"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "Acceptance criteria make expected behaviour observable and testable.",
-              "bn": "Acceptance criteria make expected behaviour observable and testable."
+              "bn": "Acceptance criteria প্রত্যাশিত আচরণকে পর্যবেক্ষণযোগ্য ও testable করে।"
             }
           },
           "keyPoints": [
@@ -7729,21 +7729,21 @@
               "code": "requirements = [...]",
               "explanation": {
                 "en": "The list records the features the first version must support.",
-                "bn": "The list records the features the first version must support."
+                "bn": "এই লাইনে requirements = [...] অংশটি the list records the features the first version must support."
               }
             },
             {
               "code": "enumerate(requirements, 1)",
               "explanation": {
                 "en": "The loop prints a numbered requirement list.",
-                "bn": "The loop prints a numbered requirement list."
+                "bn": "এই লাইনে enumerate(requirements, 1) অংশটি the loop prints a numbered requirement list."
               }
             },
             {
               "code": "project_plan(...)",
               "explanation": {
                 "en": "The function groups project planning information into one structured object.",
-                "bn": "The function groups project planning information into one structured object."
+                "bn": "এই লাইনে project_plan(...) অংশটি the function groups project planning information into one structured object."
               }
             }
           ],
@@ -7790,24 +7790,24 @@
           "id": "l10-02",
           "title": {
             "en": "Advanced Practice 2: Debugging and Test Design",
-            "bn": "Advanced Practice 2: Debugging and Test Design"
+            "bn": "Advanced Practice 2: Debugging ও Test Design"
           },
           "durationMinutes": 40,
           "topic": "advanced-debugging",
           "definition": {
             "en": "Debugging is the systematic process of finding, understanding and fixing incorrect program behaviour.",
-            "bn": "Debugging is the systematic process of finding, understanding and fixing incorrect program behaviour."
+            "bn": "Debugging হলো program-এর ভুল আচরণ খুঁজে বের করা, বোঝা এবং সংশোধনের পদ্ধতি।"
           },
           "explanation": {
             "en": "Reproduce a bug, inspect the traceback, isolate the smallest failing case, form a hypothesis, change one thing and retest. Add tests for normal, boundary and invalid inputs. Avoid hiding errors with broad except blocks.",
-            "bn": "Reproduce a bug, inspect the traceback, isolate the smallest failing case, form a hypothesis, change one thing and retest. Add tests for normal, boundary and invalid inputs. Avoid hiding errors with broad except blocks."
+            "bn": "প্রথমে bug পুনরায় তৈরি করুন, traceback পড়ুন, ছোট failing case আলাদা করুন, একটি hypothesis পরীক্ষা করুন এবং পরিবর্তনের পর আবার test করুন।"
           },
           "syntax": "assert add(2, 3) == 5",
           "example": "def average(values):\n    if not values:\n        raise ValueError(\"At least one value is required\")\n    return sum(values) / len(values)\n\nassert average([2, 4, 6]) == 4\ntry:\n    average([])\nexcept ValueError as error:\n    print(\"Handled:\", error)\nprint(\"Tests passed\")",
           "expectedOutput": "Handled: At least one value is required\nTests passed",
           "realWorld": {
             "en": "Testing catches regressions and makes program behaviour predictable.",
-            "bn": "Testing catches regressions and makes program behaviour predictable."
+            "bn": "Testing regression ধরতে সাহায্য করে এবং program-এর আচরণ নির্ভরযোগ্য করে।"
           },
           "mistakes": [
             {
@@ -7822,7 +7822,7 @@
           "exercise": {
             "prompt": {
               "en": "Write tests for zero, negative and non-numeric values in a score validation function.",
-              "bn": "Write tests for zero, negative and non-numeric values in a score validation function."
+              "bn": "Score validation function-এ zero, negative ও non-numeric value-এর test লিখুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "def validate_score(value):\n    if not isinstance(value, (int, float)) or isinstance(value, bool):\n        raise TypeError(\"Score must be numeric\")\n    if not 0 <= value <= 100:\n        raise ValueError(\"Score must be from 0 to 100\")\n    return value\nassert validate_score(0) == 0\nassert validate_score(100) == 100\nfor bad in (-1, 101, \"A\"):\n    try: validate_score(bad)\n    except (TypeError, ValueError): print(\"Rejected:\", bad)"
@@ -7830,26 +7830,26 @@
           "quiz": {
             "question": {
               "en": "What should you do first when debugging a reported bug?",
-              "bn": "What should you do first when debugging a reported bug?"
+              "bn": "Bug report পেলে debugging-এর প্রথম কাজ কী?"
             },
             "options": [
               {
                 "en": "Reproduce the behaviour with a small case",
-                "bn": "Reproduce the behaviour with a small case"
+                "bn": "ছোট case দিয়ে সমস্যা পুনরায় তৈরি করা"
               },
               {
                 "en": "Delete unrelated code",
-                "bn": "Delete unrelated code"
+                "bn": "অপ্রাসঙ্গিক code delete করা"
               },
               {
                 "en": "Ignore the traceback",
-                "bn": "Ignore the traceback"
+                "bn": "Traceback উপেক্ষা করা"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "A reproducible case provides a reliable starting point for investigation.",
-              "bn": "A reproducible case provides a reliable starting point for investigation."
+              "bn": "Reproducible case সমস্যা অনুসন্ধানের নির্ভরযোগ্য ভিত্তি দেয়।"
             }
           },
           "keyPoints": [
@@ -7871,21 +7871,21 @@
               "code": "if not values:",
               "explanation": {
                 "en": "The guard detects an empty input before division.",
-                "bn": "The guard detects an empty input before division."
+                "bn": "এই লাইনে if not values: অংশটি the guard detects an empty input before division."
               }
             },
             {
               "code": "raise ValueError(...)",
               "explanation": {
                 "en": "The function reports a clear contract violation instead of dividing by zero.",
-                "bn": "The function reports a clear contract violation instead of dividing by zero."
+                "bn": "এই লাইনে raise ValueError(...) অংশটি the function reports a clear contract violation instead of dividing by zero."
               }
             },
             {
               "code": "assert average([2, 4, 6]) == 4",
               "explanation": {
                 "en": "The assertion checks the expected result for a known case.",
-                "bn": "The assertion checks the expected result for a known case."
+                "bn": "এই লাইনে assert average([2, 4, 6]) == 4 অংশটি the assertion checks the expected result for a known case."
               }
             }
           ],
@@ -7932,24 +7932,24 @@
           "id": "l10-03",
           "title": {
             "en": "Advanced Practice 3: Refactor into Modules",
-            "bn": "Advanced Practice 3: Refactor into Modules"
+            "bn": "Advanced Practice 3: Code-কে Module-এ ভাগ করা"
           },
           "durationMinutes": 40,
           "topic": "advanced-modules",
           "definition": {
             "en": "A maintainable project separates related responsibilities into modules with clear interfaces.",
-            "bn": "A maintainable project separates related responsibilities into modules with clear interfaces."
+            "bn": "Maintainable project-এ সম্পর্কিত দায়িত্বগুলো আলাদা module-এ রাখা হয়।"
           },
           "explanation": {
             "en": "Group domain logic, storage and user interaction separately. Keep imports explicit and avoid circular dependencies. Test core functions without starting the user interface.",
-            "bn": "Group domain logic, storage and user interaction separately. Keep imports explicit and avoid circular dependencies. Test core functions without starting the user interface."
+            "bn": "Business logic, storage ও user interaction আলাদা রাখুন। Explicit import ব্যবহার করুন এবং circular dependency এড়িয়ে চলুন।"
           },
           "syntax": "from gradebook import calculate_average",
           "example": "# gradebook.py\n\ndef calculate_average(scores):\n    if not scores:\n        return 0.0\n    return sum(scores) / len(scores)\n\n# main.py\nfrom gradebook import calculate_average\nscores = [80, 90, 100]\nprint(f\"Average: {calculate_average(scores):.1f}\")",
           "expectedOutput": "Average: 90.0",
           "realWorld": {
             "en": "Modular design helps teams reuse, test and maintain code as projects grow.",
-            "bn": "Modular design helps teams reuse, test and maintain code as projects grow."
+            "bn": "Modular design বড় project-এ code reuse, testing ও maintenance সহজ করে।"
           },
           "mistakes": [
             {
@@ -7964,7 +7964,7 @@
           "exercise": {
             "prompt": {
               "en": "Design a two-module contact book with storage functions in one module and menu handling in another.",
-              "bn": "Design a two-module contact book with storage functions in one module and menu handling in another."
+              "bn": "একটি contact book-কে দুই module-এ ভাগ করুন, যেখানে একটিতে storage function এবং অন্যটিতে menu থাকবে।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "# contact_logic.py\ndef normalize_name(name):\n    return name.strip().casefold()\n\n# main.py\nfrom contact_logic import normalize_name\nprint(normalize_name(\"  Asha  \"))"
@@ -7972,26 +7972,26 @@
           "quiz": {
             "question": {
               "en": "What is a key benefit of separating code into modules?",
-              "bn": "What is a key benefit of separating code into modules?"
+              "bn": "Code module-এ ভাগ করার বড় সুবিধা কী?"
             },
             "options": [
               {
                 "en": "Clearer responsibilities and reuse",
-                "bn": "Clearer responsibilities and reuse"
+                "bn": "দায়িত্ব পরিষ্কার ও code reuse সহজ হয়"
               },
               {
                 "en": "Guaranteed faster execution",
-                "bn": "Guaranteed faster execution"
+                "bn": "Execution সবসময় দ্রুত হয়"
               },
               {
                 "en": "Automatic bug removal",
-                "bn": "Automatic bug removal"
+                "bn": "সব bug নিজে থেকে মুছে যায়"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "Modules group related code and make dependencies easier to understand.",
-              "bn": "Modules group related code and make dependencies easier to understand."
+              "bn": "Module সম্পর্কিত code একত্র করে dependency বোঝা সহজ করে।"
             }
           },
           "keyPoints": [
@@ -8013,21 +8013,21 @@
               "code": "def calculate_average(scores):",
               "explanation": {
                 "en": "The reusable business rule is defined independently from the user interface.",
-                "bn": "The reusable business rule is defined independently from the user interface."
+                "bn": "এই লাইনে def calculate_average(scores): অংশটি the reusable business rule is defined independently from the user interface."
               }
             },
             {
               "code": "if not scores:",
               "explanation": {
                 "en": "The function defines its behaviour for an empty collection.",
-                "bn": "The function defines its behaviour for an empty collection."
+                "bn": "এই লাইনে if not scores: অংশটি the function defines its behaviour for an empty collection."
               }
             },
             {
               "code": "from gradebook import calculate_average",
               "explanation": {
                 "en": "The entry point imports only the function it needs.",
-                "bn": "The entry point imports only the function it needs."
+                "bn": "এই লাইনে from gradebook import calculate_average অংশটি the entry point imports only the function it needs."
               }
             }
           ],
@@ -8074,24 +8074,24 @@
           "id": "l10-04",
           "title": {
             "en": "Advanced Practice 4: Persistence and Data Validation",
-            "bn": "Advanced Practice 4: Persistence and Data Validation"
+            "bn": "Advanced Practice 4: Data Persistence ও Validation"
           },
           "durationMinutes": 45,
           "topic": "advanced-persistence",
           "definition": {
             "en": "Persistence stores application data beyond the lifetime of one program run.",
-            "bn": "Persistence stores application data beyond the lifetime of one program run."
+            "bn": "Persistence application বন্ধ হওয়ার পরও data সংরক্ষণ করে রাখে।"
           },
           "explanation": {
             "en": "Choose JSON for simple structured data and CSV for tabular exchange. Validate loaded data because files can be missing, malformed or manually edited. Write files with explicit encoding and handle expected exceptions.",
-            "bn": "Choose JSON for simple structured data and CSV for tabular exchange. Validate loaded data because files can be missing, malformed or manually edited. Write files with explicit encoding and handle expected exceptions."
+            "bn": "সহজ structured data-এর জন্য JSON এবং tabular exchange-এর জন্য CSV বেছে নিন। File missing, malformed বা manually edited হতে পারে, তাই load করা data validate করুন।"
           },
           "syntax": "json.dump(data, file, indent=2)",
           "example": "import json\nfrom pathlib import Path\n\npath = Path(\"study_sessions.json\")\nsessions = [{\"subject\": \"Statistics\", \"minutes\": 45}]\nwith path.open(\"w\", encoding=\"utf-8\") as file:\n    json.dump(sessions, file, indent=2)\nwith path.open(\"r\", encoding=\"utf-8\") as file:\n    restored = json.load(file)\nprint(restored[0][\"subject\"], restored[0][\"minutes\"])",
           "expectedOutput": "Statistics 45",
           "realWorld": {
             "en": "Persistence is essential for applications that must retain user-created information.",
-            "bn": "Persistence is essential for applications that must retain user-created information."
+            "bn": "যে application-এ user-এর তৈরি তথ্য রাখতে হয়, সেখানে persistence অপরিহার্য।"
           },
           "mistakes": [
             {
@@ -8106,7 +8106,7 @@
           "exercise": {
             "prompt": {
               "en": "Handle FileNotFoundError and JSONDecodeError when loading an existing data file.",
-              "bn": "Handle FileNotFoundError and JSONDecodeError when loading an existing data file."
+              "bn": "Data file load করার সময় FileNotFoundError ও JSONDecodeError handle করুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "import json\nfrom pathlib import Path\npath = Path(\"optional_data.json\")\ntry:\n    data = json.loads(path.read_text(encoding=\"utf-8\"))\nexcept FileNotFoundError:\n    data = []\nexcept json.JSONDecodeError:\n    data = []\nprint(\"Records:\", len(data))"
@@ -8114,7 +8114,7 @@
           "quiz": {
             "question": {
               "en": "Which exception is raised when JSON text is malformed?",
-              "bn": "Which exception is raised when JSON text is malformed?"
+              "bn": "Malformed JSON text হলে কোন exception হয়?"
             },
             "options": [
               {
@@ -8133,7 +8133,7 @@
             "correctIndex": 0,
             "explanation": {
               "en": "json.JSONDecodeError indicates that the input is not valid JSON.",
-              "bn": "json.JSONDecodeError indicates that the input is not valid JSON."
+              "bn": "json.JSONDecodeError বোঝায় input valid JSON নয়।"
             }
           },
           "keyPoints": [
@@ -8155,21 +8155,21 @@
               "code": "Path(\"study_sessions.json\")",
               "explanation": {
                 "en": "Path represents a filesystem path in an operating-system-independent way.",
-                "bn": "Path represents a filesystem path in an operating-system-independent way."
+                "bn": "এই লাইনে Path(\"study_sessions.json\") অংশটি path represents a filesystem path in an operating-system-independent way."
               }
             },
             {
               "code": "json.dump(sessions, file, indent=2)",
               "explanation": {
                 "en": "The list of dictionaries is serialized as readable JSON.",
-                "bn": "The list of dictionaries is serialized as readable JSON."
+                "bn": "এই লাইনে json.dump(sessions, file, indent=2) অংশটি the list of dictionaries is serialized as readable json."
               }
             },
             {
               "code": "json.load(file)",
               "explanation": {
                 "en": "The JSON document is parsed back into Python objects.",
-                "bn": "The JSON document is parsed back into Python objects."
+                "bn": "এই লাইনে json.load(file) অংশটি the json document is parsed back into python objects."
               }
             }
           ],
@@ -8216,24 +8216,24 @@
           "id": "l10-05",
           "title": {
             "en": "Final Project Assessment: Build and Review",
-            "bn": "Final Project Assessment: Build and Review"
+            "bn": "Final Project Assessment: তৈরি ও মূল্যায়ন"
           },
           "durationMinutes": 60,
           "topic": "final-project-assessment",
           "definition": {
             "en": "A final project combines planning, implementation, testing, documentation and reflection.",
-            "bn": "A final project combines planning, implementation, testing, documentation and reflection."
+            "bn": "Final project-এ planning, implementation, testing, documentation ও review একত্রে প্রয়োগ করতে হয়।"
           },
           "explanation": {
             "en": "Choose a useful problem, define acceptance criteria, build a working minimum version, add persistence if needed, test edge cases and document how to run it. Review readability, data handling and failure messages before considering the project complete.",
-            "bn": "Choose a useful problem, define acceptance criteria, build a working minimum version, add persistence if needed, test edge cases and document how to run it. Review readability, data handling and failure messages before considering the project complete."
+            "bn": "বাস্তব সমস্যা বেছে নিন, acceptance criteria লিখুন, কাজ করা minimum version তৈরি করুন, edge case test করুন এবং কীভাবে চালাতে হয় তা document করুন।"
           },
           "syntax": "def run_app():\n    ...",
           "example": "def validate_title(title):\n    cleaned = title.strip()\n    if not cleaned:\n        raise ValueError(\"Title cannot be empty\")\n    return cleaned\n\nitems = []\ndef add_item(title):\n    items.append({\"title\": validate_title(title), \"done\": False})\n\nadd_item(\"Complete final project\")\nprint(items)",
           "expectedOutput": "[{'title': 'Complete final project', 'done': False}]",
           "realWorld": {
             "en": "A portfolio-ready project demonstrates that a learner can solve a real problem and explain their decisions.",
-            "bn": "A portfolio-ready project demonstrates that a learner can solve a real problem and explain their decisions."
+            "bn": "Portfolio-ready project দেখায় শিক্ষার্থী বাস্তব সমস্যা সমাধান করতে ও নিজের সিদ্ধান্ত ব্যাখ্যা করতে পারে।"
           },
           "mistakes": [
             {
@@ -8248,7 +8248,7 @@
           "exercise": {
             "prompt": {
               "en": "Create a project README containing problem, features, setup, usage, tests, limitations and future improvements.",
-              "bn": "Create a project README containing problem, features, setup, usage, tests, limitations and future improvements."
+              "bn": "Problem, features, setup, usage, tests, limitations ও future improvements-সহ README তৈরি করুন।"
             },
             "starterCode": "# Build your solution here\n",
             "solution": "def validate_title(title):\n    cleaned = title.strip()\n    if not cleaned:\n        raise ValueError(\"Title cannot be empty\")\n    return cleaned\n\ndef add_item(items, title):\n    items.append({\"title\": validate_title(title), \"done\": False})\n    return items\nrecords = add_item([], \"Final project\")\nassert records[0][\"done\"] is False\nprint(\"Assessment check passed\")"
@@ -8256,26 +8256,26 @@
           "quiz": {
             "question": {
               "en": "Which item best demonstrates a project is ready to share?",
-              "bn": "Which item best demonstrates a project is ready to share?"
+              "bn": "Project share করার জন্য প্রস্তুত হওয়ার ভালো প্রমাণ কোনটি?"
             },
             "options": [
               {
                 "en": "Working code, tests and clear documentation",
-                "bn": "Working code, tests and clear documentation"
+                "bn": "কার্যকর code, tests ও পরিষ্কার documentation"
               },
               {
                 "en": "Only a project title",
-                "bn": "Only a project title"
+                "bn": "শুধু project title"
               },
               {
                 "en": "A screenshot without source code",
-                "bn": "A screenshot without source code"
+                "bn": "Source code ছাড়া screenshot"
               }
             ],
             "correctIndex": 0,
             "explanation": {
               "en": "A useful deliverable includes reproducible instructions, verified behaviour and documentation.",
-              "bn": "A useful deliverable includes reproducible instructions, verified behaviour and documentation."
+              "bn": "ভালো deliverable-এ reproducible instruction, যাচাই করা আচরণ ও documentation থাকে।"
             }
           },
           "keyPoints": [
@@ -8297,21 +8297,21 @@
               "code": "cleaned = title.strip()",
               "explanation": {
                 "en": "Leading and trailing whitespace is removed from the title.",
-                "bn": "Leading and trailing whitespace is removed from the title."
+                "bn": "এই লাইনে cleaned = title.strip() অংশটি leading and trailing whitespace is removed from the title."
               }
             },
             {
               "code": "if not cleaned:",
               "explanation": {
                 "en": "The guard rejects an empty title.",
-                "bn": "The guard rejects an empty title."
+                "bn": "এই লাইনে if not cleaned: অংশটি the guard rejects an empty title."
               }
             },
             {
               "code": "items.append({...})",
               "explanation": {
                 "en": "A new task record is added to the collection.",
-                "bn": "A new task record is added to the collection."
+                "bn": "এই লাইনে items.append({...}) অংশটি a new task record is added to the collection."
               }
             }
           ],
