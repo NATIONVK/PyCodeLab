@@ -42,6 +42,14 @@ fun LearnScreen() {
             }
             item { LessonSection(if (bangla) "সংজ্ঞা" else "Definition", lesson.definition.text(bangla)) }
             item { LessonSection(if (bangla) "সহজ ব্যাখ্যা" else "Explanation", lesson.explanation.text(bangla)) }
+            if (lesson.keyPoints.isNotEmpty()) {
+                item {
+                    LessonSection(
+                        if (bangla) "গুরুত্বপূর্ণ বিষয়" else "Key concepts",
+                        lesson.keyPoints.mapIndexed { index, point -> "${index + 1}. ${point.text(bangla)}" }.joinToString("\n")
+                    )
+                }
+            }
             item { LessonSection("Syntax", lesson.syntax, true) }
             item { LessonSection(if (bangla) "উদাহরণ" else "Example", lesson.example, true) }
             item { LessonSection("Expected output", lesson.expectedOutput, true) }
