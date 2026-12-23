@@ -92,6 +92,64 @@
               "en": "Python runs statements in order unless control flow changes that order.",
               "bn": "Control flow পরিবর্তন না করলে Python statement-গুলো ধারাবাহিকভাবে চালায়।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "print(\"Hello, Python!\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(2 + 3)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -173,6 +231,106 @@
               "en": "Use type(value) to inspect the type of a value.",
               "bn": "কোনো value-এর type জানতে type(value) ব্যবহার করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "age = 21",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "height = 1.72",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "name = \"Joy\"",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "is_student = True",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(type(age))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(type(height))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(type(name))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(type(is_student))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -249,6 +407,78 @@
             {
               "en": "A variable can be reassigned to refer to another value.",
               "bn": "একটি variable-এ পরবর্তীতে নতুন value assign করা যায়।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "student_name = \"Joy\"",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "age = 21",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(student_name)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(age)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         },
@@ -330,6 +560,64 @@
             {
               "en": "An f-string inserts expressions inside braces, for example f'Hi {name}'.",
               "bn": "f-string-এর braces-এর মধ্যে expression বসানো যায়, যেমন f'Hi {name}'।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "name = input(\"Enter your name: \")",
+              "explanation": {
+                "en": "input() reads text entered by the user; convert it when a numeric value is required.",
+                "bn": "input() reads text entered by the user; convert it when a numeric value is required. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(\"Hello,\", name)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         }
@@ -426,6 +714,99 @@
               "en": "Indentation defines the body of each conditional block.",
               "bn": "Indentation দিয়ে conditional block-এর ভেতরের code নির্ধারিত হয়।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "score = 76",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "if score >= 80:",
+              "explanation": {
+                "en": "The condition is evaluated; the indented block runs only when it is true.",
+                "bn": "The condition is evaluated; the indented block runs only when it is true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(\"A+\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "elif score >= 70:",
+              "explanation": {
+                "en": "This alternative condition is checked only if earlier if/elif conditions were false.",
+                "bn": "This alternative condition is checked only if earlier if/elif conditions were false. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(\"A\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "else:",
+              "explanation": {
+                "en": "This fallback block runs when none of the preceding conditions matched.",
+                "bn": "This fallback block runs when none of the preceding conditions matched. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(\"Keep practising\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -518,6 +899,99 @@
             {
               "en": "not reverses a Boolean value.",
               "bn": "not Boolean value-কে উল্টে দেয়।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "age = 20",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "score = 72",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "attendance = 80",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "is_blocked = False",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(age >= 18)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(score >= 40 and attendance >= 75)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(not is_blocked)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         },
@@ -612,6 +1086,64 @@
               "en": "Indentation defines the loop body.",
               "bn": "Indentation loop body নির্ধারণ করে।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "for number in range(1, 6):",
+              "explanation": {
+                "en": "The for loop processes each item from the iterable one at a time.",
+                "bn": "The for loop processes each item from the iterable one at a time. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(number)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -701,6 +1233,78 @@
               "en": "A counter can control how many iterations occur.",
               "bn": "counter দিয়ে iteration-এর সংখ্যা নিয়ন্ত্রণ করা যায়।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "count = 1",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "while count <= 3:",
+              "explanation": {
+                "en": "The while loop repeats its indented block while the condition remains true.",
+                "bn": "The while loop repeats its indented block while the condition remains true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(count)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    count += 1",
+              "explanation": {
+                "en": "This statement is evaluated in order and contributes to the current program state.",
+                "bn": "This statement is evaluated in order and contributes to the current program state. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -789,6 +1393,92 @@
             {
               "en": "The inner loop runs for each outer-loop iteration.",
               "bn": "outer loop-এর প্রতিটি iteration-এ inner loop চলে।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "for number in range(1, 6):",
+              "explanation": {
+                "en": "The for loop processes each item from the iterable one at a time.",
+                "bn": "The for loop processes each item from the iterable one at a time. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    if number == 2:",
+              "explanation": {
+                "en": "The condition is evaluated; the indented block runs only when it is true.",
+                "bn": "The condition is evaluated; the indented block runs only when it is true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        continue",
+              "explanation": {
+                "en": "continue skips the remaining statements in this loop iteration.",
+                "bn": "continue skips the remaining statements in this loop iteration. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    if number == 5:",
+              "explanation": {
+                "en": "The condition is evaluated; the indented block runs only when it is true.",
+                "bn": "The condition is evaluated; the indented block runs only when it is true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        break",
+              "explanation": {
+                "en": "break immediately exits the nearest enclosing loop.",
+                "bn": "break immediately exits the nearest enclosing loop. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(number)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         }
@@ -893,6 +1583,78 @@
               "en": "Negative index -1 refers to the last item.",
               "bn": "Negative index -1 শেষ item নির্দেশ করে।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "fruits = [\"apple\", \"banana\", \"mango\"]",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "fruits.append(\"orange\")",
+              "explanation": {
+                "en": "append() adds the supplied item to the end of the list.",
+                "bn": "append() adds the supplied item to the end of the list. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(fruits)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(fruits[1])",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -981,6 +1743,71 @@
             {
               "en": "A one-item tuple uses a trailing comma.",
               "bn": "এক item-এর tuple-এ শেষে comma লাগে।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "coordinates = (23.7, 90.4)",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(coordinates[0])",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(len(coordinates))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         },
@@ -1071,6 +1898,71 @@
               "en": "An empty set is created with set().",
               "bn": "খালি set তৈরি করতে set() ব্যবহার হয়।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "numbers = {1, 2, 2, 3, 3}",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(numbers)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(2 in numbers)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -1160,6 +2052,71 @@
               "en": "get() supports a default value.",
               "bn": "get() default value সমর্থন করে।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "student = {\"name\": \"Asha\", \"department\": \"Statistics\"}",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(student[\"name\"])",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(student.get(\"age\", \"Not set\"))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -1248,6 +2205,78 @@
             {
               "en": "split() separates text into a list.",
               "bn": "split() text ভাগ করে list তৈরি করে।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "message = \"  Learn Python  \"",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(message.strip())",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(message.strip().upper())",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(\"a,b,c\".split(\",\"))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         }
@@ -1352,6 +2381,85 @@
               "en": "Functions support code reuse.",
               "bn": "Function code reuse করতে সাহায্য করে।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "def greet(name):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(\"Hello,\", name)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "Blank line separates logical sections and improves readability.",
+                "bn": "Blank line separates logical sections and improves readability. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "greet(\"Asha\")",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "greet(\"Joy\")",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -1440,6 +2548,85 @@
             {
               "en": "Default values can make parameters optional.",
               "bn": "Default value parameter optional করতে পারে।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "def describe(name, city=\"Dhaka\"):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(name, \"lives in\", city)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "Blank line separates logical sections and improves readability.",
+                "bn": "Blank line separates logical sections and improves readability. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "describe(\"Asha\")",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "describe(\"Rafi\", city=\"Sylhet\")",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         },
@@ -1530,6 +2717,92 @@
               "en": "A function can return a computed result.",
               "bn": "Function হিসাব করা result return করতে পারে।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "def calculate_total(price, quantity):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    total = price * quantity",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    return total",
+              "explanation": {
+                "en": "This statement sends a result back to the code that called the function.",
+                "bn": "This statement sends a result back to the code that called the function. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "Blank line separates logical sections and improves readability.",
+                "bn": "Blank line separates logical sections and improves readability. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "bill = calculate_total(120, 3)",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(bill)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -1618,6 +2891,78 @@
             {
               "en": "sorted() returns a sorted list from an iterable.",
               "bn": "sorted() iterable থেকে sorted list ফেরত দেয়।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "numbers = [4, 1, 3]",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(sorted(numbers))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "double = lambda x: x * 2",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(double(5))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         }
@@ -1722,6 +3067,92 @@
               "en": "Methods define object behaviour.",
               "bn": "Method object-এর behaviour নির্ধারণ করে।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "class Student:",
+              "explanation": {
+                "en": "This line declares a class, the blueprint used to create related objects.",
+                "bn": "This line declares a class, the blueprint used to create related objects. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def introduce(self):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        print(\"I am a student\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "Blank line separates logical sections and improves readability.",
+                "bn": "Blank line separates logical sections and improves readability. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "student = Student()",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "student.introduce()",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -1810,6 +3241,106 @@
             {
               "en": "Objects can store different attribute values.",
               "bn": "ভিন্ন object-এ ভিন্ন attribute value থাকতে পারে।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "class Person:",
+              "explanation": {
+                "en": "This line declares a class, the blueprint used to create related objects.",
+                "bn": "This line declares a class, the blueprint used to create related objects. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def __init__(self, name, age):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        self.name = name",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        self.age = age",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "Blank line separates logical sections and improves readability.",
+                "bn": "Blank line separates logical sections and improves readability. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "person = Person(\"Asha\", 20)",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(person.name)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(person.age)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         },
@@ -1900,6 +3431,127 @@
               "en": "cls refers to the class.",
               "bn": "cls class-কে নির্দেশ করে।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "class Counter:",
+              "explanation": {
+                "en": "This line declares a class, the blueprint used to create related objects.",
+                "bn": "This line declares a class, the blueprint used to create related objects. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    created = 0",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def __init__(self):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        Counter.created += 1",
+              "explanation": {
+                "en": "This statement is evaluated in order and contributes to the current program state.",
+                "bn": "This statement is evaluated in order and contributes to the current program state. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    @classmethod",
+              "explanation": {
+                "en": "This statement is evaluated in order and contributes to the current program state.",
+                "bn": "This statement is evaluated in order and contributes to the current program state. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def total(cls):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        return cls.created",
+              "explanation": {
+                "en": "This statement sends a result back to the code that called the function.",
+                "bn": "This statement sends a result back to the code that called the function. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "Blank line separates logical sections and improves readability.",
+                "bn": "Blank line separates logical sections and improves readability. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "first = Counter()",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "second = Counter()",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(Counter.total())",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -1989,6 +3641,113 @@
               "en": "super() accesses parent implementation through method resolution order.",
               "bn": "super() method resolution order অনুযায়ী parent implementation access করে।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "class Animal:",
+              "explanation": {
+                "en": "This line declares a class, the blueprint used to create related objects.",
+                "bn": "This line declares a class, the blueprint used to create related objects. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def speak(self):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        print(\"Some sound\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "Blank line separates logical sections and improves readability.",
+                "bn": "Blank line separates logical sections and improves readability. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "class Dog(Animal):",
+              "explanation": {
+                "en": "This line declares a class, the blueprint used to create related objects.",
+                "bn": "This line declares a class, the blueprint used to create related objects. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def speak(self):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        print(\"Bark\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "Blank line separates logical sections and improves readability.",
+                "bn": "Blank line separates logical sections and improves readability. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "Dog().speak()",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -2069,6 +3828,106 @@
             {
               "en": "P",
               "bn": "o"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "class Dog:",
+              "explanation": {
+                "en": "This line declares a class, the blueprint used to create related objects.",
+                "bn": "This line declares a class, the blueprint used to create related objects. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def speak(self):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        return \"Bark\"",
+              "explanation": {
+                "en": "This statement sends a result back to the code that called the function.",
+                "bn": "This statement sends a result back to the code that called the function. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "class Cat:",
+              "explanation": {
+                "en": "This line declares a class, the blueprint used to create related objects.",
+                "bn": "This line declares a class, the blueprint used to create related objects. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def speak(self):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        return \"Meow\"",
+              "explanation": {
+                "en": "This statement sends a result back to the code that called the function.",
+                "bn": "This statement sends a result back to the code that called the function. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "for animal in (Dog(), Cat()):",
+              "explanation": {
+                "en": "The for loop processes each item from the iterable one at a time.",
+                "bn": "The for loop processes each item from the iterable one at a time. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(animal.speak())",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         }
@@ -2161,6 +4020,92 @@
               "en": "Practise with small executable examples.",
               "bn": "ছোট executable example দিয়ে practice করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "try:",
+              "explanation": {
+                "en": "The try block contains code that may raise an exception.",
+                "bn": "The try block contains code that may raise an exception. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    age = int(\"twenty\")",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "except ValueError:",
+              "explanation": {
+                "en": "This handler catches the specified exception and provides a controlled response.",
+                "bn": "This handler catches the specified exception and provides a controlled response. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(\"Invalid number\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "finally:",
+              "explanation": {
+                "en": "This statement is evaluated in order and contributes to the current program state.",
+                "bn": "This statement is evaluated in order and contributes to the current program state. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(\"Finished\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -2237,6 +4182,78 @@
             {
               "en": "Practise with small executable examples.",
               "bn": "ছোট executable example দিয়ে practice করুন।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:",
+              "explanation": {
+                "en": "The with statement manages a resource and ensures its cleanup when the block exits.",
+                "bn": "The with statement manages a resource and ensures its cleanup when the block exits. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    file.write(\"Learn Python\")",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "with open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:",
+              "explanation": {
+                "en": "The with statement manages a resource and ensures its cleanup when the block exits.",
+                "bn": "The with statement manages a resource and ensures its cleanup when the block exits. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(file.read())",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         },
@@ -2315,6 +4332,78 @@
               "en": "Practise with small executable examples.",
               "bn": "ছোট executable example দিয়ে practice করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "import math",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "from pathlib import Path",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(math.sqrt(81))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(Path(\"notes.txt\").suffix)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -2392,6 +4481,92 @@
               "en": "Verify behaviour with executable examples.",
               "bn": "Executable example দিয়ে behaviour যাচাই করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "def countdown(n):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    while n > 0:",
+              "explanation": {
+                "en": "The while loop repeats its indented block while the condition remains true.",
+                "bn": "The while loop repeats its indented block while the condition remains true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        yield n",
+              "explanation": {
+                "en": "This statement is evaluated in order and contributes to the current program state.",
+                "bn": "This statement is evaluated in order and contributes to the current program state. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        n -= 1",
+              "explanation": {
+                "en": "This statement is evaluated in order and contributes to the current program state.",
+                "bn": "This statement is evaluated in order and contributes to the current program state. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "for number in countdown(3):",
+              "explanation": {
+                "en": "The for loop processes each item from the iterable one at a time.",
+                "bn": "The for loop processes each item from the iterable one at a time. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(number)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -2468,6 +4643,120 @@
             {
               "en": "Verify behaviour with executable examples.",
               "bn": "Executable example দিয়ে behaviour যাচাই করুন।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "def announce(func):",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    def wrapper():",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        print(\"Starting\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        func()",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "        print(\"Finished\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    return wrapper",
+              "explanation": {
+                "en": "This statement sends a result back to the code that called the function.",
+                "bn": "This statement sends a result back to the code that called the function. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "@announce",
+              "explanation": {
+                "en": "This statement is evaluated in order and contributes to the current program state.",
+                "bn": "This statement is evaluated in order and contributes to the current program state. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "def greet():",
+              "explanation": {
+                "en": "This line defines a reusable function and names its parameters.",
+                "bn": "This line defines a reusable function and names its parameters. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "    print(\"Hello\")",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "greet()",
+              "explanation": {
+                "en": "This statement calls a function or method to perform an operation.",
+                "bn": "This statement calls a function or method to perform an operation. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         }
@@ -2560,6 +4849,92 @@
               "en": "Practise with small examples.",
               "bn": "ছোট example দিয়ে practice করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "from collections import Counter, deque",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "words = [\"python\", \"code\", \"python\"]",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(Counter(words)[\"python\"])",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "queue = deque([\"A\", \"B\"])",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "queue.append(\"C\")",
+              "explanation": {
+                "en": "append() adds the supplied item to the end of the list.",
+                "bn": "append() adds the supplied item to the end of the list. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(queue.popleft())",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -2636,6 +5011,71 @@
             {
               "en": "Practise with small examples.",
               "bn": "ছোট example দিয়ে practice করুন।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "from datetime import date, timedelta",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "today = date(2026, 12, 23)",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print((today + timedelta(days=7)).isoformat())",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         },
@@ -2714,6 +5154,71 @@
               "en": "Practise with small examples.",
               "bn": "ছোট example দিয়ে practice করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "from pathlib import Path",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "file_path = Path(\"report.csv\")",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(file_path.suffix)",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -2791,6 +5296,85 @@
               "en": "Practise with small examples.",
               "bn": "ছোট example দিয়ে practice করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "import json",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "student = {\"name\": \"Rafi\", \"score\": 88}",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "text = json.dumps(student)",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "restored = json.loads(text)",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(restored[\"score\"])",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -2867,6 +5451,71 @@
             {
               "en": "Practise with small examples.",
               "bn": "ছোট example দিয়ে practice করুন।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "from urllib.request import Request",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "request = Request(\"https://example.com/data.json\", headers={\"Accept\": \"application/json\"})",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            },
+            {
+              "code": "print(request.get_header(\"Accept\"))",
+              "explanation": {
+                "en": "print() writes the supplied value to standard output.",
+                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         }
@@ -2963,6 +5612,57 @@
               "en": "Validate user input before indexing or changing data.",
               "bn": "Index বা data পরিবর্তনের আগে user input validate করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "tasks = []\\nwhile True:\\n    print(\"1. Add  2. List  3. Complete  4. Exit\")\\n    choice = input(\"Choice: \").strip()\\n    if choice == \"1\":\\n        title = input(\"Task: \").strip()\\n        if title:\\n            tasks.append({\"title\": title, \"done\": False})\\n    elif choice == \"2\":\\n        for number, task in enumerate(tasks, 1):\\n            mark = \"✓\" if task[\"done\"] else \" \"\\n            print(f\"{number}. [{mark}] {task['title']}\")\\n    elif choice == \"3\":\\n        try:\\n            number = int(input(\"Task number: \"))\\n            if 1 <= number <= len(tasks):\\n                tasks[number - 1][\"done\"] = True\\n            else:\\n                print(\"Task number not found\")\\n        except ValueError:\\n            print(\"Enter a valid number\")\\n    elif choice == \"4\":\\n        break\\n    else:\\n        print(\"Choose 1, 2, 3 or 4\")",
+              "explanation": {
+                "en": "input() reads text entered by the user; convert it when a numeric value is required.",
+                "bn": "input() reads text entered by the user; convert it when a numeric value is required. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -3043,6 +5743,57 @@
             {
               "en": "Group totals with a dictionary and sum numeric amounts.",
               "bn": "Dictionary দিয়ে category-wise total group করুন এবং numeric amount যোগ করুন।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "expenses = []\\ndef add_expense(item, category, amount):\\n    if amount <= 0:\\n        raise ValueError(\"Amount must be positive\")\\n    expenses.append({\"item\": item, \"category\": category, \"amount\": amount})\\ndef total_by_category():\\n    totals = {}\\n    for expense in expenses:\\n        category = expense[\"category\"]\\n        totals[category] = totals.get(category, 0) + expense[\"amount\"]\\n    return totals\\nadd_expense(\"Lunch\", \"Food\", 120)\\nadd_expense(\"Bus\", \"Travel\", 30)\\nadd_expense(\"Tea\", \"Food\", 20)\\nfor category, total in total_by_category().items():\\n    print(f\"{category}: {total:.2f}\")",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         },
@@ -3125,6 +5876,57 @@
               "en": "Validate scores and handle empty datasets before calculating averages.",
               "bn": "Average হিসাবের আগে score validate করুন এবং empty dataset handle করুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "import csv\\nstudents = [\\n    {\"name\": \"Asha\", \"score\": 86},\\n    {\"name\": \"Rafi\", \"score\": 92},\\n    {\"name\": \"Nila\", \"score\": 78},\\n]\\nfor student in students:\\n    if not 0 <= student[\"score\"] <= 100:\\n        raise ValueError(\"Score must be between 0 and 100\")\\naverage = sum(s[\"score\"] for s in students) / len(students)\\nwith open(\"gradebook.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as file:\\n    writer = csv.DictWriter(file, fieldnames=[\"name\", \"score\"])\\n    writer.writeheader()\\n    writer.writerows(students)\\nprint(f\"Average: {average:.2f}\")",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -3206,6 +6008,57 @@
               "en": "Validate input and keep scoring logic separate from display logic.",
               "bn": "Input validate করুন এবং scoring logic display logic থেকে আলাদা রাখুন।"
             }
+          ],
+          "lineByLine": [
+            {
+              "code": "questions = [\\n    {\"text\": \"What is 2 + 2?\", \"options\": [\"3\", \"4\", \"5\"], \"answer\": 1},\\n    {\"text\": \"Which type stores text?\", \"options\": [\"int\", \"str\", \"bool\"], \"answer\": 1},\\n]\\nscore = 0\\nfor question in questions:\\n    print(question[\"text\"])\\n    for number, option in enumerate(question[\"options\"], 1):\\n        print(f\"{number}. {option}\")\\n    try:\\n        choice = int(input(\"Answer number: \"))\\n        if 1 <= choice <= len(question[\"options\"]):\\n            if choice - 1 == question[\"answer\"]:\\n                print(\"Correct!\")\\n                score += 1\\n            else:\\n                print(\"Not quite.\")\\n        else:\\n            print(\"Invalid choice.\")\\n    except ValueError:\\n        print(\"Enter a number.\")\\nprint(f\"Score: {score}/{len(questions)}\")",
+              "explanation": {
+                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
+                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
           ]
         },
         {
@@ -3286,6 +6139,57 @@
             {
               "en": "Avoid exposing generated passwords in logs, screenshots or shared output.",
               "bn": "Generated password log, screenshot বা shared output-এ প্রকাশ করা এড়িয়ে চলুন।"
+            }
+          ],
+          "lineByLine": [
+            {
+              "code": "import secrets\\nimport string\\ndef generate_password(length=16):\\n    if length < 12:\\n        raise ValueError(\"Use at least 12 characters\")\\n    alphabet = string.ascii_letters + string.digits + \"!@#$%^&*\"\\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\\npassword = generate_password(16)\\nprint(\"Password length:\", len(password))",
+              "explanation": {
+                "en": "This statement imports a module or selected names so the program can use their functionality.",
+                "bn": "This statement imports a module or selected names so the program can use their functionality. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+              }
+            }
+          ],
+          "learningObjectives": [
+            {
+              "en": "Explain the main concept and identify when it is useful.",
+              "bn": "মূল concept ব্যাখ্যা করুন এবং কখন এটি কাজে লাগে তা চিহ্নিত করুন।"
+            },
+            {
+              "en": "Read, modify and run the example without copying it blindly.",
+              "bn": "না বুঝে copy না করে example পড়ুন, পরিবর্তন করুন এবং run করুন।"
+            },
+            {
+              "en": "Recognize common mistakes and test an edge case.",
+              "bn": "সাধারণ ভুল শনাক্ত করুন এবং একটি edge case পরীক্ষা করুন।"
+            }
+          ],
+          "practiceChallenges": [
+            {
+              "en": "Change one input or value and predict the output before running the code.",
+              "bn": "একটি input বা value পরিবর্তন করে run করার আগে output অনুমান করুন।"
+            },
+            {
+              "en": "Modify the example to handle one additional valid case.",
+              "bn": "আরও একটি valid case handle করার জন্য example পরিবর্তন করুন।"
+            },
+            {
+              "en": "Create your own small example using the same concept.",
+              "bn": "একই concept ব্যবহার করে নিজের একটি ছোট example তৈরি করুন।"
+            }
+          ],
+          "visualFlow": [
+            {
+              "en": "Read the input or initial values.",
+              "bn": "Input অথবা প্রাথমিক value পড়ুন।"
+            },
+            {
+              "en": "Apply the Python statement or control structure.",
+              "bn": "Python statement অথবা control structure প্রয়োগ করুন।"
+            },
+            {
+              "en": "Inspect the result and compare it with the expected output.",
+              "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
           ]
         }
