@@ -130,7 +130,7 @@ fun LearnScreen() {
                             minLines = 1
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(onClick = editorViewModel::runCode, enabled = !editor.isRunning) {
+                            Button(onClick = { editorViewModel.runLessonCode(editor.sourceCode, editor.standardInput) }, enabled = !editor.isRunning) {
                                 if (editor.isRunning) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                                 else Text("▶ Run Python")
                             }
