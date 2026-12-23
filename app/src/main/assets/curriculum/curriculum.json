@@ -1161,6 +1161,95 @@
               "bn": "get() default value সমর্থন করে।"
             }
           ]
+        },
+        {
+          "id": "l3-05",
+          "title": {
+            "en": "Strings and String Methods",
+            "bn": "String ও String Methods"
+          },
+          "durationMinutes": 18,
+          "topic": "strings",
+          "definition": {
+            "en": "A string is an immutable sequence of Unicode characters used to represent text.",
+            "bn": "String হলো Unicode character-এর immutable sequence, যা text প্রকাশ করতে ব্যবহৃত হয়।"
+          },
+          "explanation": {
+            "en": "Strings can be created with single, double or triple quotes. Use indexing and slicing to read parts of a string. Methods such as lower(), upper(), strip(), replace() and split() return new strings or lists rather than changing the original string.",
+            "bn": "Single, double অথবা triple quote দিয়ে string তৈরি করা যায়। Indexing ও slicing দিয়ে string-এর অংশ পড়া যায়। lower(), upper(), strip(), replace() ও split()-এর মতো method নতুন string বা list ফেরত দেয়, মূল string পরিবর্তন করে না।"
+          },
+          "syntax": "text = \"Python\"\ntext[0]\ntext[1:4]\ntext.lower()",
+          "example": "message = \"  Learn Python  \"\nprint(message.strip())\nprint(message.strip().upper())\nprint(\"a,b,c\".split(\",\"))",
+          "expectedOutput": "Learn Python\nLEARN PYTHON\n['a', 'b', 'c']",
+          "realWorld": {
+            "en": "Strings are used for names, messages, file paths, user input and text processing.",
+            "bn": "নাম, message, file path, user input ও text processing-এ string ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Strings are immutable; methods do not modify the original string.",
+              "bn": "String immutable; method মূল string পরিবর্তন করে না।"
+            },
+            {
+              "en": "The stop index in a slice is excluded.",
+              "bn": "Slice-এর stop index অন্তর্ভুক্ত হয় না।"
+            },
+            {
+              "en": "strip() removes surrounding whitespace, not every space inside the text.",
+              "bn": "strip() দুই পাশের whitespace সরায়, text-এর ভেতরের সব space নয়।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Given the text \"  Python Master  \", remove surrounding spaces and print it in lowercase.",
+              "bn": "\"  Python Master  \" text থেকে দুই পাশের space সরিয়ে lowercase-এ print করুন।"
+            },
+            "starterCode": "message = \"  Python Master  \"",
+            "solution": "message = \"  Python Master  \"\nprint(message.strip().lower())"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which method converts a string to lowercase?",
+              "bn": "String lowercase করে কোন method?"
+            },
+            "options": [
+              {
+                "en": "lower()",
+                "bn": "lower()"
+              },
+              {
+                "en": "upper()",
+                "bn": "upper()"
+              },
+              {
+                "en": "title()",
+                "bn": "title()"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "lower() returns a lowercase version of the string.",
+              "bn": "lower() string-এর lowercase version ফেরত দেয়।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Strings are ordered sequences.",
+              "bn": "String ordered sequence।"
+            },
+            {
+              "en": "String indexing starts at zero.",
+              "bn": "String indexing শূন্য থেকে শুরু।"
+            },
+            {
+              "en": "Strings are immutable.",
+              "bn": "String immutable।"
+            },
+            {
+              "en": "split() separates text into a list.",
+              "bn": "split() text ভাগ করে list তৈরি করে।"
+            }
+          ]
         }
       ]
     },
@@ -1175,7 +1264,364 @@
         "en": "Create reusable functions, parameters, return values and scope.",
         "bn": "Reusable function, parameter, return value এবং scope শিখুন।"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "l4-01",
+          "title": {
+            "en": "Defining and Calling Functions",
+            "bn": "Function তৈরি ও Call করা"
+          },
+          "durationMinutes": 20,
+          "topic": "functions",
+          "definition": {
+            "en": "A function is a reusable block of code that performs a specific task.",
+            "bn": "Function হলো reusable code block, যা নির্দিষ্ট কাজ সম্পন্ন করে।"
+          },
+          "explanation": {
+            "en": "Define a function with def, followed by its name and parentheses. The indented body runs when the function is called. A function helps reduce repetition and organize a program into smaller parts.",
+            "bn": "def keyword দিয়ে function তৈরি হয়। এরপর function-এর নাম ও parentheses লিখতে হয়। Indented body function call করলে চলে। Function code-এর পুনরাবৃত্তি কমায় এবং program-কে ছোট অংশে সাজায়।"
+          },
+          "syntax": "def greet():\n    print(\"Hello\")\n\ngreet()",
+          "example": "def greet(name):\n    print(\"Hello,\", name)\n\ngreet(\"Asha\")\ngreet(\"Joy\")",
+          "expectedOutput": "Hello, Asha\nHello, Joy",
+          "realWorld": {
+            "en": "Functions package repeated tasks such as validating input, calculating totals and displaying reports.",
+            "bn": "Input validation, total calculation ও report দেখানোর মতো পুনরাবৃত্ত কাজ function-এ রাখা যায়।"
+          },
+          "mistakes": [
+            {
+              "en": "Forgetting to call the function after defining it.",
+              "bn": "Function define করার পর call করতে ভুলে যাওয়া।"
+            },
+            {
+              "en": "Missing the colon after the function header.",
+              "bn": "Function header-এর শেষে colon দিতে ভুলে যাওয়া।"
+            },
+            {
+              "en": "Incorrect indentation inside the function body.",
+              "bn": "Function body-তে ভুল indentation ব্যবহার করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Define a function named welcome that prints \"Welcome to Python\", then call it.",
+              "bn": "welcome নামে function তৈরি করুন, যা \"Welcome to Python\" print করবে, তারপর call করুন।"
+            },
+            "starterCode": "def welcome():\n    pass",
+            "solution": "def welcome():\n    print(\"Welcome to Python\")\n\nwelcome()"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which keyword defines a function in Python?",
+              "bn": "Python-এ function define করতে কোন keyword লাগে?"
+            },
+            "options": [
+              {
+                "en": "func",
+                "bn": "func"
+              },
+              {
+                "en": "def",
+                "bn": "def"
+              },
+              {
+                "en": "function",
+                "bn": "function"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "The def keyword starts a function definition.",
+              "bn": "def keyword দিয়ে function definition শুরু হয়।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Use def to define a function.",
+              "bn": "Function define করতে def ব্যবহার হয়।"
+            },
+            {
+              "en": "The function body is indented.",
+              "bn": "Function body indented হয়।"
+            },
+            {
+              "en": "A function runs when it is called.",
+              "bn": "Function call করলে চলে।"
+            },
+            {
+              "en": "Functions support code reuse.",
+              "bn": "Function code reuse করতে সাহায্য করে।"
+            }
+          ]
+        },
+        {
+          "id": "l4-02",
+          "title": {
+            "en": "Parameters and Arguments",
+            "bn": "Parameter ও Argument"
+          },
+          "durationMinutes": 20,
+          "topic": "parameters",
+          "definition": {
+            "en": "A parameter is a variable in a function definition; an argument is the value supplied when the function is called.",
+            "bn": "Function definition-এর variable-কে parameter এবং function call-এর সময় দেওয়া value-কে argument বলে।"
+          },
+          "explanation": {
+            "en": "Functions can accept positional and keyword arguments. Default parameter values make an argument optional. Required parameters should generally come before parameters with defaults.",
+            "bn": "Function positional ও keyword argument নিতে পারে। Default parameter value দিলে argument optional হয়। সাধারণত required parameter-গুলো default parameter-এর আগে রাখা উচিত।"
+          },
+          "syntax": "def greet(name, message=\"Hello\"):\n    print(message, name)",
+          "example": "def describe(name, city=\"Dhaka\"):\n    print(name, \"lives in\", city)\n\ndescribe(\"Asha\")\ndescribe(\"Rafi\", city=\"Sylhet\")",
+          "expectedOutput": "Asha lives in Dhaka\nRafi lives in Sylhet",
+          "realWorld": {
+            "en": "Parameters make functions reusable with different inputs, such as student names, prices and tax rates.",
+            "bn": "Student-এর নাম, price ও tax rate-এর মতো বিভিন্ন input নিয়ে একই function ব্যবহার করতে parameter কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Passing too many positional arguments.",
+              "bn": "অতিরিক্ত positional argument দেওয়া।"
+            },
+            {
+              "en": "Placing a non-default parameter after a default parameter.",
+              "bn": "Default parameter-এর পরে non-default parameter রাখা।"
+            },
+            {
+              "en": "Confusing the parameter name with the argument value.",
+              "bn": "Parameter name ও argument value গুলিয়ে ফেলা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a function area(length, width) that prints the rectangle area, then call it with 5 and 3.",
+              "bn": "area(length, width) function তৈরি করুন, যা rectangle-এর area print করবে। ৫ ও ৩ দিয়ে call করুন।"
+            },
+            "starterCode": "def area(length, width):\n    pass",
+            "solution": "def area(length, width):\n    print(length * width)\n\narea(5, 3)"
+          },
+          "quiz": {
+            "question": {
+              "en": "What is an argument?",
+              "bn": "Argument কী?"
+            },
+            "options": [
+              {
+                "en": "A value passed to a function call.",
+                "bn": "Function call-এ পাঠানো value।"
+              },
+              {
+                "en": "The function's return keyword.",
+                "bn": "Function-এর return keyword।"
+              },
+              {
+                "en": "A loop variable only.",
+                "bn": "শুধু loop variable।"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "Arguments are the actual values supplied when calling a function.",
+              "bn": "Function call করার সময় যে actual value দেওয়া হয়, সেটিই argument।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Parameters appear in the function definition.",
+              "bn": "Parameter function definition-এ থাকে।"
+            },
+            {
+              "en": "Arguments are supplied in a call.",
+              "bn": "Argument function call-এ দেওয়া হয়।"
+            },
+            {
+              "en": "Keyword arguments name the parameter.",
+              "bn": "Keyword argument parameter-এর নাম উল্লেখ করে।"
+            },
+            {
+              "en": "Default values can make parameters optional.",
+              "bn": "Default value parameter optional করতে পারে।"
+            }
+          ]
+        },
+        {
+          "id": "l4-03",
+          "title": {
+            "en": "Return Values and Scope",
+            "bn": "Return Value ও Scope"
+          },
+          "durationMinutes": 20,
+          "topic": "return-scope",
+          "definition": {
+            "en": "The return statement sends a result back to the caller; scope determines where a name can be accessed.",
+            "bn": "return statement caller-এর কাছে result পাঠায়; scope নির্ধারণ করে কোনো name কোথা থেকে access করা যাবে।"
+          },
+          "explanation": {
+            "en": "A function without an explicit return statement returns None. A local variable is created inside a function and is normally available only there. Pass data through parameters and return results instead of relying on global variables.",
+            "bn": "স্পষ্ট return না থাকলে function None ফেরত দেয়। Function-এর ভেতরের local variable সাধারণত সেখানেই ব্যবহারযোগ্য। Global variable-এর ওপর নির্ভর না করে parameter দিয়ে data পাঠান এবং return দিয়ে result নিন।"
+          },
+          "syntax": "def add(a, b):\n    return a + b\n\nresult = add(2, 3)",
+          "example": "def calculate_total(price, quantity):\n    total = price * quantity\n    return total\n\nbill = calculate_total(120, 3)\nprint(bill)",
+          "expectedOutput": "360",
+          "realWorld": {
+            "en": "Return values allow calculations to be reused in billing, statistics, data processing and larger programs.",
+            "bn": "Billing, statistics ও data processing-এর calculation পুনরায় ব্যবহার করতে return value কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Using print() when the caller needs a value for another calculation.",
+              "bn": "Caller-এর পরের calculation-এ value দরকার, কিন্তু শুধু print() ব্যবহার করা।"
+            },
+            {
+              "en": "Trying to access a local variable outside its function.",
+              "bn": "Function-এর বাইরে local variable access করার চেষ্টা করা।"
+            },
+            {
+              "en": "Writing code after return and expecting it to execute.",
+              "bn": "return-এর পরে code লিখে সেটি চলবে আশা করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Write multiply(a, b) so it returns the product, then print multiply(6, 7).",
+              "bn": "multiply(a, b) function তৈরি করুন, যা গুণফল return করবে। multiply(6, 7) print করুন।"
+            },
+            "starterCode": "def multiply(a, b):\n    pass",
+            "solution": "def multiply(a, b):\n    return a * b\n\nprint(multiply(6, 7))"
+          },
+          "quiz": {
+            "question": {
+              "en": "What does a function return when it has no return statement?",
+              "bn": "কোনো function-এ return statement না থাকলে কী ফেরত দেয়?"
+            },
+            "options": [
+              {
+                "en": "0",
+                "bn": "0"
+              },
+              {
+                "en": "None",
+                "bn": "None"
+              },
+              {
+                "en": "False",
+                "bn": "False"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "Python returns None when a function finishes without an explicit return value.",
+              "bn": "স্পষ্ট return value না থাকলে Python None ফেরত দেয়।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "return sends a value to the caller.",
+              "bn": "return caller-এর কাছে value পাঠায়।"
+            },
+            {
+              "en": "print() displays a value but does not return it as the function result.",
+              "bn": "print() value দেখায়, কিন্তু function result হিসেবে ফেরত দেয় না।"
+            },
+            {
+              "en": "Local variables belong to their function scope.",
+              "bn": "Local variable function scope-এর অন্তর্ভুক্ত।"
+            },
+            {
+              "en": "A function can return a computed result.",
+              "bn": "Function হিসাব করা result return করতে পারে।"
+            }
+          ]
+        },
+        {
+          "id": "l4-04",
+          "title": {
+            "en": "Lambda, Recursion and Useful Built-ins",
+            "bn": "Lambda, Recursion ও Built-in Function"
+          },
+          "durationMinutes": 20,
+          "topic": "lambda-recursion",
+          "definition": {
+            "en": "A lambda is a small anonymous function; recursion occurs when a function calls itself.",
+            "bn": "Lambda হলো ছোট anonymous function; কোনো function নিজেকে call করলে তাকে recursion বলে।"
+          },
+          "explanation": {
+            "en": "Use lambda for short expressions, often with sorted(), map() or filter(). Recursive functions need a base case to stop. Built-ins such as sum(), min(), max(), len() and sorted() solve common tasks clearly.",
+            "bn": "ছোট expression-এর জন্য lambda ব্যবহার করা যায়, বিশেষ করে sorted(), map() বা filter()-এর সঙ্গে। Recursive function থামাতে base case প্রয়োজন। sum(), min(), max(), len() ও sorted()-এর মতো built-in function সাধারণ কাজ সহজ করে।"
+          },
+          "syntax": "lambda x: x * 2\n\ndef countdown(n):\n    if n <= 0:\n        return\n    print(n)\n    countdown(n - 1)",
+          "example": "numbers = [4, 1, 3]\nprint(sorted(numbers))\ndouble = lambda x: x * 2\nprint(double(5))",
+          "expectedOutput": "[1, 3, 4]\n10",
+          "realWorld": {
+            "en": "Built-ins and concise functions help transform, summarize and organize data in scripts and analysis tasks.",
+            "bn": "Script ও data analysis-এ data transform, summarize এবং সাজাতে built-in ও ছোট function কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Writing recursion without a base case.",
+              "bn": "Base case ছাড়া recursion লেখা।"
+            },
+            {
+              "en": "Using lambda for complex multi-step logic.",
+              "bn": "জটিল multi-step logic-এর জন্য lambda ব্যবহার করা।"
+            },
+            {
+              "en": "Assuming sorted() changes the original list; it returns a new sorted list.",
+              "bn": "sorted() মূল list পরিবর্তন করে ভাবা; এটি নতুন sorted list দেয়।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Use sum() and len() to calculate the average of [5, 10, 15].",
+              "bn": "sum() ও len() ব্যবহার করে [5, 10, 15]-এর average বের করুন।"
+            },
+            "starterCode": "values = [5, 10, 15]",
+            "solution": "values = [5, 10, 15]\naverage = sum(values) / len(values)\nprint(average)"
+          },
+          "quiz": {
+            "question": {
+              "en": "What is essential to stop a recursive function?",
+              "bn": "Recursive function থামানোর জন্য কোনটি অপরিহার্য?"
+            },
+            "options": [
+              {
+                "en": "A base case",
+                "bn": "একটি base case"
+              },
+              {
+                "en": "A global variable",
+                "bn": "একটি global variable"
+              },
+              {
+                "en": "A for loop",
+                "bn": "একটি for loop"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "A base case ends the recursive calls when the stopping condition is met.",
+              "bn": "Stopping condition পূরণ হলে base case recursive call বন্ধ করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "lambda creates a small anonymous function.",
+              "bn": "lambda ছোট anonymous function তৈরি করে।"
+            },
+            {
+              "en": "Recursion requires a stopping base case.",
+              "bn": "Recursion-এর stopping base case প্রয়োজন।"
+            },
+            {
+              "en": "sum() adds numeric items.",
+              "bn": "sum() সংখ্যাগুলো যোগ করে।"
+            },
+            {
+              "en": "sorted() returns a sorted list from an iterable.",
+              "bn": "sorted() iterable থেকে sorted list ফেরত দেয়।"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "level-5",
