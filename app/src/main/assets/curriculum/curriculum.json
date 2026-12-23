@@ -427,6 +427,370 @@
               "bn": "Indentation দিয়ে conditional block-এর ভেতরের code নির্ধারিত হয়।"
             }
           ]
+        },
+        {
+          "id": "l2-02",
+          "title": {
+            "en": "Comparison and Logical Operators",
+            "bn": "Comparison ও Logical Operators"
+          },
+          "durationMinutes": 15,
+          "topic": "operators",
+          "definition": {
+            "en": "Comparison operators compare values and return a Boolean. Logical operators combine or invert Boolean expressions.",
+            "bn": "Comparison operator value তুলনা করে Boolean ফল দেয়। Logical operator একাধিক Boolean expression যুক্ত করে বা উল্টে দেয়।"
+          },
+          "explanation": {
+            "en": "Use ==, !=, <, <=, > and >= to compare values. Combine conditions with and, or, and not. Remember that = assigns a value while == compares values.",
+            "bn": "value তুলনা করতে ==, !=, <, <=, > এবং >= ব্যবহার করুন। একাধিক condition যুক্ত করতে and, or এবং not ব্যবহার করুন। = value assign করে, আর == তুলনা করে।"
+          },
+          "syntax": "age >= 18\nscore >= 40 and attendance >= 75\nnot is_blocked",
+          "example": "age = 20\nscore = 72\nattendance = 80\nis_blocked = False\nprint(age >= 18)\nprint(score >= 40 and attendance >= 75)\nprint(not is_blocked)",
+          "expectedOutput": "True\nTrue\nTrue",
+          "realWorld": {
+            "en": "Eligibility checks, validation rules, filtering and access control often combine comparisons and logical operators.",
+            "bn": "Eligibility যাচাই, validation, filtering এবং access control-এ comparison ও logical operator একসঙ্গে ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Using = instead of == in a comparison.",
+              "bn": "তুলনার জায়গায় == না লিখে = ব্যবহার করা।"
+            },
+            {
+              "en": "Forgetting that and requires both conditions to be True.",
+              "bn": "and-এর ক্ষেত্রে দুইটি condition-ই True হতে হয়, এটি ভুলে যাওয়া।"
+            },
+            {
+              "en": "Writing not without considering which expression it applies to.",
+              "bn": "not কোন expression-এর ওপর কাজ করছে তা খেয়াল না করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Print True if a number is between 10 and 20 inclusive; otherwise print False.",
+              "bn": "একটি সংখ্যা ১০ থেকে ২০-এর মধ্যে (দুই সীমাসহ) হলে True, অন্যথায় False print করুন।"
+            },
+            "starterCode": "number = int(input(\"Number: \"))",
+            "solution": "number = int(input(\"Number: \"))\nprint(10 <= number <= 20)"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which operator is True when at least one condition is True?",
+              "bn": "কমপক্ষে একটি condition True হলে কোন operator True হয়?"
+            },
+            "options": [
+              {
+                "en": "and",
+                "bn": "and"
+              },
+              {
+                "en": "or",
+                "bn": "or"
+              },
+              {
+                "en": "not",
+                "bn": "not"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "or returns True when one or both operands are True.",
+              "bn": "একটি অথবা উভয় operand True হলে or True দেয়।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "== checks whether two values are equal.",
+              "bn": "== দুটি value সমান কি না পরীক্ষা করে।"
+            },
+            {
+              "en": "!= checks whether two values are different.",
+              "bn": "!= দুটি value ভিন্ন কি না পরীক্ষা করে।"
+            },
+            {
+              "en": "and is True only when both conditions are True.",
+              "bn": "দুটি condition-ই True হলে and True হয়।"
+            },
+            {
+              "en": "or is True when at least one condition is True.",
+              "bn": "কমপক্ষে একটি condition True হলে or True হয়।"
+            },
+            {
+              "en": "not reverses a Boolean value.",
+              "bn": "not Boolean value-কে উল্টে দেয়।"
+            }
+          ]
+        },
+        {
+          "id": "l2-03",
+          "title": {
+            "en": "for Loops and range()",
+            "bn": "for Loop ও range()"
+          },
+          "durationMinutes": 18,
+          "topic": "for-loop",
+          "definition": {
+            "en": "A for loop repeats a block once for each item in an iterable sequence.",
+            "bn": "for loop কোনো iterable sequence-এর প্রতিটি item-এর জন্য একবার করে একটি code block চালায়।"
+          },
+          "explanation": {
+            "en": "Use for when you want to process each item in a sequence or repeat a known number of times. range(stop) begins at zero and excludes stop; range(start, stop, step) gives more control.",
+            "bn": "Sequence-এর প্রতিটি item নিয়ে কাজ করতে বা নির্দিষ্ট সংখ্যক বার কাজ পুনরাবৃত্তি করতে for ব্যবহার করুন। range(stop) শূন্য থেকে শুরু হয় এবং stop অন্তর্ভুক্ত করে না। range(start, stop, step) দিয়ে শুরু, শেষ ও ধাপ নির্ধারণ করা যায়।"
+          },
+          "syntax": "for item in sequence:\n    statements\n\nfor number in range(start, stop, step):\n    statements",
+          "example": "for number in range(1, 6):\n    print(number)",
+          "expectedOutput": "1\n2\n3\n4\n5",
+          "realWorld": {
+            "en": "Loops process rows in datasets, list items, files and repeated tasks without copying the same code.",
+            "bn": "Dataset-এর row, list-এর item, file এবং একই কাজ বারবার করতে loop ব্যবহার হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Expecting range(1, 5) to include 5; the stop value is excluded.",
+              "bn": "range(1, 5)-এ ৫ থাকবে ভাবা; stop value অন্তর্ভুক্ত হয় না।"
+            },
+            {
+              "en": "Forgetting the colon after the for statement.",
+              "bn": "for statement-এর শেষে colon দিতে ভুলে যাওয়া।"
+            },
+            {
+              "en": "Using inconsistent indentation inside the loop body.",
+              "bn": "loop body-তে indentation একরকম না রাখা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Use a for loop to print the even numbers from 2 through 10.",
+              "bn": "for loop ব্যবহার করে ২ থেকে ১০ পর্যন্ত জোড় সংখ্যা print করুন।"
+            },
+            "starterCode": "for number in range(2, 11, 2):\n    print(number)",
+            "solution": "for number in range(2, 11, 2):\n    print(number)"
+          },
+          "quiz": {
+            "question": {
+              "en": "What does range(3) produce?",
+              "bn": "range(3) কোন sequence তৈরি করে?"
+            },
+            "options": [
+              {
+                "en": "1, 2, 3",
+                "bn": "১, ২, ৩"
+              },
+              {
+                "en": "0, 1, 2",
+                "bn": "০, ১, ২"
+              },
+              {
+                "en": "0, 1, 2, 3",
+                "bn": "০, ১, ২, ৩"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "range(3) produces 0, 1 and 2 because the stop value 3 is excluded.",
+              "bn": "range(3) ০, ১ ও ২ তৈরি করে, কারণ stop value ৩ অন্তর্ভুক্ত হয় না।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "A for loop iterates over an iterable.",
+              "bn": "for loop iterable-এর item ধরে ধরে চলে।"
+            },
+            {
+              "en": "range(stop) starts at zero by default.",
+              "bn": "range(stop) default হিসেবে শূন্য থেকে শুরু করে।"
+            },
+            {
+              "en": "The stop value in range() is excluded.",
+              "bn": "range()-এর stop value অন্তর্ভুক্ত হয় না।"
+            },
+            {
+              "en": "The step controls the distance between generated numbers.",
+              "bn": "step তৈরি হওয়া সংখ্যাগুলোর ব্যবধান নিয়ন্ত্রণ করে।"
+            },
+            {
+              "en": "Indentation defines the loop body.",
+              "bn": "Indentation loop body নির্ধারণ করে।"
+            }
+          ]
+        },
+        {
+          "id": "l2-04",
+          "title": {
+            "en": "while Loops",
+            "bn": "while Loop"
+          },
+          "durationMinutes": 18,
+          "topic": "while-loop",
+          "definition": {
+            "en": "A while loop repeatedly executes a block as long as its condition remains True.",
+            "bn": "while loop-এর condition True থাকা পর্যন্ত block-এর code বারবার চালায়।"
+          },
+          "explanation": {
+            "en": "Use while when repetition depends on a condition rather than a fixed sequence. Update the state inside the loop so the condition can eventually become False.",
+            "bn": "যখন পুনরাবৃত্তি নির্দিষ্ট sequence-এর বদলে কোনো condition-এর ওপর নির্ভর করে, তখন while ব্যবহার করুন। loop-এর ভেতরে state পরিবর্তন করুন, যাতে একসময় condition False হয়।"
+          },
+          "syntax": "while condition:\n    statements",
+          "example": "count = 1\nwhile count <= 3:\n    print(count)\n    count += 1",
+          "expectedOutput": "1\n2\n3",
+          "realWorld": {
+            "en": "while loops are useful for retry prompts, menu systems, input validation and processes that continue until a condition is met.",
+            "bn": "পুনরায় input নেওয়া, menu system, input validation এবং কোনো শর্ত পূরণ না হওয়া পর্যন্ত চলা process-এ while loop কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Forgetting to update a variable used by the condition, causing an infinite loop.",
+              "bn": "condition-এ ব্যবহৃত variable পরিবর্তন করতে ভুলে infinite loop তৈরি করা।"
+            },
+            {
+              "en": "Using a condition that is already False when the loop begins.",
+              "bn": "loop শুরুতেই False এমন condition ব্যবহার করা।"
+            },
+            {
+              "en": "Accidentally changing the counter in the wrong direction.",
+              "bn": "counter ভুল দিকে পরিবর্তন করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Write a while loop that prints 5, 4, 3, 2, 1 and then prints Go!",
+              "bn": "একটি while loop লিখুন যা ৫, ৪, ৩, ২, ১ print করে, তারপর Go! print করে।"
+            },
+            "starterCode": "count = 5",
+            "solution": "count = 5\nwhile count >= 1:\n    print(count)\n    count -= 1\nprint(\"Go!\")"
+          },
+          "quiz": {
+            "question": {
+              "en": "What happens if the while condition never becomes False?",
+              "bn": "while condition কখনো False না হলে কী হতে পারে?"
+            },
+            "options": [
+              {
+                "en": "The loop may run forever.",
+                "bn": "loop অনির্দিষ্টকাল চলতে পারে।"
+              },
+              {
+                "en": "Python automatically stops it after one iteration.",
+                "bn": "Python একবার চলার পর নিজে বন্ধ করে।"
+              },
+              {
+                "en": "The loop becomes a for loop.",
+                "bn": "loop for loop হয়ে যায়।"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "If nothing changes the condition to False, the loop can become infinite.",
+              "bn": "condition False করার মতো পরিবর্তন না হলে infinite loop হতে পারে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "while repeats while its condition is True.",
+              "bn": "condition True থাকা পর্যন্ত while পুনরাবৃত্তি করে।"
+            },
+            {
+              "en": "The condition is checked before each iteration.",
+              "bn": "প্রতিটি iteration-এর আগে condition পরীক্ষা করা হয়।"
+            },
+            {
+              "en": "Update loop state to avoid unintended infinite loops.",
+              "bn": "অনিচ্ছাকৃত infinite loop এড়াতে loop-এর state update করুন।"
+            },
+            {
+              "en": "A counter can control how many iterations occur.",
+              "bn": "counter দিয়ে iteration-এর সংখ্যা নিয়ন্ত্রণ করা যায়।"
+            }
+          ]
+        },
+        {
+          "id": "l2-05",
+          "title": {
+            "en": "break, continue and Nested Loops",
+            "bn": "break, continue ও Nested Loops"
+          },
+          "durationMinutes": 20,
+          "topic": "loop-control",
+          "definition": {
+            "en": "break terminates the nearest loop, continue skips to its next iteration, and nested loops place one loop inside another.",
+            "bn": "break নিকটতম loop বন্ধ করে, continue পরবর্তী iteration-এ চলে যায়, আর nested loop হলো একটি loop-এর ভেতরে আরেকটি loop।"
+          },
+          "explanation": {
+            "en": "Use break when a stopping condition is reached. Use continue to skip selected items. Nested loops are useful for combinations, grids and tabular data, but their total work can grow quickly.",
+            "bn": "কোনো stopping condition পূরণ হলে break ব্যবহার করুন। নির্দিষ্ট item বাদ দিতে continue ব্যবহার করুন। Grid, combination ও table-ধরনের data নিয়ে কাজ করতে nested loop কাজে লাগে, তবে কাজের পরিমাণ দ্রুত বাড়তে পারে।"
+          },
+          "syntax": "for item in items:\n    if skip_item:\n        continue\n    if should_stop:\n        break\n\nfor row in rows:\n    for column in columns:\n        statements",
+          "example": "for number in range(1, 6):\n    if number == 2:\n        continue\n    if number == 5:\n        break\n    print(number)",
+          "expectedOutput": "1\n3\n4",
+          "realWorld": {
+            "en": "Search procedures, filtering, matrix traversal and early termination in data processing.",
+            "bn": "Search, filtering, matrix traversal এবং data processing-এর কাজ আগেই থামাতে এগুলো ব্যবহার করা হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "break exits only the nearest enclosing loop.",
+              "bn": "break শুধু সবচেয়ে কাছের enclosing loop থেকে বের হয়।"
+            },
+            {
+              "en": "continue does not terminate the whole loop.",
+              "bn": "continue পুরো loop বন্ধ করে না।"
+            },
+            {
+              "en": "Nested loops can multiply the number of iterations.",
+              "bn": "nested loop iteration-এর সংখ্যা গুণিতক হারে বাড়াতে পারে।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Print all pairs (row, column) for row values 1 and 2 and column values 1, 2 and 3 using nested loops.",
+              "bn": "nested loop ব্যবহার করে row ১ ও ২ এবং column ১, ২ ও ৩-এর সব pair print করুন।"
+            },
+            "starterCode": "for row in range(1, 3):\n    for column in range(1, 4):\n        print(row, column)",
+            "solution": "for row in range(1, 3):\n    for column in range(1, 4):\n        print(row, column)"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which statement skips the rest of the current iteration?",
+              "bn": "বর্তমান iteration-এর বাকি অংশ বাদ দিয়ে পরের iteration-এ যায় কোন statement?"
+            },
+            "options": [
+              {
+                "en": "break",
+                "bn": "break"
+              },
+              {
+                "en": "continue",
+                "bn": "continue"
+              },
+              {
+                "en": "pass",
+                "bn": "pass"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "continue skips the remaining statements in the current iteration and proceeds to the next one.",
+              "bn": "continue বর্তমান iteration-এর বাকি statement বাদ দিয়ে পরের iteration শুরু করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "break exits the nearest loop immediately.",
+              "bn": "break সঙ্গে সঙ্গে নিকটতম loop থেকে বের হয়।"
+            },
+            {
+              "en": "continue skips the current iteration's remaining statements.",
+              "bn": "continue বর্তমান iteration-এর বাকি statement বাদ দেয়।"
+            },
+            {
+              "en": "Nested loops contain one loop inside another.",
+              "bn": "nested loop-এ একটি loop অন্যটির ভেতরে থাকে।"
+            },
+            {
+              "en": "The inner loop runs for each outer-loop iteration.",
+              "bn": "outer loop-এর প্রতিটি iteration-এ inner loop চলে।"
+            }
+          ]
         }
       ]
     },
