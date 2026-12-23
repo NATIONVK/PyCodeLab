@@ -38,11 +38,11 @@ class EditorViewModel @Inject constructor(
     init { refreshProjects() }
 
     fun updateCode(value: String) {
-        _uiState.value = _uiState.value.copy(sourceCode = value)
+        _uiState.value = _uiState.value.copy(sourceCode = value, result = null)
     }
 
     fun updateInput(value: String) {
-        _uiState.value = _uiState.value.copy(standardInput = value)
+        _uiState.value = _uiState.value.copy(standardInput = value, result = null)
     }
 
     fun refreshProjects() {
