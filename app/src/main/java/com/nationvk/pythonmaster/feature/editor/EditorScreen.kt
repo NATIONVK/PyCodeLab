@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +42,7 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
     var newProjectName by remember { mutableStateOf("") }
     var newFilePath by remember { mutableStateOf("utils.py") }
     var renameFilePath by remember { mutableStateOf("") }
+    var showDeleteConfirmation by remember { mutableStateOf(false) }
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
@@ -71,6 +74,23 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
                 fileMessage = "Export failed: " + (it.message ?: "unknown error")
             }
         }
+    }
+
+    if (showDeleteConfirmation) {
+        AlertDialog(
+            onDismissRequest = { showDeleteConfirmation = false },
+            title = { Text("Delete project file?") },
+            text = { Text("This permanently deletes " + state.activeFilePath + " from this project. This action cannot be undone.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDeleteConfirmation = false
+                    viewModel.deleteActiveFile()
+                }) { Text("Delete") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteConfirmation = false }) { Text("Cancel") }
+            }
+        )
     }
 
     Column(
@@ -151,7 +171,7 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
                         enabled = renameFilePath.isNotBlank() && !state.isProjectBusy
                     ) { Text("Rename file") }
                     Button(
-                        onClick = viewModel::deleteActiveFile,
+                        onClick = { showDeleteConfirmation = true },
                         enabled = !state.isProjectBusy
                     ) { Text("Delete active file") }
                 }
