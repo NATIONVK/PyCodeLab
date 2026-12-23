@@ -24,6 +24,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Validate learning curriculum
+        run: node scripts/validate-curriculum.cjs
       - name: Build offline CodeMirror assets
         run: |
           npm install --no-audit --no-fund
