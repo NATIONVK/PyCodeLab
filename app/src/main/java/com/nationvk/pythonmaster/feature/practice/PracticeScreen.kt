@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -15,9 +15,9 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,12 +45,13 @@ private val practiceSnippets = listOf(
 
 @Composable
 fun PracticeScreen() {
+    val context = LocalContext.current
     val viewModel: PracticeViewModel = hiltViewModel()
     val editorViewModel: EditorViewModel = hiltViewModel()
     val attempts by viewModel.attemptCount.collectAsStateWithLifecycle()
     val correct by viewModel.correctCount.collectAsStateWithLifecycle()
     val editor by editorViewModel.uiState.collectAsStateWithLifecycle()
-    val levels = remember { runCatching { CurriculumRepository(androidx.compose.ui.platform.LocalContext.current).loadLevels() }.getOrDefault(emptyList()) }
+    val levels = remember(context) { runCatching { CurriculumRepository(context).loadLevels() }.getOrDefault(emptyList()) }
     val lessons = remember(levels) { levels.flatMap { it.lessons } }
     var selectedLesson by remember { mutableStateOf<Lesson?>(null) }
     var selectedAnswer by remember { mutableIntStateOf(-1) }
@@ -143,7 +144,7 @@ fun PracticeScreen() {
                                         onClick = { editorViewModel.runLessonCode(editor.sourceCode, editor.standardInput) },
                                         enabled = !editor.isRunning
                                     ) {
-                                        if (editor.isRunning) CircularProgressIndicator(Modifier.height(16.dp), strokeWidth = 2.dp)
+                                        if (editor.isRunning) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                                         else Text("▶ Run")
                                     }
                                     OutlinedButton(onClick = { editorViewModel.updateCode(""); editorViewModel.updateInput("") }) {
@@ -165,7 +166,7 @@ fun PracticeScreen() {
                                 val result = editor.result
                                 if (editor.isRunning) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        CircularProgressIndicator(Modifier.height(18.dp), strokeWidth = 2.dp)
+                                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                                         Text("Running Python code…")
                                     }
                                 } else if (result == null) {
