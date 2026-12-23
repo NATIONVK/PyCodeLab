@@ -33,7 +33,13 @@ class CurriculumRepository(private val context: Context) {
                             LessonQuiz(it.getJSONObject("question").bilingual(), it.getJSONArray("options").objects { option -> option.bilingual() },
                                 it.getInt("correctIndex"), it.getJSONObject("explanation").bilingual())
                         },
-                        keyPoints = lesson.optJSONArray("keyPoints")?.objects { it.bilingual() } ?: emptyList()
+                        keyPoints = lesson.optJSONArray("keyPoints")?.objects { it.bilingual() } ?: emptyList(),
+                        learningObjectives = lesson.optJSONArray("learningObjectives")?.objects { it.bilingual() } ?: emptyList(),
+                        lineByLine = lesson.optJSONArray("lineByLine")?.objects { line ->
+                            LessonCodeLine(line.getString("code"), line.getJSONObject("explanation").bilingual())
+                        } ?: emptyList(),
+                        practiceChallenges = lesson.optJSONArray("practiceChallenges")?.objects { it.bilingual() } ?: emptyList(),
+                        visualFlow = lesson.optJSONArray("visualFlow")?.objects { it.bilingual() } ?: emptyList()
                     )
                 }
             )
