@@ -58,7 +58,7 @@ for (const level of curriculum.levels ?? []) {
     if (level.number <= 8 && (!Array.isArray(lesson.lineByLine) || lesson.lineByLine.length === 0)) {
       errors.push(`${label}: existing lesson needs line-by-line explanations`);
     }
-    if (lesson.lineByLine && lesson.lineByLine.some(line => !line?.code || !line?.explanation?.en || !line?.explanation?.bn)) {
+    if (lesson.lineByLine && lesson.lineByLine.some(line => typeof line?.code !== "string" || !line?.explanation?.en || !line?.explanation?.bn)) {
       errors.push(`${label}: invalid line-by-line explanation`);
     }
     if (level.number >= 9) {
