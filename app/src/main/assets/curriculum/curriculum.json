@@ -2085,7 +2085,239 @@
         "en": "Explore exceptions, modules, files, iterators and decorators.",
         "bn": "Exception, module, file, iterator এবং decorator শিখুন।"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "l6-01",
+          "title": {
+            "en": "Exception Handling",
+            "bn": "Exception Handling"
+          },
+          "durationMinutes": 22,
+          "topic": "exceptions",
+          "definition": {
+            "en": "Exception handling responds to runtime errors without abruptly stopping a program.",
+            "bn": "Exception handling runtime error সামলে program-কে নিয়ন্ত্রিতভাবে চালায়।"
+          },
+          "explanation": {
+            "en": "Put risky code in try, handle selected errors with except, use else when no error occurs, and finally for cleanup.",
+            "bn": "ঝুঁকিপূর্ণ code try-তে রাখুন, নির্দিষ্ট error except দিয়ে সামলান, error না হলে else চলে এবং cleanup-এর জন্য finally চলে।"
+          },
+          "syntax": "try:\n    risky_operation()\nexcept ValueError:\n    handle_error()\nfinally:\n    cleanup()",
+          "example": "try:\n    age = int(\"twenty\")\nexcept ValueError:\n    print(\"Invalid number\")\nfinally:\n    print(\"Finished\")",
+          "expectedOutput": "Invalid number\nFinished",
+          "realWorld": {
+            "en": "Useful in real applications and maintainable programs.",
+            "bn": "বাস্তব application ও maintainable program তৈরিতে কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Handle specific errors rather than hiding every exception.",
+              "bn": "সব exception লুকিয়ে না রেখে নির্দিষ্ট error handle করুন।"
+            },
+            {
+              "en": "Keep code blocks correctly indented.",
+              "bn": "Code block-এর indentation ঠিক রাখুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Convert \"42\" to an integer and catch ValueError if conversion fails.",
+              "bn": "\"42\"-কে integer-এ convert করুন এবং ব্যর্থ হলে ValueError catch করুন।"
+            },
+            "starterCode": "value = \"42\"\ntry:\n    pass",
+            "solution": "value = \"42\"\ntry:\n    number = int(value)\n    print(number)\nexcept ValueError:\n    print(\"Invalid input\")"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which block runs whether or not an exception occurs?",
+              "bn": "Exception ঘটুক বা না ঘটুক কোন block চলে?"
+            },
+            "options": [
+              {
+                "en": "else",
+                "bn": "else"
+              },
+              {
+                "en": "finally",
+                "bn": "finally"
+              },
+              {
+                "en": "except",
+                "bn": "except"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "finally is used for cleanup that should run in either case.",
+              "bn": "উভয় অবস্থায় cleanup চালাতে finally ব্যবহৃত হয়।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Understand the concept before applying it.",
+              "bn": "প্রয়োগের আগে concept বুঝুন।"
+            },
+            {
+              "en": "Practise with small executable examples.",
+              "bn": "ছোট executable example দিয়ে practice করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l6-02",
+          "title": {
+            "en": "File Handling and Context Managers",
+            "bn": "File Handling ও Context Manager"
+          },
+          "durationMinutes": 22,
+          "topic": "file-handling",
+          "definition": {
+            "en": "File handling reads data from files and writes data to files.",
+            "bn": "File handling file থেকে data পড়ে এবং file-এ data লেখে।"
+          },
+          "explanation": {
+            "en": "Use open() with r, w or a mode. Prefer with because it closes the file automatically when the block exits. Specify encoding=\"utf-8\" for text.",
+            "bn": "r, w বা a mode দিয়ে open() ব্যবহার করুন। with block শেষ হলে file স্বয়ংক্রিয়ভাবে close করে। Text-এর জন্য encoding=\"utf-8\" নির্দিষ্ট করুন।"
+          },
+          "syntax": "with open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    content = file.read()",
+          "example": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Learn Python\")\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read())",
+          "expectedOutput": "Learn Python",
+          "realWorld": {
+            "en": "Useful in real applications and maintainable programs.",
+            "bn": "বাস্তব application ও maintainable program তৈরিতে কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Handle specific errors rather than hiding every exception.",
+              "bn": "সব exception লুকিয়ে না রেখে নির্দিষ্ট error handle করুন।"
+            },
+            {
+              "en": "Keep code blocks correctly indented.",
+              "bn": "Code block-এর indentation ঠিক রাখুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Write Python Master to message.txt using a with statement.",
+              "bn": "with statement দিয়ে message.txt-এ Python Master লিখুন।"
+            },
+            "starterCode": "text = \"Python Master\"",
+            "solution": "text = \"Python Master\"\nwith open(\"message.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(text)"
+          },
+          "quiz": {
+            "question": {
+              "en": "What is the main benefit of with open(...)?",
+              "bn": "with open(...) ব্যবহারের প্রধান সুবিধা কী?"
+            },
+            "options": [
+              {
+                "en": "It closes the file automatically.",
+                "bn": "এটি file স্বয়ংক্রিয়ভাবে close করে।"
+              },
+              {
+                "en": "It encrypts the file.",
+                "bn": "এটি file encrypt করে।"
+              },
+              {
+                "en": "It deletes the file.",
+                "bn": "এটি file delete করে।"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "The context manager closes the file when the with block exits.",
+              "bn": "with block শেষ হলে context manager file close করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Understand the concept before applying it.",
+              "bn": "প্রয়োগের আগে concept বুঝুন।"
+            },
+            {
+              "en": "Practise with small executable examples.",
+              "bn": "ছোট executable example দিয়ে practice করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l6-03",
+          "title": {
+            "en": "Modules and Packages",
+            "bn": "Module ও Package"
+          },
+          "durationMinutes": 22,
+          "topic": "modules-packages",
+          "definition": {
+            "en": "A module is a Python file that can be imported; a package organizes related modules.",
+            "bn": "Module হলো import করা যায় এমন Python file; package সম্পর্কিত module সাজায়।"
+          },
+          "explanation": {
+            "en": "Use import module or from module import name to reuse code. Packages group modules in directories.",
+            "bn": "Code reuse করতে import module বা from module import name ব্যবহার করুন। Package directory-তে module সাজায়।"
+          },
+          "syntax": "import math\nfrom pathlib import Path",
+          "example": "import math\nfrom pathlib import Path\nprint(math.sqrt(81))\nprint(Path(\"notes.txt\").suffix)",
+          "expectedOutput": "9.0\n.txt",
+          "realWorld": {
+            "en": "Useful in real applications and maintainable programs.",
+            "bn": "বাস্তব application ও maintainable program তৈরিতে কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Handle specific errors rather than hiding every exception.",
+              "bn": "সব exception লুকিয়ে না রেখে নির্দিষ্ট error handle করুন।"
+            },
+            {
+              "en": "Keep code blocks correctly indented.",
+              "bn": "Code block-এর indentation ঠিক রাখুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Import statistics and print the mean of [2, 4, 6].",
+              "bn": "statistics import করে [2, 4, 6]-এর mean print করুন।"
+            },
+            "starterCode": "import statistics\nnumbers = [2, 4, 6]",
+            "solution": "import statistics\nnumbers = [2, 4, 6]\nprint(statistics.mean(numbers))"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which keyword loads a module?",
+              "bn": "Module load করতে কোন keyword লাগে?"
+            },
+            "options": [
+              {
+                "en": "include",
+                "bn": "include"
+              },
+              {
+                "en": "import",
+                "bn": "import"
+              },
+              {
+                "en": "using",
+                "bn": "using"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "Python uses import to load a module or selected names.",
+              "bn": "Python module বা নির্দিষ্ট name load করতে import ব্যবহার করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Understand the concept before applying it.",
+              "bn": "প্রয়োগের আগে concept বুঝুন।"
+            },
+            {
+              "en": "Practise with small executable examples.",
+              "bn": "ছোট executable example দিয়ে practice করুন।"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "level-7",
