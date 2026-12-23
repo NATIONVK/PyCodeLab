@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -36,11 +39,11 @@ import com.nationvk.pythonmaster.feature.learn.Lesson
 private data class PracticeSnippet(val title: String, val code: String, val input: String = "")
 
 private val practiceSnippets = listOf(
-    PracticeSnippet("Input and output", "name = input(\"What is your name? \")\\nprint(f\"Hello, {name}!\")", "Python Master"),
-    PracticeSnippet("Conditionals", "number = int(input(\"Enter a number: \"))\\nif number % 2 == 0:\\n    print(\"Even number\")\\nelse:\\n    print(\"Odd number\")", "7"),
-    PracticeSnippet("Loops", "for number in range(1, 6):\\n    print(number, \"squared =\", number ** 2)"),
-    PracticeSnippet("Functions", "def calculate_total(price, quantity):\\n    return price * quantity\\n\\nprint(\"Total:\", calculate_total(125, 3))"),
-    PracticeSnippet("Lists", "tasks = [\"Study Python\", \"Practise coding\"]\\ntasks.append(\"Build a project\")\\nfor index, task in enumerate(tasks, start=1):\\n    print(index, task)")
+    PracticeSnippet("Input and output", "name = input(\"What is your name? \")\nprint(f\"Hello, {name}!\")", "Python Master"),
+    PracticeSnippet("Conditionals", "number = int(input(\"Enter a number: \"))\nif number % 2 == 0:\n    print(\"Even number\")\nelse:\n    print(\"Odd number\")", "7"),
+    PracticeSnippet("Loops", "for number in range(1, 6):\n    print(number, \"squared =\", number ** 2)"),
+    PracticeSnippet("Functions", "def calculate_total(price, quantity):\n    return price * quantity\n\nprint(\"Total:\", calculate_total(125, 3))"),
+    PracticeSnippet("Lists", "tasks = [\"Study Python\", \"Practise coding\"]\ntasks.append(\"Build a project\")\nfor index, task in enumerate(tasks, start=1):\n    print(index, task)")
 )
 
 @Composable
@@ -65,7 +68,7 @@ fun PracticeScreen() {
 
     if (selectedLesson != null) {
         val lesson = selectedLesson!!
-        Column(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = { selectedLesson = null; submitted = false }) { Text("← All quizzes") }
             Text(lesson.title.en, style = MaterialTheme.typography.headlineSmall)
             Text(lesson.quiz.question.en, style = MaterialTheme.typography.titleMedium)
@@ -108,7 +111,7 @@ fun PracticeScreen() {
                         Card {
                             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text("Quick-start examples", style = MaterialTheme.typography.titleMedium)
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     practiceSnippets.forEach { snippet ->
                                         OutlinedButton(onClick = {
                                             editorViewModel.updateCode(snippet.code)
@@ -130,7 +133,8 @@ fun PracticeScreen() {
                                 EditorCodeEditor(
                                     sourceCode = editor.sourceCode,
                                     onCodeChange = editorViewModel::updateCode,
-                                    modifier = Modifier.fillMaxWidth().height(300.dp)
+                                    modifier = Modifier.fillMaxWidth(),
+                                    editorHeight = 360.dp
                                 )
                                 OutlinedTextField(
                                     value = editor.standardInput,
@@ -161,7 +165,10 @@ fun PracticeScreen() {
                     item {
                         Card {
                             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("Terminal", style = MaterialTheme.typography.titleLarge)
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text("Run Console", style = MaterialTheme.typography.titleLarge)
+                                    OutlinedButton(onClick = { editorViewModel.clearResult() }, enabled = editor.result != null && !editor.isRunning) { Text("Clear output") }
+                                }
                                 Text("OUTPUT", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
                                 val result = editor.result
                                 if (editor.isRunning) {
