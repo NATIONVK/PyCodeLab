@@ -4,13 +4,19 @@ const file = "app/src/main/assets/curriculum/curriculum.json";
 const curriculum = JSON.parse(fs.readFileSync(file, "utf8"));
 const errors = [];
 const ids = new Set();
+const levelNumbers = new Set();
 
 if (!Array.isArray(curriculum.levels) || curriculum.levels.length !== 10) {
   errors.push("Curriculum must contain exactly 10 levels.");
 }
 
 for (const level of curriculum.levels ?? []) {
-  if (!level.id || !level.title?.en || !level.title?.bn || !Array.isArray(level.lessons)) {
+  if (!Number.isInteger(level.number) || level.number < 1 || level.number > 10 || levelNumbers.has(level.number)) {
+    errors.push(`Invalid or duplicate level number: ${level.number ?? "unknown"}`);
+  }
+  levelNumbers.add(level.number);
+  if (!level.id || !level.title?.en?.trim() || !level.title?.bn?.trim() ||
+      !level.description?.en?.trim() || !level.description?.bn?.trim() || !Array.isArray(level.lessons)) {
     errors.push(`Invalid level metadata: ${level.id ?? "unknown"}`);
     continue;
   }
@@ -36,7 +42,7 @@ for (const level of curriculum.levels ?? []) {
       errors.push(`${label}: mistakes must not be empty`);
     }
     if (!lesson.exercise?.prompt?.en || !lesson.exercise?.prompt?.bn ||
-        !lesson.exercise?.starterCode || !lesson.exercise?.solution) {
+        typeof lesson.exercise?.starterCode !== "string" || typeof lesson.exercise?.solution !== "string") {
       errors.push(`${label}: incomplete exercise`);
     }
 
@@ -58,7 +64,7 @@ for (const level of curriculum.levels ?? []) {
     if (level.number <= 8 && (!Array.isArray(lesson.lineByLine) || lesson.lineByLine.length === 0)) {
       errors.push(`${label}: existing lesson needs line-by-line explanations`);
     }
-    if (lesson.lineByLine && lesson.lineByLine.some(line => typeof line?.code !== "string" || !line?.explanation?.en || !line?.explanation?.bn)) {
+    if (lesson.lineByLine && lesson.lineByLine.some(line => typeof line?.code !== "string" || !line?.explanation?.en?.trim() || !line?.explanation?.bn?.trim())) {
       errors.push(`${label}: invalid line-by-line explanation`);
     }
     if (level.number >= 9) {
@@ -75,9 +81,15 @@ for (const level of curriculum.levels ?? []) {
   }
 }
 
+const totalLessons = ids.size;
+if (levelNumbers.size !== 10 || [...levelNumbers].some((number, index) => !levelNumbers.has(index + 1))) {
+  errors.push("Level numbers must be sequential from 1 through 10.");
+}
+if (totalLessons !== 53) errors.push(`Expected 53 lessons, found ${totalLessons}.`);
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
 
-console.log(`Curriculum valid: ${curriculum.levels.length} levels, ${ids.size} lessons.`);
+console.log(`Curriculum valid: ${curriculum.levels.length} levels, ${totalLessons} lessons.`);
