@@ -1634,7 +1634,451 @@
         "en": "Understand classes, objects, inheritance and encapsulation.",
         "bn": "Class, object, inheritance এবং encapsulation বুঝুন।"
       },
-      "lessons": []
+      "lessons": [
+        {
+          "id": "l5-01",
+          "title": {
+            "en": "Classes and Objects",
+            "bn": "Class ও Object"
+          },
+          "durationMinutes": 22,
+          "topic": "classes-objects",
+          "definition": {
+            "en": "A class is a blueprint for creating objects; an object is an instance of a class.",
+            "bn": "Class হলো object তৈরির blueprint; object হলো কোনো class-এর instance।"
+          },
+          "explanation": {
+            "en": "A class groups data and behaviour. Attributes represent state, while methods define actions. Create an object by calling the class.",
+            "bn": "Class data ও behaviour একসঙ্গে সংগঠিত করে। Attribute object-এর state এবং method তার কাজ প্রকাশ করে। Class call করে object তৈরি করা হয়।"
+          },
+          "syntax": "class ClassName:\n    pass\n\nitem = ClassName()",
+          "example": "class Student:\n    def introduce(self):\n        print(\"I am a student\")\n\nstudent = Student()\nstudent.introduce()",
+          "expectedOutput": "I am a student",
+          "realWorld": {
+            "en": "Classes model students, accounts, products and game characters.",
+            "bn": "Student, account, product ও game character model করতে class ব্যবহার হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "A class definition alone does not create a named instance.",
+              "bn": "শুধু class define করলেই named instance তৈরি হয় না।"
+            },
+            {
+              "en": "Methods are defined inside the class with indentation.",
+              "bn": "Method class-এর ভেতরে indentation দিয়ে লিখতে হয়।"
+            },
+            {
+              "en": "An instance method normally needs an object.",
+              "bn": "Instance method-এর জন্য সাধারণত object প্রয়োজন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a Car class with drive() that prints Car is moving, then call it.",
+              "bn": "drive() method-সহ Car class তৈরি করুন, যা Car is moving print করবে, তারপর call করুন।"
+            },
+            "starterCode": "class Car:\n    pass",
+            "solution": "class Car:\n    def drive(self):\n        print(\"Car is moving\")\n\ncar = Car()\ncar.drive()"
+          },
+          "quiz": {
+            "question": {
+              "en": "What is an object?",
+              "bn": "Object কী?"
+            },
+            "options": [
+              {
+                "en": "An instance of a class.",
+                "bn": "কোনো class-এর instance।"
+              },
+              {
+                "en": "A Python keyword.",
+                "bn": "Python keyword।"
+              },
+              {
+                "en": "A loop.",
+                "bn": "একটি loop।"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "An object is an instance created from a class.",
+              "bn": "Class থেকে তৈরি instance-ই object।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "A class defines structure and behaviour.",
+              "bn": "Class structure ও behaviour নির্ধারণ করে।"
+            },
+            {
+              "en": "An object is an instance of a class.",
+              "bn": "Object হলো class-এর instance।"
+            },
+            {
+              "en": "Attributes store object data.",
+              "bn": "Attribute object-এর data রাখে।"
+            },
+            {
+              "en": "Methods define object behaviour.",
+              "bn": "Method object-এর behaviour নির্ধারণ করে।"
+            }
+          ]
+        },
+        {
+          "id": "l5-02",
+          "title": {
+            "en": "Constructors and Instance Attributes",
+            "bn": "Constructor ও Instance Attribute"
+          },
+          "durationMinutes": 22,
+          "topic": "constructors",
+          "definition": {
+            "en": "The __init__ initializer sets up a new object's initial state.",
+            "bn": "__init__ initializer নতুন object-এর প্রাথমিক state নির্ধারণ করে।"
+          },
+          "explanation": {
+            "en": "When a class is called, Python creates an instance and calls __init__. The first parameter, conventionally self, refers to that instance. Assign attributes with self.attribute.",
+            "bn": "Class call করলে Python instance তৈরি করে এবং __init__ চালায়। প্রথম parameter সাধারণত self, যা ওই instance-কে নির্দেশ করে। self.attribute দিয়ে attribute assign করুন।"
+          },
+          "syntax": "class Person:\n    def __init__(self, name):\n        self.name = name",
+          "example": "class Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nperson = Person(\"Asha\", 20)\nprint(person.name)\nprint(person.age)",
+          "expectedOutput": "Asha\n20",
+          "realWorld": {
+            "en": "Initializers store object-specific data such as names, balances and prices.",
+            "bn": "নাম, balance ও price-এর মতো object-specific data রাখতে initializer ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Forgetting self in an instance method.",
+              "bn": "Instance method-এ self দিতে ভুলে যাওয়া।"
+            },
+            {
+              "en": "Not assigning a parameter to an attribute when it must persist.",
+              "bn": "Value সংরক্ষণ করতে parameter-কে attribute-এ assign না করা।"
+            },
+            {
+              "en": "Returning a non-None value from __init__.",
+              "bn": "__init__ থেকে None ছাড়া অন্য value return করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create Book with title and author attributes, then print its title.",
+              "bn": "title ও author attribute-সহ Book তৈরি করে title print করুন।"
+            },
+            "starterCode": "class Book:\n    def __init__(self, title, author):\n        pass",
+            "solution": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\nbook = Book(\"Python Basics\", \"A. Rahman\")\nprint(book.title)"
+          },
+          "quiz": {
+            "question": {
+              "en": "What does self refer to?",
+              "bn": "self কাকে নির্দেশ করে?"
+            },
+            "options": [
+              {
+                "en": "The current instance.",
+                "bn": "বর্তমান instance।"
+              },
+              {
+                "en": "Only the parent class.",
+                "bn": "শুধু parent class।"
+              },
+              {
+                "en": "The interpreter.",
+                "bn": "Interpreter।"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "self refers to the particular object on which the method is called.",
+              "bn": "যে object-এর ওপর method call হয়, self সেই object-কে নির্দেশ করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "__init__ initializes a new instance.",
+              "bn": "__init__ নতুন instance initialize করে।"
+            },
+            {
+              "en": "self refers to the current instance.",
+              "bn": "self বর্তমান instance-কে নির্দেশ করে।"
+            },
+            {
+              "en": "Instance attributes belong to individual objects.",
+              "bn": "Instance attribute আলাদা object-এর নিজস্ব।"
+            },
+            {
+              "en": "Objects can store different attribute values.",
+              "bn": "ভিন্ন object-এ ভিন্ন attribute value থাকতে পারে।"
+            }
+          ]
+        },
+        {
+          "id": "l5-03",
+          "title": {
+            "en": "Instance and Class Methods",
+            "bn": "Instance ও Class Method"
+          },
+          "durationMinutes": 22,
+          "topic": "class-methods",
+          "definition": {
+            "en": "An instance method works with an object, while a class method receives the class.",
+            "bn": "Instance method object নিয়ে কাজ করে, আর class method class-কে গ্রহণ করে।"
+          },
+          "explanation": {
+            "en": "Instance methods conventionally use self. Class attributes are associated with the class. A method decorated with @classmethod receives cls as its first argument.",
+            "bn": "Instance method-এ সাধারণত self থাকে। Class attribute class-এর সঙ্গে যুক্ত। @classmethod দিয়ে চিহ্নিত method প্রথম argument হিসেবে cls পায়।"
+          },
+          "syntax": "class Example:\n    category = \"demo\"\n\n    @classmethod\n    def get_category(cls):\n        return cls.category",
+          "example": "class Counter:\n    created = 0\n    def __init__(self):\n        Counter.created += 1\n    @classmethod\n    def total(cls):\n        return cls.created\n\nfirst = Counter()\nsecond = Counter()\nprint(Counter.total())",
+          "expectedOutput": "2",
+          "realWorld": {
+            "en": "Class methods expose shared configuration or class-level counters.",
+            "bn": "Shared configuration বা class-level counter access করতে class method কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Treating a mutable class attribute as an independent copy per object.",
+              "bn": "Mutable class attribute-কে প্রতিটি object-এর আলাদা copy ভাবা।"
+            },
+            {
+              "en": "Forgetting @classmethod.",
+              "bn": "@classmethod দিতে ভুলে যাওয়া।"
+            },
+            {
+              "en": "Confusing cls with self.",
+              "bn": "cls ও self গুলিয়ে ফেলা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a Person class with species = Human and a class method returning it.",
+              "bn": "species = Human এবং এটি return করে এমন class method-সহ Person তৈরি করুন।"
+            },
+            "starterCode": "class Person:\n    species = \"Human\"",
+            "solution": "class Person:\n    species = \"Human\"\n    @classmethod\n    def get_species(cls):\n        return cls.species\n\nprint(Person.get_species())"
+          },
+          "quiz": {
+            "question": {
+              "en": "What is the first argument of a class method?",
+              "bn": "Class method-এর প্রথম argument কী?"
+            },
+            "options": [
+              {
+                "en": "self",
+                "bn": "self"
+              },
+              {
+                "en": "cls",
+                "bn": "cls"
+              },
+              {
+                "en": "this",
+                "bn": "this"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "A class method receives the class as its first argument, conventionally cls.",
+              "bn": "Class method প্রথম argument হিসেবে class পায়, সাধারণত cls নামে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Instance methods conventionally receive self.",
+              "bn": "Instance method সাধারণত self পায়।"
+            },
+            {
+              "en": "Class methods use @classmethod.",
+              "bn": "Class method-এ @classmethod লাগে।"
+            },
+            {
+              "en": "Class attributes are associated with the class.",
+              "bn": "Class attribute class-এর সঙ্গে যুক্ত।"
+            },
+            {
+              "en": "cls refers to the class.",
+              "bn": "cls class-কে নির্দেশ করে।"
+            }
+          ]
+        },
+        {
+          "id": "l5-04",
+          "title": {
+            "en": "Inheritance and Method Overriding",
+            "bn": "Inheritance ও Method Overriding"
+          },
+          "durationMinutes": 22,
+          "topic": "inheritance",
+          "definition": {
+            "en": "Inheritance lets a child class reuse and extend a parent class.",
+            "bn": "Inheritance-এর মাধ্যমে child class parent class-এর behaviour reuse ও extend করে।"
+          },
+          "explanation": {
+            "en": "Write the parent class in parentheses after the child name. A child can add methods or override inherited ones. Use super() to access parent implementation when appropriate.",
+            "bn": "Child class-এর নামের পরে parentheses-এ parent class লিখুন। Child নতুন method যোগ বা inherited method override করতে পারে। প্রয়োজন হলে parent implementation access করতে super() ব্যবহার করুন।"
+          },
+          "syntax": "class Child(Parent):\n    def method(self):\n        super().method()",
+          "example": "class Animal:\n    def speak(self):\n        print(\"Some sound\")\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Bark\")\n\nDog().speak()",
+          "expectedOutput": "Bark",
+          "realWorld": {
+            "en": "Inheritance models specialised types while sharing common behaviour.",
+            "bn": "Common behaviour share করে specialised type তৈরি করতে inheritance ব্যবহৃত হয়।"
+          },
+          "mistakes": [
+            {
+              "en": "Overriding with an incompatible interface.",
+              "bn": "অসামঞ্জস্যপূর্ণ interface দিয়ে method override করা।"
+            },
+            {
+              "en": "Assuming Python supports only single inheritance.",
+              "bn": "Python শুধু single inheritance সমর্থন করে ভাবা।"
+            },
+            {
+              "en": "Forgetting super() when parent initialization is required.",
+              "bn": "Parent initialization প্রয়োজন হলে super() দিতে ভুলে যাওয়া।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create Vehicle with move(), then Bike inheriting it. Call move() on a Bike object.",
+              "bn": "move() method-সহ Vehicle তৈরি করে Bike-কে inherit করান। Bike object-এ move() call করুন।"
+            },
+            "starterCode": "class Vehicle:\n    def move(self):\n        print(\"Moving\")\nclass Bike(Vehicle):\n    pass",
+            "solution": "class Vehicle:\n    def move(self):\n        print(\"Moving\")\nclass Bike(Vehicle):\n    pass\n\nBike().move()"
+          },
+          "quiz": {
+            "question": {
+              "en": "Which function checks whether an object is an instance of a class?",
+              "bn": "Object কোনো class-এর instance কি না কোন function পরীক্ষা করে?"
+            },
+            "options": [
+              {
+                "en": "typecheck()",
+                "bn": "typecheck()"
+              },
+              {
+                "en": "isinstance()",
+                "bn": "isinstance()"
+              },
+              {
+                "en": "inherits()",
+                "bn": "inherits()"
+              }
+            ],
+            "correctIndex": 1,
+            "explanation": {
+              "en": "isinstance(object, Class) checks instance compatibility, including subclasses.",
+              "bn": "isinstance(object, Class) subclass-সহ instance compatibility পরীক্ষা করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Inheritance reuses parent behaviour.",
+              "bn": "Inheritance parent behaviour reuse করে।"
+            },
+            {
+              "en": "A child can add methods.",
+              "bn": "Child নতুন method যোগ করতে পারে।"
+            },
+            {
+              "en": "Overriding changes inherited behaviour.",
+              "bn": "Overriding inherited behaviour বদলায়।"
+            },
+            {
+              "en": "super() accesses parent implementation through method resolution order.",
+              "bn": "super() method resolution order অনুযায়ী parent implementation access করে।"
+            }
+          ]
+        },
+        {
+          "id": "l5-05",
+          "title": {
+            "en": "Encapsulation and Polymorphism",
+            "bn": "Encapsulation ও Polymorphism"
+          },
+          "durationMinutes": 22,
+          "topic": "encapsulation-polymorphism",
+          "definition": {
+            "en": "Encapsulation groups data with related methods; polymorphism lets different types respond to a common operation.",
+            "bn": "Encapsulation data ও সংশ্লিষ্ট method একত্র করে; polymorphism ভিন্ন type-কে common operation-এর নিজস্ব response দিতে দেয়।"
+          },
+          "explanation": {
+            "en": "Python uses conventions rather than strict private access: a leading underscore signals internal use, while double-leading underscores trigger name mangling. Polymorphism often uses a shared method name across unrelated classes.",
+            "bn": "Python strict private access না করে convention ব্যবহার করে: single underscore internal use বোঝায়, double underscore name mangling ঘটায়। ভিন্ন class-এ একই method name দিয়েও polymorphism হতে পারে।"
+          },
+          "syntax": "class Account:\n    def __init__(self, balance):\n        self._balance = balance\n    def deposit(self, amount):\n        self._balance += amount",
+          "example": "class Dog:\n    def speak(self):\n        return \"Bark\"\nclass Cat:\n    def speak(self):\n        return \"Meow\"\nfor animal in (Dog(), Cat()):\n    print(animal.speak())",
+          "expectedOutput": "Bark\nMeow",
+          "realWorld": {
+            "en": "Encapsulation protects application invariants; polymorphism lets code work with compatible object types.",
+            "bn": "Encapsulation application-এর নিয়ম রক্ষা করে; polymorphism compatible object type নিয়ে একই code চালাতে সাহায্য করে।"
+          },
+          "mistakes": [
+            {
+              "en": "Assuming underscore makes an attribute inaccessible.",
+              "bn": "Underscore দিলে attribute access করা যায় না ভাবা।"
+            },
+            {
+              "en": "Treating name mangling as strong security.",
+              "bn": "Name mangling-কে শক্তিশালী security ভাবা।"
+            },
+            {
+              "en": "Not ensuring objects provide the method a polymorphic operation needs.",
+              "bn": "Polymorphic operation-এর জন্য প্রয়োজনীয় method object-এ আছে কি না নিশ্চিত না করা।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create Square and Circle classes with area(). Put one of each in a list and print both areas.",
+              "bn": "area() method-সহ Square ও Circle class তৈরি করুন। List-এ object রেখে area print করুন।"
+            },
+            "starterCode": "class Square:\n    def area(self):\n        pass\nclass Circle:\n    def area(self):\n        pass",
+            "solution": "class Square:\n    def __init__(self, side): self.side = side\n    def area(self): return self.side ** 2\nclass Circle:\n    def __init__(self, radius): self.radius = radius\n    def area(self): return 3.14159 * self.radius ** 2\nfor shape in [Square(4), Circle(2)]:\n    print(round(shape.area(), 2))"
+          },
+          "quiz": {
+            "question": {
+              "en": "1",
+              "bn": "6"
+            },
+            "options": [
+              {
+                "en": "W",
+                "bn": "h"
+              },
+              {
+                "en": "P",
+                "bn": "o"
+              }
+            ],
+            "correctIndex": [
+              [
+                "Different objects respond to a common operation in their own way.",
+                "ভিন্ন object একই operation-এর নিজস্ব response দিতে পারে।"
+              ],
+              [
+                "All objects must have identical data.",
+                "সব object-এর data এক হতে হবে।"
+              ],
+              [
+                "A class can have only one method.",
+                "এক class-এ একটি method থাকতে পারে।"
+              ]
+            ],
+            "explanation": {}
+          },
+          "keyPoints": [
+            {
+              "en": "P",
+              "bn": "o"
+            },
+            {
+              "en": "P",
+              "bn": "o"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "level-6",
