@@ -5,8 +5,8 @@ const curriculum = JSON.parse(fs.readFileSync(file, "utf8"));
 const errors = [];
 const ids = new Set();
 
-if (!Array.isArray(curriculum.levels) || curriculum.levels.length !== 8) {
-  errors.push("Curriculum must contain exactly 8 levels.");
+if (!Array.isArray(curriculum.levels) || curriculum.levels.length !== 10) {
+  errors.push("Curriculum must contain exactly 10 levels.");
 }
 
 for (const level of curriculum.levels ?? []) {
@@ -53,6 +53,24 @@ for (const level of curriculum.levels ?? []) {
 
     if (lesson.keyPoints && lesson.keyPoints.some(point => !point?.en || !point?.bn)) {
       errors.push(`${label}: key points must be bilingual`);
+    }
+
+    if (level.number <= 8 && (!Array.isArray(lesson.lineByLine) || lesson.lineByLine.length === 0)) {
+      errors.push(`${label}: existing lesson needs line-by-line explanations`);
+    }
+    if (lesson.lineByLine && lesson.lineByLine.some(line => !line?.code || !line?.explanation?.en || !line?.explanation?.bn)) {
+      errors.push(`${label}: invalid line-by-line explanation`);
+    }
+    if (level.number >= 9) {
+      if (!Array.isArray(lesson.requiredConcepts) || lesson.requiredConcepts.length === 0) {
+        errors.push(`${label}: missing required Python concepts`);
+      }
+      if (!Array.isArray(lesson.developmentSteps) || lesson.developmentSteps.length < 3 || lesson.developmentSteps.some(step => !step?.en || !step?.bn)) {
+        errors.push(`${label}: incomplete guided development steps`);
+      }
+      if (!Array.isArray(lesson.practiceChallenges) || lesson.practiceChallenges.length < 2) {
+        errors.push(`${label}: missing project challenges`);
+      }
     }
   }
 }
