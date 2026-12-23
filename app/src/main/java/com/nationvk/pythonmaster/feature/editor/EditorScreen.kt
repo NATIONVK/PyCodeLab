@@ -111,6 +111,27 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
                 }
             }
         }
+        if (state.projectName != null) {
+            Text("Project files", style = MaterialTheme.typography.titleMedium)
+            OutlinedTextField(
+                value = newFilePath,
+                onValueChange = { newFilePath = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("New file path, e.g. utils.py or tools/helper.py") },
+                singleLine = true
+            )
+            Button(onClick = { viewModel.createProjectFile(newFilePath) }, enabled = !state.isProjectBusy) {
+                Text("Create Python file")
+            }
+            state.projectFiles.forEach { file ->
+                Button(
+                    onClick = { viewModel.openProjectFile(file) },
+                    enabled = !state.isProjectBusy,
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text(if (file.relativePath == state.activeFilePath) "● " + file.relativePath else file.relativePath) }
+            }
+            Text("Active file: " + state.activeFilePath, color = MaterialTheme.colorScheme.secondary)
+        }
         state.projectMessage?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
