@@ -1,5 +1,12 @@
 package com.nationvk.pythonmaster.feature.learn
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -81,7 +88,7 @@ fun LearnScreen() {
             }
             if (levels.isEmpty()) item { Text("Curriculum could not be loaded.") }
             items(levels, key = { it.id }) { level ->
-                Card {
+                Card(modifier = Modifier.fillMaxWidth().animateContentSize()) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("LEVEL " + level.number, color = MaterialTheme.colorScheme.secondary)
                         Text(level.title.text(bangla), style = MaterialTheme.typography.titleLarge)
@@ -102,10 +109,19 @@ fun LearnScreen() {
 
 @Composable
 private fun LessonSection(title: String, body: String, code: Boolean = false) {
-    Card(colors = CardDefaults.cardColors(containerColor = if (code) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(body, style = if (code) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge)
+    var expanded by remember(title, body) { mutableStateOf(true) }
+    Card(
+        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        colors = CardDefaults.cardColors(containerColor = if (code) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
+    ) {
+        Column(Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(if (expanded) "⌃" else "⌄", color = MaterialTheme.colorScheme.secondary)
+            }
+            AnimatedVisibility(visible = expanded, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                Text(body, style = if (code) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge)
+            }
         }
     }
 }
