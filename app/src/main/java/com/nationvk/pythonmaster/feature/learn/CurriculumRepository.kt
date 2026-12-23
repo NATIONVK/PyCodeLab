@@ -39,7 +39,9 @@ class CurriculumRepository(private val context: Context) {
                             LessonCodeLine(line.getString("code"), line.getJSONObject("explanation").bilingual())
                         } ?: emptyList(),
                         practiceChallenges = lesson.optJSONArray("practiceChallenges")?.objects { it.bilingual() } ?: emptyList(),
-                        visualFlow = lesson.optJSONArray("visualFlow")?.objects { it.bilingual() } ?: emptyList()
+                        visualFlow = lesson.optJSONArray("visualFlow")?.objects { it.bilingual() } ?: emptyList(),
+                        requiredConcepts = lesson.optJSONArray("requiredConcepts")?.let { values -> (0 until values.length()).map { values.getString(it) } } ?: emptyList(),
+                        developmentSteps = lesson.optJSONArray("developmentSteps")?.objects { it.bilingual() } ?: emptyList()
                     )
                 }
             )
