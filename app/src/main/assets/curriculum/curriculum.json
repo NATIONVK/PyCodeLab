@@ -2316,6 +2316,160 @@
               "bn": "ছোট executable example দিয়ে practice করুন।"
             }
           ]
+        },
+        {
+          "id": "l6-04",
+          "title": {
+            "en": "Iterators and Generators",
+            "bn": "Iterator ও Generator"
+          },
+          "durationMinutes": 24,
+          "topic": "iterators-generators",
+          "definition": {
+            "en": "An iterator produces items one at a time; a generator creates an iterator using yield.",
+            "bn": "Iterator একবারে একটি item দেয়; yield দিয়ে generator তৈরি হয়।"
+          },
+          "explanation": {
+            "en": "iter() obtains an iterator and next() requests its next item. A generator pauses at yield and resumes when another value is requested. This lazy behaviour can save memory.",
+            "bn": "iter() iterator দেয় এবং next() পরের item চায়। Generator yield-এ থামে, পরের value চাইলে আবার চলে। এই lazy behaviour memory বাঁচাতে পারে।"
+          },
+          "syntax": "def generate():\n    yield value\n\niterator = iter(items)\nnext(iterator)",
+          "example": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\nfor number in countdown(3):\n    print(number)",
+          "expectedOutput": "3\n2\n1",
+          "realWorld": {
+            "en": "Useful for processing data efficiently in real software projects.",
+            "bn": "বাস্তব software project-এ data দক্ষভাবে process করতে কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Understand when the object or function is evaluated.",
+              "bn": "কখন object বা function execute হয় তা বুঝুন।"
+            },
+            {
+              "en": "Test the code with more than one input.",
+              "bn": "একাধিক input দিয়ে code পরীক্ষা করুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Write even_numbers(limit) that yields even numbers below limit.",
+              "bn": "even_numbers(limit) লিখুন, যা limit-এর আগ পর্যন্ত জোড় সংখ্যা yield করবে।"
+            },
+            "starterCode": "def even_numbers(limit):\n    pass",
+            "solution": "def even_numbers(limit):\n    for number in range(0, limit, 2):\n        yield number\nprint(list(even_numbers(6)))"
+          },
+          "quiz": {
+            "question": {
+              "en": "What does yield do?",
+              "bn": "yield কী করে?"
+            },
+            "options": [
+              {
+                "en": "Returns one value and pauses a generator.",
+                "bn": "একটি value দিয়ে generator pause করে।"
+              },
+              {
+                "en": "Ends the program.",
+                "bn": "Program বন্ধ করে।"
+              },
+              {
+                "en": "Imports a module.",
+                "bn": "Module import করে।"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "yield emits a value and suspends the generator until the next request.",
+              "bn": "yield value দেয় এবং পরের request পর্যন্ত generator স্থগিত রাখে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Use the concept to reduce repeated work.",
+              "bn": "পুনরাবৃত্ত কাজ কমাতে concept ব্যবহার করুন।"
+            },
+            {
+              "en": "Verify behaviour with executable examples.",
+              "bn": "Executable example দিয়ে behaviour যাচাই করুন।"
+            }
+          ]
+        },
+        {
+          "id": "l6-05",
+          "title": {
+            "en": "Decorators",
+            "bn": "Decorator"
+          },
+          "durationMinutes": 24,
+          "topic": "decorators",
+          "definition": {
+            "en": "A decorator wraps a function or class to extend or modify its behaviour.",
+            "bn": "Decorator function বা class wrap করে behaviour বাড়ায় বা পরিবর্তন করে।"
+          },
+          "explanation": {
+            "en": "A decorator usually accepts a function and returns a wrapper. The @decorator syntax applies it at definition time. functools.wraps preserves useful metadata from the wrapped function.",
+            "bn": "Decorator সাধারণত function নিয়ে wrapper return করে। @decorator syntax definition-এর সময় প্রয়োগ হয়। functools.wraps মূল function-এর metadata সংরক্ষণ করে।"
+          },
+          "syntax": "def decorator(func):\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper",
+          "example": "def announce(func):\n    def wrapper():\n        print(\"Starting\")\n        func()\n        print(\"Finished\")\n    return wrapper\n@announce\ndef greet():\n    print(\"Hello\")\ngreet()",
+          "expectedOutput": "Starting\nHello\nFinished",
+          "realWorld": {
+            "en": "Useful for processing data efficiently in real software projects.",
+            "bn": "বাস্তব software project-এ data দক্ষভাবে process করতে কাজে লাগে।"
+          },
+          "mistakes": [
+            {
+              "en": "Understand when the object or function is evaluated.",
+              "bn": "কখন object বা function execute হয় তা বুঝুন।"
+            },
+            {
+              "en": "Test the code with more than one input.",
+              "bn": "একাধিক input দিয়ে code পরীক্ষা করুন।"
+            }
+          ],
+          "exercise": {
+            "prompt": {
+              "en": "Create a decorator that prints START, calls ready(), then prints END.",
+              "bn": "এমন decorator তৈরি করুন, যা START print করে, ready() call করে, তারপর END print করে।"
+            },
+            "starterCode": "def loud(func):\n    pass\n@loud\ndef ready():\n    print(\"Ready\")",
+            "solution": "def loud(func):\n    def wrapper():\n        print(\"START\")\n        func()\n        print(\"END\")\n    return wrapper\n@loud\ndef ready():\n    print(\"Ready\")\nready()"
+          },
+          "quiz": {
+            "question": {
+              "en": "What does a decorator usually return?",
+              "bn": "Decorator সাধারণত কী return করে?"
+            },
+            "options": [
+              {
+                "en": "A wrapper or replacement callable.",
+                "bn": "Wrapper বা replacement callable।"
+              },
+              {
+                "en": "An integer.",
+                "bn": "Integer।"
+              },
+              {
+                "en": "A keyword.",
+                "bn": "Keyword।"
+              }
+            ],
+            "correctIndex": 0,
+            "explanation": {
+              "en": "A decorator usually returns a callable that adds behaviour around the original function.",
+              "bn": "Decorator সাধারণত callable return করে, যা মূল function-এর চারপাশে behaviour যোগ করে।"
+            }
+          },
+          "keyPoints": [
+            {
+              "en": "Use the concept to reduce repeated work.",
+              "bn": "পুনরাবৃত্ত কাজ কমাতে concept ব্যবহার করুন।"
+            },
+            {
+              "en": "Verify behaviour with executable examples.",
+              "bn": "Executable example দিয়ে behaviour যাচাই করুন।"
+            }
+          ]
         }
       ]
     },
