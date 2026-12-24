@@ -30,7 +30,7 @@ class LimitedTextWriter(io.TextIOBase):
     def getvalue(self):
         result = "".join(self.parts)
         if self.truncated:
-            result += "\n... output truncated by Python Master ..."
+            result += "\\n... output truncated by Python Master ..."
         return result
 
 
@@ -73,14 +73,18 @@ def execute_project(source, input_text="", project_files_json="{}", output_limit
         project_files = json.loads(project_files_json)
         if not isinstance(project_files, dict):
             raise ValueError("Project files must be a JSON object.")
+        for relative_path, contents in project_files.items():
+            if not isinstance(relative_path, str) or not isinstance(contents, str):
+                raise ValueError("Invalid project file entry.")
+            normalized = relative_path.replace("\\\\", "/")
+            parts = normalized.split("/")
+            if not normalized.endswith(".py") or normalized.startswith("/") or any(part in ("", ".", "..") for part in parts):
+                raise ValueError("Invalid Python project path: " + relative_path)
+
         with tempfile.TemporaryDirectory(prefix="python_master_") as project_root:
             for relative_path, contents in project_files.items():
-                if not isinstance(relative_path, str) or not isinstance(contents, str):
-                    raise ValueError("Invalid project file entry.")
                 normalized = relative_path.replace("\\\\", "/")
                 parts = normalized.split("/")
-                if not normalized.endswith(".py") or normalized.startswith("/") or any(part in ("", ".", "..") for part in parts):
-                    raise ValueError("Invalid Python project path: " + relative_path)
                 destination = os.path.realpath(os.path.join(project_root, *parts))
                 if os.path.commonpath((project_root, destination)) != project_root:
                     raise ValueError("Project file path escapes project root.")
