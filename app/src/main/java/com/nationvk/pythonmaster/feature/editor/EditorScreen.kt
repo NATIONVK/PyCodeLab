@@ -16,6 +16,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -117,7 +118,7 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
             Button(
                 onClick = viewModel::saveProject,
                 enabled = state.projectName != null && !state.isProjectBusy
-            ) { Text(if (state.isProjectBusy) "Working…" else "Save project") }
+            ) { Text(if (state.isProjectBusy) "Working…" else "Save active file") }
         }
         Text(
             state.projectName?.let { "Active project: " + it + "/main.py" } ?: "No project opened",
@@ -189,6 +190,9 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
         }
         fileMessage?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
 
+        Text("Security: Python code runs inside the app process, not an isolated sandbox. Run only code you trust.",
+            color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+
         EditorCodeEditor(sourceCode = state.sourceCode, onCodeChange = viewModel::updateCode)
 
         OutlinedTextField(
@@ -199,8 +203,13 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
             minLines = 2
         )
 
-        Button(onClick = viewModel::runCode, enabled = !state.isRunning) {
-            if (state.isRunning) CircularProgressIndicator() else Text("Run Python")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = viewModel::runCode, enabled = !state.isRunning) {
+                if (state.isRunning) CircularProgressIndicator() else Text("Run Python")
+            }
+            OutlinedButton(onClick = viewModel::clearResult, enabled = state.result != null && !state.isRunning) {
+                Text("Clear output")
+            }
         }
 
         state.result?.let { result ->

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -29,7 +30,8 @@ fun EditorCodeEditor(
     modifier: Modifier = Modifier,
     editorHeight: Dp = 320.dp
 ) {
-    val bridge = remember(onCodeChange) { EditorBridge(onCodeChange) }
+    val latestOnCodeChange = rememberUpdatedState(onCodeChange)
+    val bridge = remember { EditorBridge { code -> latestOnCodeChange.value(code) } }
     AndroidView(
         modifier = modifier.fillMaxWidth().height(editorHeight),
         factory = { context ->
@@ -43,8 +45,18 @@ fun EditorCodeEditor(
                 settings.allowUniversalAccessFromFileURLs = false
                 addJavascriptInterface(bridge, "EditorBridge")
                 webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(
+                        view: WebView,
+                        request: android.webkit.WebResourceRequest
+                    ): Boolean {
+                        val url = request.url
+                        return url.scheme != "file" || url.path?.startsWith("/android_asset/") != true
+                    }
+
                     override fun onPageFinished(view: WebView, url: String) {
-                        view.evaluateJavascript("setEditorValue(${JSONObject.quote(sourceCode)})", null)
+                        if (url == "file:///android_asset/editor/index.html") {
+                            view.evaluateJavascript("setEditorValue(${JSONObject.quote(sourceCode)})", null)
+                        }
                     }
                 }
                 loadUrl("file:///android_asset/editor/index.html")
