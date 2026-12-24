@@ -14,9 +14,9 @@ class PythonRuntimeTests(unittest.TestCase):
         return json.loads(payload)
 
     def test_stdout_and_standard_input(self):
-        result = self.decode(execute("name = input()\\nprint('Hello', name)", "Joy"))
+        result = self.decode(execute("name = input()\nprint('Hello', name)", "Joy"))
         self.assertTrue(result["success"])
-        self.assertEqual(result["output"], "Hello Joy\\n")
+        self.assertEqual(result["output"], "Hello Joy\n")
 
     def test_syntax_error_returns_traceback_and_restores_streams(self):
         old_streams = (sys.stdin, sys.stdout, sys.stderr)
@@ -33,14 +33,14 @@ class PythonRuntimeTests(unittest.TestCase):
 
     def test_project_can_import_sibling_module(self):
         result = self.decode(execute_project(
-            "from helper import ANSWER\\nprint(ANSWER)",
+            "from helper import ANSWER\nprint(ANSWER)",
             project_files_json=json.dumps({"helper.py": "ANSWER = 42"}),
         ))
         self.assertTrue(result["success"], result["error"])
-        self.assertEqual(result["output"], "42\\n")
+        self.assertEqual(result["output"], "42\n")
 
     def test_project_rejects_posix_and_windows_traversal(self):
-        for path in ("../escape.py", r"..\\escape.py"):
+        for path in ("../escape.py", r"..\escape.py"):
             with self.subTest(path=path):
                 result = self.decode(execute_project(
                     "print('must not run')",
