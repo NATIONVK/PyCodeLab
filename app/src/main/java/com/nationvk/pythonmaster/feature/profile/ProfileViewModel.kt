@@ -10,6 +10,7 @@ import com.nationvk.pythonmaster.data.preferences.PreferencesStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -31,9 +32,7 @@ class ProfileViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            if (profileDao.observeProfile().let { flow ->
-                    kotlinx.coroutines.flow.firstOrNull(flow) == null
-                }) {
+            if (profileDao.observeProfile().first() == null) {
                 profileDao.upsert(UserProfileEntity())
             }
         }
@@ -47,6 +46,7 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun saveExperienceLevel(level: String) {
+        if (level !in setOf("beginner", "intermediate", "advanced")) return
         viewModelScope.launch {
             val current = profile.value ?: UserProfileEntity()
             profileDao.upsert(current.copy(experienceLevel = level))
@@ -54,10 +54,12 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun setLanguage(language: String) {
+        if (language !in setOf("en", "bn")) return
         viewModelScope.launch { preferencesStore.setLanguage(language) }
     }
 
     fun setTheme(theme: String) {
+        if (theme !in setOf("system", "dark", "light")) return
         viewModelScope.launch { preferencesStore.setTheme(theme) }
     }
 
