@@ -212,23 +212,32 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             }
             Row(Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 8.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                listOf("OUTPUT", "TERMINAL", "ERRORS", "DEBUG", "INPUT", "HISTORY").forEach { tab ->
-                    Surface(color = if (activePanel == tab) Color(0xFF343044) else Color.Transparent,
-                        shape = RoundedCornerShape(5.dp), onClick = { activePanel = tab }) {
-                        Text(tab, color = if (activePanel == tab) Color(0xFFC4B5FD) else Color(0xFF9CA3AF),
-                            fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 7.dp))
+                Row(
+                    modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    listOf("OUTPUT", "TERMINAL", "ERRORS", "DEBUG", "INPUT", "HISTORY").forEach { tab ->
+                        Surface(color = if (activePanel == tab) Color(0xFF343044) else Color.Transparent,
+                            shape = RoundedCornerShape(5.dp), onClick = { activePanel = tab }) {
+                            Text(tab, color = if (activePanel == tab) Color(0xFFC4B5FD) else Color(0xFF9CA3AF),
+                                fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 7.dp))
+                        }
                     }
                 }
-                Spacer(Modifier.weight(1f))
                 IdeButton("Clear", {
                     if (activePanel == "HISTORY") viewModel.clearExecutionHistory() else viewModel.clearResult()
                 }, compact = true)
             }
             Surface(Modifier.fillMaxWidth().height(terminalHeight.dp), color = IdePanel) {
                 when (activePanel) {
-                    "INPUT" -> OutlinedTextField(value = state.standardInput, onValueChange = viewModel::updateInput,
-                        modifier = Modifier.fillMaxSize().padding(8.dp), label = { Text("Standard input • one line per input() call") }, minLines = 2)
+                    "INPUT" -> Column(Modifier.fillMaxSize().padding(8.dp)) {
+                        OutlinedTextField(value = state.standardInput, onValueChange = viewModel::updateInput,
+                            modifier = Modifier.fillMaxWidth().weight(1f), label = { Text("Standard input • one line per input() call") }, minLines = 2)
+                        Text("প্রতিটি input() পরের লাইনের মান পড়বে। একাধিক input() থাকলে প্রতিটির মান আলাদা লাইনে লিখুন।",
+                            color = Color(0xFF9CA3AF), fontSize = 10.sp, modifier = Modifier.padding(top = 4.dp))
+                    }
                     "ERRORS" -> TerminalText(state.result?.error ?: state.result?.stderr ?: "No errors.", state.result?.success == false)
                     "DEBUG" -> TerminalText("Execution tracing is available in the runtime. Interactive breakpoints and stepping are part of a later upgrade.")
                     "HISTORY" -> TerminalText(
