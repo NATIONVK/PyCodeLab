@@ -99,7 +99,7 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
     ) {
         Text("Python Workspace", style = MaterialTheme.typography.headlineMedium)
         Text("Embedded Python 3.12 • Offline execution", color = MaterialTheme.colorScheme.secondary)
-        Text("Offline Python Editor • Syntax highlighting • Auto-complete • Multiple tabs", color = MaterialTheme.colorScheme.secondary)
+        Text("CodeMirror 6 • Python syntax • Autocomplete • Multiple open tabs", color = MaterialTheme.colorScheme.secondary)
 
         Text("Local Projects", style = MaterialTheme.typography.titleMedium)
         OutlinedTextField(
