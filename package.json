@@ -13,7 +13,9 @@
     "@codemirror/state": "6.5.2",
     "@codemirror/theme-one-dark": "6.1.2",
     "@codemirror/view": "6.38.6",
-    "codemirror": "6.0.2"
+    "codemirror": "6.0.2",
+    "@codemirror/language": "6.11.3",
+    "@codemirror/search": "6.5.10"
   },
   "devDependencies": {
     "vite": "6.4.1"
