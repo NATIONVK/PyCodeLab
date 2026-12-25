@@ -105,6 +105,38 @@ fun LearnScreen() {
                     lesson.visualFlow.mapIndexed { i, step -> "●  ${i + 1}. ${step.text(bangla)}" }.joinToString("\n"))
             }
             item { LessonSection("Expected output", lesson.expectedOutput, true) }
+            if (lesson.codeExamples.isNotEmpty()) item {
+                Card(Modifier.fillMaxWidth().animateContentSize()) {
+                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(if (bangla) "আরও Code Examples" else "More code examples",
+                            style = MaterialTheme.typography.titleLarge)
+                        Text(if (bangla) "প্রতিটি উদাহরণ পড়ুন, output অনুমান করুন, তারপর editor-এ load করে Run করুন।"
+                            else "Read each example, predict its output, then load it into the editor and run it.",
+                            color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodySmall)
+                        lesson.codeExamples.forEachIndexed { index, sample ->
+                            Surface(
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                shape = MaterialTheme.shapes.medium
+                            ) {
+                                Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                                    Text("${index + 1}. ${sample.title.text(bangla)}", style = MaterialTheme.typography.titleSmall)
+                                    Text(sample.explanation.text(bangla), style = MaterialTheme.typography.bodySmall)
+                                    Text(sample.code, style = MaterialTheme.typography.bodyMedium)
+                                    Text(if (bangla) "Expected output" else "Expected output",
+                                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
+                                    Text(sample.expectedOutput, style = MaterialTheme.typography.bodySmall)
+                                    OutlinedButton(
+                                        onClick = {
+                                            editorViewModel.updateCode(sample.code)
+                                            editorViewModel.updateInput("")
+                                        }
+                                    ) { Text(if (bangla) "Editor-এ Load করুন" else "Load in editor") }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             item { LessonSection(if (bangla) "বাস্তব প্রয়োগ" else "Real-world use", lesson.realWorld.text(bangla)) }
             item { LessonSection(if (bangla) "সাধারণ ভুল" else "Common mistakes", lesson.mistakes.joinToString("\n") { "• " + it.text(bangla) }) }
 
