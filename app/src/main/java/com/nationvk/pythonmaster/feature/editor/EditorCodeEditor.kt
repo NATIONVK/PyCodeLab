@@ -57,7 +57,7 @@ fun EditorCodeEditor(sourceCode: String, onCodeChange: (String) -> Unit, modifie
                 webViewClient = object : WebViewClient() {
                     override fun onPageFinished(view: WebView, url: String) {
                         view.evaluateJavascript("setEditorValue(${JSONObject.quote(sourceCode)})", null)
-                        view.evaluateJavascript("window.PythonMasterEditor && window.PythonMasterEditor.setDebuggerState(${debuggerLine ?: "null"}, ${JSONObject.quote(breakpoints.sorted().joinToString(prefix = "[", postfix = "]"))})", null)
+                        view.evaluateJavascript("window.PythonMasterEditor && window.PythonMasterEditor.setDebuggerState(${debuggerLine ?: "null"}, ${breakpoints.sorted().joinToString(prefix = "[", postfix = "]")})", null)
                     }
                 }
                 loadUrl("file:///android_asset/editor/index.html")
