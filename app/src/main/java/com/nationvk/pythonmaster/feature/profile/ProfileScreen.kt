@@ -10,11 +10,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
+private val learnerAvatars = listOf("🐍", "🚀", "🧠", "💻", "🦉", "⚡", "🌟", "🎯")
+
 @Composable
 fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
     val profile by viewModel.profile.collectAsStateWithLifecycle()
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
     val completedCount by viewModel.completedCount.collectAsStateWithLifecycle()
+    val insights by viewModel.insights.collectAsStateWithLifecycle()
     var showNameDialog by remember { mutableStateOf(false) }
     var draftName by remember(profile?.displayName) { mutableStateOf(profile?.displayName.orEmpty()) }
 
@@ -25,11 +28,23 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             color = MaterialTheme.colorScheme.onSurfaceVariant)
 
         Card {
-            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("LEARNER PROFILE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text(profile?.displayName?.takeIf { it.isNotBlank() } ?: "শিক্ষার্থীর নাম যোগ করো",
-                    style = MaterialTheme.typography.headlineSmall)
-                Text("Experience: " + (profile?.experienceLevel ?: "beginner"))
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Text(preferences.avatarEmoji, style = MaterialTheme.typography.displayMedium)
+                    Column(Modifier.weight(1f)) {
+                        Text("LEARNER PROFILE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Text(profile?.displayName?.takeIf { it.isNotBlank() } ?: "শিক্ষার্থীর নাম যোগ করো",
+                            style = MaterialTheme.typography.headlineSmall)
+                        Text("Experience: " + (profile?.experienceLevel ?: "beginner"))
+                    }
+                }
+                Text("তোমার Avatar", style = MaterialTheme.typography.titleSmall)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    learnerAvatars.forEach { avatar ->
+                        FilterChip(selected = preferences.avatarEmoji == avatar,
+                            onClick = { viewModel.setAvatar(avatar) }, label = { Text(avatar, style = MaterialTheme.typography.titleLarge) })
+                    }
+                }
                 TextButton(onClick = { draftName = profile?.displayName.orEmpty(); showNameDialog = true }) {
                     Text("নাম পরিবর্তন")
                 }
@@ -37,14 +52,41 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         }
 
         Card {
-            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Learning progress", style = MaterialTheme.typography.titleLarge)
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Learning overview", style = MaterialTheme.typography.titleLarge)
                 Text("$completedCount / 53 lessons completed", style = MaterialTheme.typography.headlineSmall)
                 LinearProgressIndicator(
                     progress = { (completedCount / 53f).coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxWidth()
                 )
-                Text("${((completedCount / 53f).coerceIn(0f, 1f) * 100).toInt()}% completed")
+                Text("${((completedCount / 53f).coerceIn(0f, 1f) * 100).toInt()}% curriculum completed")
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InsightTile("🔥", "${insights.currentStreakDays}", "Day streak", Modifier.weight(1f))
+                    InsightTile("📅", "${insights.activeDaysThisWeek}/7", "Active days", Modifier.weight(1f))
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InsightTile("📘", "${insights.lessonsThisWeek}", "This week", Modifier.weight(1f))
+                    InsightTile("🏆", "${insights.lessonsThisMonth}", "This month", Modifier.weight(1f))
+                }
+            }
+        }
+
+        Card {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("সাপ্তাহিক শেখার activity", style = MaterialTheme.typography.titleMedium)
+                Text("গত ৭ দিনে সম্পন্ন lesson", style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val dayLabels = listOf("৬ দিন আগে", "৫ দিন", "৪ দিন", "৩ দিন", "২ দিন", "গতকাল", "আজ")
+                insights.weeklyLessonCounts.forEachIndexed { index, count ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(dayLabels[index], modifier = Modifier.width(68.dp), style = MaterialTheme.typography.labelSmall)
+                        LinearProgressIndicator(
+                            progress = { if (insights.weeklyLessonCounts.maxOrNull() == 0) 0f else count.toFloat() / insights.weeklyLessonCounts.maxOrNull()!!.toFloat() },
+                            modifier = Modifier.weight(1f).height(8.dp)
+                        )
+                        Text(count.toString(), style = MaterialTheme.typography.labelSmall)
+                    }
+                }
             }
         }
 
@@ -64,11 +106,15 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         ProfileSettingsSection("দৈনিক শেখার লক্ষ্য", "প্রতিদিন কত মিনিট Python শিখবে?") {
             ChoiceRow(listOf("15" to "15 min", "30" to "30 min", "45" to "45 min", "60" to "60 min"),
                 preferences.dailyGoalMinutes.toString(), { viewModel.setDailyGoal(it.toInt()) })
+            Text("লক্ষ্যটি সংরক্ষিত হয়। প্রকৃত study minutes মাপার session timer এখনো যুক্ত হয়নি।",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("ডেটা ও প্রাইভেসি", style = MaterialTheme.typography.titleMedium)
                 Text("Profile ও preferences এই device-এ localভাবে সংরক্ষিত হয়। App data clear বা uninstall করলে backup ছাড়া এগুলো হারিয়ে যেতে পারে।",
+                    style = MaterialTheme.typography.bodySmall)
+                Text("Streak ও activity lesson completion-এর তারিখ থেকে হিসাব করা হয়, screen time থেকে নয়।",
                     style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -87,6 +133,17 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             }) { Text("Save") } },
             dismissButton = { TextButton(onClick = { showNameDialog = false }) { Text("Cancel") } }
         )
+    }
+}
+
+@Composable
+private fun InsightTile(emoji: String, value: String, label: String, modifier: Modifier = Modifier) {
+    Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(emoji)
+            Text(value, style = MaterialTheme.typography.titleLarge)
+            Text(label, style = MaterialTheme.typography.labelSmall)
+        }
     }
 }
 
