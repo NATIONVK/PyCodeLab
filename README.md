@@ -101,6 +101,21 @@ python -m unittest discover -s tests -v
 
 The regression suite covers standard input/output, syntax-error reporting, output limits, nested project imports, rejection of parent-directory traversal, and bounded trace collection.
 
+
+## Profile and settings
+
+The Profile screen now includes:
+
+- A locally stored learner display name (up to 40 characters).
+- Beginner, Intermediate and Advanced experience-level preferences.
+- Persistent language preference (English or Bangla). The preference is stored; complete app-wide localization is still in progress.
+- Persistent System, Dark and Light appearance selection. Dark/Light selection is applied to the app theme.
+- Daily learning goal selection (15, 30, 45 or 60 minutes).
+- A learning progress summary based on completed lessons.
+- A note explaining that profile and preferences are stored locally and are not backed up automatically.
+
+Profile fields are stored in Room. App preferences are stored with DataStore. Existing lesson progress is read from the current progress DAO and is not reset by this update.
+
 ## Roadmap
 
 - [x] Android application foundation and local persistence.
