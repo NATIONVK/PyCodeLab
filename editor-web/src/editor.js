@@ -1,38 +1,88 @@
-import { EditorState } from "@codemirror/state";
+import { Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter } from "@codemirror/view";
-import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo } from "@codemirror/commands";
-import { autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
+import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo, indentMore, indentLess } from "@codemirror/commands";
+import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from "@codemirror/autocomplete";
 import { python } from "@codemirror/lang-python";
 import { oneDark } from "@codemirror/theme-one-dark";
+import { bracketMatching, foldGutter, foldKeymap, indentOnInput, indentUnit } from "@codemirror/language";
+import { openSearchPanel, searchKeymap } from "@codemirror/search";
 
 let view;
+const themeSlot = new Compartment();
+const fontSlot = new Compartment();
+const pythonWords = [
+  "False","None","True","and","as","assert","async","await","break","class","continue",
+  "def","del","elif","else","except","finally","for","from","global","if","import","in",
+  "is","lambda","nonlocal","not","or","pass","raise","return","try","while","with","yield",
+  "print","input","len","range","list","dict","tuple","set","str","int","float","bool",
+  "sum","min","max","enumerate","zip","open","self"
+];
+let currentTheme = "cosmic";
+let currentFontSize = 14;
+
+const themeExtension = name => {
+  if (name === "light") return EditorView.theme({
+    "&": { color: "#242334", backgroundColor: "#fbfaff" },
+    ".cm-content": { caretColor: "#5b45a8" },
+    ".cm-gutters": { color: "#77738a", backgroundColor: "#f0eef7", border: "none" },
+    ".cm-activeLine": { backgroundColor: "#eeeaf9" },
+    ".cm-activeLineGutter": { backgroundColor: "#e7e1f5" }
+  }, { dark: false });
+  if (name === "amoled") return EditorView.theme({
+    "&": { backgroundColor: "#000", color: "#eee" },
+    ".cm-gutters": { backgroundColor: "#050505", color: "#777", border: "none" },
+    ".cm-activeLine": { backgroundColor: "#17121f" }
+  }, { dark: true });
+  return [oneDark, EditorView.theme({
+    "&": { backgroundColor: "#101018" },
+    ".cm-gutters": { backgroundColor: "#151520", border: "none" },
+    ".cm-activeLine": { backgroundColor: "#1b1928" }
+  }, { dark: true })];
+};
 
 function reportCode() {
   if (window.EditorBridge && view) window.EditorBridge.onCodeChanged(view.state.doc.toString());
 }
-
-function setEditorValue(value) {
-  if (!view || view.state.doc.toString() === value) return;
-  view.dispatch({
-    changes: { from: 0, to: view.state.doc.length, insert: value }
-  });
+function updateCursor() {
+  if (!view) return;
+  const head = view.state.selection.main.head;
+  const line = view.state.doc.lineAt(head);
+  const status = document.getElementById("status");
+  if (status) status.textContent = `Ln ${line.number}, Col ${head - line.from + 1}`;
 }
-
+function setEditorValue(value) {
+  if (!view) return;
+  const next = String(value ?? "");
+  if (view.state.doc.toString() === next) return;
+  view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: next } });
+}
 function createEditor(initialValue) {
   const parent = document.getElementById("code-editor");
   if (!parent) throw new Error("Editor mount point was not found.");
-
   const state = EditorState.create({
     doc: initialValue,
     extensions: [
       lineNumbers(),
+      foldGutter(),
       highlightActiveLineGutter(),
       highlightActiveLine(),
       history(),
       python(),
+      indentUnit.of("    "),
+      indentOnInput(),
       closeBrackets(),
-      autocompletion(),
-      oneDark,
+      bracketMatching(),
+      autocompletion({
+        activateOnTyping: true,
+        maxRenderedOptions: 10,
+        override: [context => {
+          const word = context.matchBefore(/[\\w$]+/);
+          if (!word || (word.from === word.to && !context.explicit)) return null;
+          return { from: word.from, options: pythonWords.map(label => ({ label, type: "keyword" })) };
+        }]
+      }),
+      themeSlot.of(themeExtension(currentTheme)),
+      fontSlot.of(EditorView.theme({ ".cm-content": { fontSize: currentFontSize + "px" }, ".cm-gutters": { fontSize: currentFontSize + "px" } })),
       EditorView.lineWrapping,
       EditorView.updateListener.of(update => {
         if (update.docChanged) reportCode();
@@ -42,39 +92,59 @@ function createEditor(initialValue) {
         indentWithTab,
         ...closeBracketsKeymap,
         ...completionKeymap,
+        ...foldKeymap,
+        ...searchKeymap,
         ...defaultKeymap,
         ...historyKeymap
       ])
     ]
   });
-
   view = new EditorView({ state, parent });
   updateCursor();
 }
-
-function updateCursor() {
-  if (!view) return;
-  const head = view.state.selection.main.head;
-  const line = view.state.doc.lineAt(head);
-  const status = document.getElementById("status");
-  if (status) status.textContent = `Ln ${line.number}, Col ${head - line.from + 1}`;
+function changeTheme(name) {
+  currentTheme = name;
+  if (view) view.dispatch({ effects: themeSlot.reconfigure(themeExtension(name)) });
 }
-
+function changeFont(delta) {
+  currentFontSize = Math.max(10, Math.min(28, currentFontSize + delta));
+  if (view) view.dispatch({ effects: fontSlot.reconfigure(EditorView.theme({
+    ".cm-content": { fontSize: currentFontSize + "px" },
+    ".cm-gutters": { fontSize: currentFontSize + "px" }
+  })) });
+}
+function toolbarButton(label, action, title = label) {
+  const button = document.createElement("button");
+  button.type = "button"; button.textContent = label; button.title = title;
+  button.addEventListener("click", action);
+  return button;
+}
+function installToolbar() {
+  const toolbar = document.querySelector(".toolbar");
+  if (!toolbar || toolbar.dataset.enhanced === "true") return;
+  toolbar.dataset.enhanced = "true";
+  toolbar.append(
+    toolbarButton("Find / Replace", () => view && openSearchPanel(view)),
+    toolbarButton("Fold", () => view && view.state.selection.main.empty && view.dispatch({ effects: (window.CodeMirrorFoldEffect || []) })),
+    toolbarButton("A−", () => changeFont(-1), "Decrease editor font size"),
+    toolbarButton("A+", () => changeFont(1), "Increase editor font size"),
+    toolbarButton("Theme", () => changeTheme(currentTheme === "cosmic" ? "light" : currentTheme === "light" ? "amoled" : "cosmic")),
+    toolbarButton("Fullscreen", () => {
+      const workspace = document.querySelector(".workspace");
+      if (workspace) workspace.classList.toggle("editor-fullscreen");
+      if (view) view.requestMeasure();
+    })
+  );
+}
 window.PythonMasterEditor = {
-  init: createEditor,
+  init(value) { createEditor(value); installToolbar(); },
   setEditorValue,
   undo: () => view && undo(view),
   redo: () => view && redo(view),
-  selectAll: () => {
-    if (!view) return;
-    view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } });
-    view.focus();
-  },
-  clear: () => {
-    if (!view) return;
-    view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: "" } });
-    view.focus();
-  },
+  selectAll: () => view && view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } }),
+  clear: () => view && view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: "" } }),
   getValue: () => view ? view.state.doc.toString() : "",
-  focus: () => view && view.focus()
+  focus: () => view && view.focus(),
+  setTheme: changeTheme,
+  setFontSize(size) { currentFontSize = Math.max(10, Math.min(28, Number(size) || 14)); changeFont(0); }
 };
