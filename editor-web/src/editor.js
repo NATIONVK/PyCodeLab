@@ -1,6 +1,6 @@
 import { Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter } from "@codemirror/view";
-import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo, indentMore, indentLess } from "@codemirror/commands";
+import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo, indentMore, indentLess, indentSelection } from "@codemirror/commands";
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from "@codemirror/autocomplete";
 import { python } from "@codemirror/lang-python";
 import { oneDark } from "@codemirror/theme-one-dark";
@@ -17,8 +17,12 @@ const pythonWords = [
   "print","input","len","range","list","dict","tuple","set","str","int","float","bool",
   "sum","min","max","enumerate","zip","open","self"
 ];
-let currentTheme = "cosmic";
-let currentFontSize = 14;
+const preferenceStore = {
+  get(key, fallback) { try { const value = localStorage.getItem("pm.editor." + key); return value == null ? fallback : value; } catch (_) { return fallback; } },
+  set(key, value) { try { localStorage.setItem("pm.editor." + key, String(value)); } catch (_) {} }
+};
+let currentTheme = preferenceStore.get("theme", "cosmic");
+let currentFontSize = Math.max(10, Math.min(28, Number(preferenceStore.get("fontSize", "14")) || 14));
 
 const themeExtension = name => {
   if (name === "light") return EditorView.theme({
@@ -85,7 +89,10 @@ function createEditor(initialValue) {
       fontSlot.of(EditorView.theme({ ".cm-content": { fontSize: currentFontSize + "px" }, ".cm-gutters": { fontSize: currentFontSize + "px" } })),
       EditorView.lineWrapping,
       EditorView.updateListener.of(update => {
-        if (update.docChanged) reportCode();
+        if (update.docChanged) {
+          reportCode();
+          window.dispatchEvent(new CustomEvent("pythonmaster:code-change", { detail: view.state.doc.toString() }));
+        }
         if (update.selectionSet || update.docChanged) updateCursor();
       }),
       keymap.of([
@@ -104,10 +111,12 @@ function createEditor(initialValue) {
 }
 function changeTheme(name) {
   currentTheme = name;
+  preferenceStore.set("theme", name);
   if (view) view.dispatch({ effects: themeSlot.reconfigure(themeExtension(name)) });
 }
 function changeFont(delta) {
   currentFontSize = Math.max(10, Math.min(28, currentFontSize + delta));
+  preferenceStore.set("fontSize", currentFontSize);
   if (view) view.dispatch({ effects: fontSlot.reconfigure(EditorView.theme({
     ".cm-content": { fontSize: currentFontSize + "px" },
     ".cm-gutters": { fontSize: currentFontSize + "px" }
@@ -128,6 +137,7 @@ function installToolbar() {
     toolbarButton("Fold / Unfold", () => { if (view && !foldCode(view)) unfoldCode(view); }),
     toolbarButton("Indent +", () => view && indentMore(view)),
     toolbarButton("Indent −", () => view && indentLess(view)),
+    toolbarButton("Reindent", () => view && indentSelection(view), "Reindent selected lines using Python indentation rules"),
     toolbarButton("Copy", async () => { if (!view) return; const range = view.state.selection.main; const text = range.empty ? view.state.doc.toString() : view.state.sliceDoc(range.from, range.to); try { if (window.EditorBridge) window.EditorBridge.copyToClipboard(text); else await navigator.clipboard.writeText(text); } catch (_) { view.focus(); } }),
     toolbarButton("Cut", async () => { if (!view) return; const range = view.state.selection.main; if (range.empty) return; try { if (window.EditorBridge) window.EditorBridge.copyToClipboard(view.state.sliceDoc(range.from, range.to)); else await navigator.clipboard.writeText(view.state.sliceDoc(range.from, range.to)); } catch (_) {} view.dispatch({ changes: { from: range.from, to: range.to, insert: "" } }); view.focus(); }),
     toolbarButton("Paste", async () => { if (!view) return; try { const text = window.EditorBridge ? window.EditorBridge.readClipboard() : await navigator.clipboard.readText(); const range = view.state.selection.main; view.dispatch({ changes: { from: range.from, to: range.to, insert: text }, selection: { anchor: range.from + text.length } }); view.focus(); } catch (_) { view.focus(); } }),
