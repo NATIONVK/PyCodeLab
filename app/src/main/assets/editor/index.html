@@ -61,7 +61,6 @@ window.addEventListener('load',()=>{
   const file=active();if(file){file.code=String(event.detail??'');persistWorkspace()}
  });
  editor.init(active().code);
- editor.getValue=()=>window.PythonMasterEditor.getValue();
  window.setEditorValue=value=>{const next=String(value??"");if(editor.getValue()===next)return;active().code=next;editor.setEditorValue(next)};
  renderTabs();persistWorkspace();
  document.getElementById('newFile').addEventListener('click',()=>{
