@@ -131,6 +131,10 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             ChoiceRow(listOf("system" to "System", "dark" to "Dark", "light" to "Light"),
                 preferences.theme, viewModel::setTheme)
         }
+        ProfileSettingsSection("Theme accent", "অ্যাপের primary colour নিজের পছন্দমতো বেছে নাও।") {
+            ChoiceRow(listOf("purple" to "Purple", "blue" to "Blue", "green" to "Green",
+                "pink" to "Pink", "amber" to "Amber"), preferences.accentColor, viewModel::setAccentColor)
+        }
         ProfileSettingsSection("দৈনিক শেখার লক্ষ্য", "প্রতিদিন কত মিনিট Python শিখবে?") {
             ChoiceRow(listOf("15" to "15 min", "30" to "30 min", "45" to "45 min", "60" to "60 min"),
                 preferences.dailyGoalMinutes.toString(), { viewModel.setDailyGoal(it.toInt()) })
