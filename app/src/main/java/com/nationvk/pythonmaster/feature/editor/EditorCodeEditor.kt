@@ -20,7 +20,7 @@ import org.json.JSONObject
 
 private class EditorBridge(
     context: Context,
-    private val onCodeChanged: (String) -> Unit
+    private val onCodeChangeCallback: (String) -> Unit
 ) {
     private val appContext = context.applicationContext
     private val clipboard = appContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -36,7 +36,7 @@ private class EditorBridge(
 
     @JavascriptInterface
     fun onCodeChanged(code: String) {
-        onCodeChanged.invoke(code)
+        onCodeChangeCallback.invoke(code)
     }
 }
 
