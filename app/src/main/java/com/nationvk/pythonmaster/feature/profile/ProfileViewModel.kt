@@ -16,6 +16,16 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+data class LearningAchievement(
+    val id: String,
+    val title: String,
+    val description: String,
+    val emoji: String,
+    val unlocked: Boolean,
+    val progress: Int,
+    val target: Int
+)
+
 data class LearningInsights(
     val currentStreakDays: Int = 0,
     val activeDaysThisWeek: Int = 0,
@@ -45,6 +55,9 @@ class ProfileViewModel @Inject constructor(
     )
     val insights = completedLessons.map(LearningInsightsCalculator::calculate).stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5_000), LearningInsights()
+    )
+    val achievements = completedLessons.map(AchievementCalculator::calculate).stateIn(
+        viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList()
     )
 
     init {
