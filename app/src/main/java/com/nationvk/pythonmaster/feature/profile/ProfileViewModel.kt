@@ -1,7 +1,9 @@
 package com.nationvk.pythonmaster.feature.profile
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nationvk.pythonmaster.data.backup.BackupRepository
 import com.nationvk.pythonmaster.data.local.LessonProgressDao
 import com.nationvk.pythonmaster.data.local.LessonProgressEntity
 import com.nationvk.pythonmaster.data.local.UserProfileDao
@@ -10,6 +12,8 @@ import com.nationvk.pythonmaster.data.preferences.AppPreferences
 import com.nationvk.pythonmaster.data.preferences.PreferencesStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -39,7 +43,8 @@ data class LearningInsights(
 class ProfileViewModel @Inject constructor(
     private val profileDao: UserProfileDao,
     private val progressDao: LessonProgressDao,
-    private val preferencesStore: PreferencesStore
+    private val preferencesStore: PreferencesStore,
+    private val backupRepository: BackupRepository
 ) : ViewModel() {
     val profile = profileDao.observeProfile().stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5_000), null
@@ -59,6 +64,37 @@ class ProfileViewModel @Inject constructor(
     val achievements = completedLessons.map(AchievementCalculator::calculate).stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList()
     )
+    private val _backupMessage = MutableStateFlow<String?>(null)
+    val backupMessage = _backupMessage.asStateFlow()
+    private val _backupBusy = MutableStateFlow(false)
+    val backupBusy = _backupBusy.asStateFlow()
+
+    fun exportBackup(uri: Uri) = runBackupOperation {
+        val summary = backupRepository.exportTo(uri)
+        "Backup saved: ${summary.lessonCount} lessons, ${summary.quizAttemptCount} quiz attempts."
+    }
+
+    fun restoreBackup(uri: Uri) = runBackupOperation {
+        val summary = backupRepository.restoreFrom(uri)
+        "Restore complete: ${summary.lessonCount} lessons, ${summary.quizAttemptCount} quiz attempts. Reopen the app if a screen does not refresh."
+    }
+
+    fun clearBackupMessage() { _backupMessage.value = null }
+
+    private fun runBackupOperation(operation: suspend () -> String) {
+        if (_backupBusy.value) return
+        viewModelScope.launch {
+            _backupBusy.value = true
+            _backupMessage.value = null
+            try {
+                _backupMessage.value = operation()
+            } catch (error: Exception) {
+                _backupMessage.value = "Backup operation failed: ${error.message ?: "Unknown error"}"
+            } finally {
+                _backupBusy.value = false
+            }
+        }
+    }
 
     init {
         viewModelScope.launch {
