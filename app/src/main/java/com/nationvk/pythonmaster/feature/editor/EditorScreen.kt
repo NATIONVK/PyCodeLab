@@ -73,6 +73,8 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
     var newFilePath by remember { mutableStateOf("utils.py") }
     var renamePath by remember { mutableStateOf("") }
     var fileMessage by remember { mutableStateOf<String?>(null) }
+    var traceIndex by remember { mutableStateOf(0) }
+    var breakpoints by remember { mutableStateOf(setOf<Int>()) }
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
@@ -288,28 +290,50 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     "ERRORS" -> TerminalText(state.result?.error ?: state.result?.stderr ?: "No errors.", state.result?.success == false)
                     "DEBUG" -> {
                         val trace = state.result?.trace.orEmpty()
-                        val debugText = buildString {
-                            if (state.isRunning) append("Tracing Python execution…")
-                            else if (trace.isEmpty()) append("Tap Trace to execute this file line by line and inspect variables.")
-                            else {
-                                append("Execution trace • ").append(trace.size).append(" events\\n\\n")
-                                trace.forEachIndexed { index, event ->
-                                    append("#").append(index + 1).append("  ")
-                                        .append(event.type.uppercase()).append("  ")
-                                        .append(event.function).append("()  •  line ").append(event.line).append("\\n")
-                                    if (event.variables.isNotEmpty()) {
-                                        event.variables.forEach { (name, value) ->
-                                            append("    ").append(name).append(" = ").append(value).append("\\n")
+                        val currentIndex = traceIndex.coerceIn(0, (trace.size - 1).coerceAtLeast(0))
+                        val currentEvent = trace.getOrNull(currentIndex)
+                        Column(Modifier.fillMaxSize().padding(8.dp)) {
+                            Text("TRACE REPLAY  •  ${trace.size} events  •  ${breakpoints.size} breakpoints",
+                                color = Color(0xFFA78BFA), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            if (trace.isEmpty()) {
+                                Text(if (state.isRunning) "Tracing Python execution…" else "Tap Trace to record execution. Then use Step, Continue and breakpoint controls to inspect the recorded run.",
+                                    color = Color(0xFFCBD5E1), fontSize = 11.sp, modifier = Modifier.padding(top = 10.dp))
+                            } else {
+                                Row(Modifier.fillMaxWidth().padding(top = 7.dp), horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    verticalAlignment = Alignment.CenterVertically) {
+                                    IdeButton("◀ Step", { traceIndex = (currentIndex - 1).coerceAtLeast(0) }, enabled = currentIndex > 0, compact = true)
+                                    IdeButton("Step ▶", { traceIndex = (currentIndex + 1).coerceAtMost(trace.lastIndex) }, enabled = currentIndex < trace.lastIndex, compact = true, accent = true)
+                                    IdeButton("Continue", {
+                                        val next = (currentIndex + 1 until trace.size).firstOrNull { trace[it].line in breakpoints }
+                                        traceIndex = next ?: trace.lastIndex
+                                    }, enabled = currentIndex < trace.lastIndex, compact = true)
+                                    IdeButton("Breakpoint", {
+                                        currentEvent?.let { event ->
+                                            breakpoints = if (event.line in breakpoints) breakpoints - event.line else breakpoints + event.line
                                         }
-                                    } else append("    No local variables\\n")
-                                    event.exception?.let { append("    Exception: ").append(it).append("\\n") }
-                                    append("\\n")
+                                    }, enabled = currentEvent != null, compact = true)
                                 }
-                                if (state.result?.traceTruncated == true) append("Trace limit reached. Only the first 500 events are shown.\\n")
-                                state.result?.error?.let { append("\\nTraceback\\n").append(it) }
+                                currentEvent?.let { event ->
+                                    Text("Event ${currentIndex + 1}/${trace.size}  •  ${event.type.uppercase()}  •  ${event.function}()  •  Line ${event.line}",
+                                        color = Color(0xFFFBBF24), fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
+                                    Text(if (event.line in breakpoints) "● Breakpoint set on line ${event.line}" else "No breakpoint on this line",
+                                        color = Color(0xFF9CA3AF), fontSize = 10.sp)
+                                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 5.dp)) {
+                                        if (event.variables.isEmpty()) Text("No local variables at this event.", color = Color(0xFF9CA3AF), fontSize = 11.sp)
+                                        event.variables.forEach { (name, value) ->
+                                            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                                                Text(name, color = Color(0xFF93C5FD), fontFamily = FontFamily.Monospace, fontSize = 11.sp)
+                                                Text(value, color = IdeText, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
+                                            }
+                                        }
+                                        event.exception?.let { Text("Exception: " + it, color = Color(0xFFFCA5A5), fontSize = 11.sp) }
+                                        Text("Recorded output: " + state.result?.output.orEmpty(), color = Color(0xFF9CA3AF), fontSize = 10.sp, modifier = Modifier.padding(top = 8.dp))
+                                        state.result?.error?.let { Text(it, color = Color(0xFFFCA5A5), fontSize = 10.sp) }
+                                        if (state.result?.traceTruncated == true) Text("Trace capped at 500 events.", color = Color(0xFFFBBF24), fontSize = 10.sp)
+                                    }
+                                }
                             }
                         }
-                        TerminalText(debugText, state.result?.success == false)
                     }
                     "HISTORY" -> TerminalText(
                         state.executionHistory.mapIndexed { index, entry ->
