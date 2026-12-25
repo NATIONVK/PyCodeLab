@@ -154,38 +154,86 @@
           "codeExamples": [
             {
               "title": {
-                "en": "Print multiple lines",
-                "bn": "একাধিক Line Print"
+                "en": "শুধু একটি কথা দেখানো",
+                "bn": "শুধু একটি কথা দেখানো"
               },
-              "code": "print(\"My name is Joy.\")\nprint(\"I am learning Python.\")\nprint(\"This is my first program!\")",
-              "expectedOutput": "My name is Joy.\nI am learning Python.\nThis is my first program!",
+              "code": "print(\"Hello!\")",
+              "expectedOutput": "Hello!",
               "explanation": {
-                "en": "Each print() call displays its value and moves the cursor to a new line.",
-                "bn": "প্রতিটি print() call তার value দেখায় এবং পরের output নতুন line-এ শুরু করে।"
+                "en": "এখানে print() দিয়ে শুধু একটা কথা দেখিয়েছি। Python-কে বলেছি, পর্দায় Hello! লেখাটা দেখাও।",
+                "bn": "এখানে print() দিয়ে শুধু একটা কথা দেখিয়েছি। Python-কে বলেছি, পর্দায় Hello! লেখাটা দেখাও।"
               }
             },
             {
               "title": {
-                "en": "Print numbers and calculations",
-                "bn": "সংখ্যা ও হিসাব Print"
+                "en": "নিজের নাম দেখানো",
+                "bn": "নিজের নাম দেখানো"
               },
-              "code": "print(10)\nprint(7 + 5)\nprint(20 - 8)\nprint(4 * 3)",
-              "expectedOutput": "10\n12\n12\n12",
+              "code": "print(\"My name is Joy\")",
+              "expectedOutput": "My name is Joy",
               "explanation": {
-                "en": "Python evaluates arithmetic expressions before print() displays the result.",
-                "bn": "print() result দেখানোর আগে Python arithmetic expression হিসাব করে।"
+                "en": "এবার Hello!-এর বদলে নিজের নাম দেখালাম। ভেতরের লেখাটা বদলালেই Python অন্য লেখা দেখাবে।",
+                "bn": "এবার Hello!-এর বদলে নিজের নাম দেখালাম। ভেতরের লেখাটা বদলালেই Python অন্য লেখা দেখাবে।"
               }
             },
             {
               "title": {
-                "en": "Combine text and numbers",
-                "bn": "Text ও Number একসাথে দেখানো"
+                "en": "একটার পর একটা লাইন",
+                "bn": "একটার পর একটা লাইন"
               },
-              "code": "print(\"Age:\", 21)\nprint(\"Score:\", 95)\nprint(\"Total:\", 40 + 35)",
-              "expectedOutput": "Age: 21\nScore: 95\nTotal: 75",
+              "code": "print(\"I am learning Python\")\nprint(\"I enjoy coding\")",
+              "expectedOutput": "I am learning Python\nI enjoy coding",
               "explanation": {
-                "en": "A comma lets print() display multiple values with a space between them.",
-                "bn": "Comma দিয়ে print() একাধিক value দেখাতে পারে এবং value-গুলোর মাঝে space দেয়।"
+                "en": "দুটি print() লিখেছি। তাই প্রথম লেখাটা এক লাইনে, আর দ্বিতীয় লেখাটা তার ঠিক পরের লাইনে আসবে।",
+                "bn": "দুটি print() লিখেছি। তাই প্রথম লেখাটা এক লাইনে, আর দ্বিতীয় লেখাটা তার ঠিক পরের লাইনে আসবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "লেখার সঙ্গে সংখ্যা",
+                "bn": "লেখার সঙ্গে সংখ্যা"
+              },
+              "code": "print(\"I am\", 21, \"years old\")",
+              "expectedOutput": "I am 21 years old",
+              "explanation": {
+                "en": "এখানে লেখার পাশাপাশি ২১ সংখ্যাটাও দেখিয়েছি। কমা দিয়ে আলাদা করলে print() মাঝখানে নিজে থেকেই একটা ফাঁকা জায়গা দেয়।",
+                "bn": "এখানে লেখার পাশাপাশি ২১ সংখ্যাটাও দেখিয়েছি। কমা দিয়ে আলাদা করলে print() মাঝখানে নিজে থেকেই একটা ফাঁকা জায়গা দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "সহজ যোগের হিসাব",
+                "bn": "সহজ যোগের হিসাব"
+              },
+              "code": "print(5 + 3)",
+              "expectedOutput": "8",
+              "explanation": {
+                "en": "এখানে Python-কে কোনো লেখা দেখাতে বলিনি, একটা হিসাব করতে বলেছি। ৫ আর ৩ যোগ করে সে ৮ দেখিয়েছে।",
+                "bn": "এখানে Python-কে কোনো লেখা দেখাতে বলিনি, একটা হিসাব করতে বলেছি। ৫ আর ৩ যোগ করে সে ৮ দেখিয়েছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "একসঙ্গে কয়েকটি হিসাব",
+                "bn": "একসঙ্গে কয়েকটি হিসাব"
+              },
+              "code": "print(10 + 5)\nprint(10 - 5)\nprint(10 * 5)\nprint(10 / 5)",
+              "expectedOutput": "15\n5\n50\n2.0",
+              "explanation": {
+                "en": "একই সংখ্যাকে দিয়ে চার রকম হিসাব করেছি। + যোগ, - বিয়োগ, * গুণ আর / ভাগ করে। প্রতিটি হিসাবের উত্তর আলাদা লাইনে দেখাবে।",
+                "bn": "একই সংখ্যাকে দিয়ে চার রকম হিসাব করেছি। + যোগ, - বিয়োগ, * গুণ আর / ভাগ করে। প্রতিটি হিসাবের উত্তর আলাদা লাইনে দেখাবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "ছোট্ট পরিচিতি কার্ড",
+                "bn": "ছোট্ট পরিচিতি কার্ড"
+              },
+              "code": "print(\"--- My Profile ---\")\nprint(\"Name:\", \"Joy\")\nprint(\"Age:\", 21)\nprint(\"Learning:\", \"Python\")\nprint(\"I will keep practicing!\")",
+              "expectedOutput": "--- My Profile ---\nName: Joy\nAge: 21\nLearning: Python\nI will keep practicing!",
+              "explanation": {
+                "en": "এবার আগের সবকিছু মিলিয়ে একটা ছোট পরিচিতি কার্ড বানালাম। কয়েকটি print() ব্যবহার করে শিরোনাম, নাম, বয়স আর কী শিখছি তা সুন্দরভাবে দেখানো যায়।",
+                "bn": "এবার আগের সবকিছু মিলিয়ে একটা ছোট পরিচিতি কার্ড বানালাম। কয়েকটি print() ব্যবহার করে শিরোনাম, নাম, বয়স আর কী শিখছি তা সুন্দরভাবে দেখানো যায়।"
               }
             }
           ]
@@ -373,38 +421,86 @@
           "codeExamples": [
             {
               "title": {
-                "en": "Inspect values with type()",
-                "bn": "type() দিয়ে Value-এর ধরন দেখা"
+                "en": "একটি পূর্ণসংখ্যা",
+                "bn": "একটি পূর্ণসংখ্যা"
               },
-              "code": "print(type(25))\nprint(type(3.5))\nprint(type(\"Python\"))\nprint(type(False))",
+              "code": "age = 21\nprint(age)\nprint(type(age))",
+              "expectedOutput": "21\n<class 'int'>",
+              "explanation": {
+                "en": "age-এর মধ্যে ২১ রেখেছি। এটি পূর্ণসংখ্যা, তাই Python একে int বলে। type() দিয়ে কোনো মানের ধরন জেনে নিতে পারি।",
+                "bn": "age-এর মধ্যে ২১ রেখেছি। এটি পূর্ণসংখ্যা, তাই Python একে int বলে। type() দিয়ে কোনো মানের ধরন জেনে নিতে পারি।"
+              }
+            },
+            {
+              "title": {
+                "en": "দশমিক সংখ্যা",
+                "bn": "দশমিক সংখ্যা"
+              },
+              "code": "height = 5.7\nprint(height)\nprint(type(height))",
+              "expectedOutput": "5.7\n<class 'float'>",
+              "explanation": {
+                "en": "এবার ৫.৭ রেখেছি। সংখ্যাটিতে দশমিক আছে, তাই Python একে float হিসেবে চিনেছে।",
+                "bn": "এবার ৫.৭ রেখেছি। সংখ্যাটিতে দশমিক আছে, তাই Python একে float হিসেবে চিনেছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "লেখা বা String",
+                "bn": "লেখা বা String"
+              },
+              "code": "name = \"Joy\"\nprint(name)\nprint(type(name))",
+              "expectedOutput": "Joy\n<class 'str'>",
+              "explanation": {
+                "en": "উদ্ধৃতি চিহ্নের ভেতরে যা লিখি, Python সেটাকে সাধারণত String বা str হিসেবে ধরে। এখানে name-এর মধ্যে Joy রাখা হয়েছে।",
+                "bn": "উদ্ধৃতি চিহ্নের ভেতরে যা লিখি, Python সেটাকে সাধারণত String বা str হিসেবে ধরে। এখানে name-এর মধ্যে Joy রাখা হয়েছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "সত্যি না মিথ্যা",
+                "bn": "সত্যি না মিথ্যা"
+              },
+              "code": "is_learning = True\nhas_finished = False\nprint(is_learning)\nprint(type(is_learning))",
+              "expectedOutput": "True\n<class 'bool'>",
+              "explanation": {
+                "en": "True মানে হ্যাঁ বা সত্য, আর False মানে না বা মিথ্যা। এমন দুই অবস্থার মানকে Boolean বা bool বলা হয়।",
+                "bn": "True মানে হ্যাঁ বা সত্য, আর False মানে না বা মিথ্যা। এমন দুই অবস্থার মানকে Boolean বা bool বলা হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "একসঙ্গে চার ধরনের মান",
+                "bn": "একসঙ্গে চার ধরনের মান"
+              },
+              "code": "age = 21\nprice = 49.5\nname = \"Python\"\nis_easy = True\nprint(type(age))\nprint(type(price))\nprint(type(name))\nprint(type(is_easy))",
               "expectedOutput": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
               "explanation": {
-                "en": "type() reports the data type of each value.",
-                "bn": "type() প্রতিটি value-এর data type জানায়।"
+                "en": "এখানে চার ধরনের মান রেখেছি। একেকটি variable-এ একেক রকম তথ্য আছে। type() চালালে Python বলে দেবে কোনটি int, float, str আর bool।",
+                "bn": "এখানে চার ধরনের মান রেখেছি। একেকটি variable-এ একেক রকম তথ্য আছে। type() চালালে Python বলে দেবে কোনটি int, float, str আর bool।"
               }
             },
             {
               "title": {
-                "en": "Convert between basic types",
-                "bn": "Basic Type Convert করা"
+                "en": "লেখাকে সংখ্যায় বদলানো",
+                "bn": "লেখাকে সংখ্যায় বদলানো"
               },
-              "code": "age_text = \"20\"\nage_number = int(age_text)\nprice = float(\"49.5\")\nprint(age_number + 5)\nprint(price)",
-              "expectedOutput": "25\n49.5",
+              "code": "age_text = \"20\"\nage = int(age_text)\nprint(age + 5)",
+              "expectedOutput": "25",
               "explanation": {
-                "en": "int() and float() convert suitable text values into numbers.",
-                "bn": "int() এবং float() উপযুক্ত text value-কে সংখ্যায় convert করে।"
+                "en": "\"20\" দেখতে সংখ্যা মনে হলেও এটি আসলে লেখা। int() দিয়ে সেটাকে পূর্ণসংখ্যায় বদলে নিয়েছি। তাই এরপর ৫ যোগ করলে উত্তর ২৫ এসেছে।",
+                "bn": "\"20\" দেখতে সংখ্যা মনে হলেও এটি আসলে লেখা। int() দিয়ে সেটাকে পূর্ণসংখ্যায় বদলে নিয়েছি। তাই এরপর ৫ যোগ করলে উত্তর ২৫ এসেছে।"
               }
             },
             {
               "title": {
-                "en": "Boolean values",
-                "bn": "Boolean Value"
+                "en": "দাম হিসাব ও রূপান্তর",
+                "bn": "দাম হিসাব ও রূপান্তর"
               },
-              "code": "is_logged_in = True\nhas_paid = False\nprint(is_logged_in)\nprint(has_paid)\nprint(type(is_logged_in))",
-              "expectedOutput": "True\nFalse\n<class 'bool'>",
+              "code": "price_text = \"49.50\"\nquantity_text = \"3\"\nprice = float(price_text)\nquantity = int(quantity_text)\ntotal = price * quantity\nprint(\"Total:\", total)",
+              "expectedOutput": "Total: 148.5",
               "explanation": {
-                "en": "A bool value represents one of two states: True or False.",
-                "bn": "bool value দুটি অবস্থার একটি প্রকাশ করে: True অথবা False।"
+                "en": "এবার দাম আর পরিমাণ দুটোই input-এর মতো লেখা হিসেবে ছিল। float() দিয়ে দাম এবং int() দিয়ে পরিমাণ সংখ্যায় বদলেছি। তারপর গুণ করে মোট দাম বের করেছি।",
+                "bn": "এবার দাম আর পরিমাণ দুটোই input-এর মতো লেখা হিসেবে ছিল। float() দিয়ে দাম এবং int() দিয়ে পরিমাণ সংখ্যায় বদলেছি। তারপর গুণ করে মোট দাম বের করেছি।"
               }
             }
           ]
@@ -560,38 +656,86 @@
           "codeExamples": [
             {
               "title": {
-                "en": "Update a variable",
-                "bn": "Variable-এর Value পরিবর্তন"
+                "en": "একটি Variable তৈরি",
+                "bn": "একটি Variable তৈরি"
               },
-              "code": "score = 10\nprint(\"Before:\", score)\nscore = 15\nprint(\"After:\", score)",
-              "expectedOutput": "Before: 10\nAfter: 15",
+              "code": "name = \"Joy\"\nprint(name)",
+              "expectedOutput": "Joy",
               "explanation": {
-                "en": "Assigning a new value to the same variable name replaces the previous reference.",
-                "bn": "একই variable name-এ নতুন value assign করলে আগের value-এর reference পরিবর্তিত হয়।"
+                "en": "name নামে একটা জায়গায় Joy রেখেছি। পরে print(name) লিখলে Python ওই জায়গায় রাখা মানটাই দেখায়।",
+                "bn": "name নামে একটা জায়গায় Joy রেখেছি। পরে print(name) লিখলে Python ওই জায়গায় রাখা মানটাই দেখায়।"
               }
             },
             {
               "title": {
-                "en": "Use variables in calculations",
-                "bn": "হিসাবে Variable ব্যবহার"
+                "en": "দুটি Variable",
+                "bn": "দুটি Variable"
+              },
+              "code": "name = \"Joy\"\nage = 21\nprint(name)\nprint(age)",
+              "expectedOutput": "Joy\n21",
+              "explanation": {
+                "en": "এবার আলাদা দুটি variable বানিয়েছি। name-এ নাম, আর age-এ বয়স রেখেছি। দরকার হলে আলাদা আলাদা ব্যবহার করা যায়।",
+                "bn": "এবার আলাদা দুটি variable বানিয়েছি। name-এ নাম, আর age-এ বয়স রেখেছি। দরকার হলে আলাদা আলাদা ব্যবহার করা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Variable-এর মান বদলানো",
+                "bn": "Variable-এর মান বদলানো"
+              },
+              "code": "score = 10\nprint(score)\nscore = 15\nprint(score)",
+              "expectedOutput": "10\n15",
+              "explanation": {
+                "en": "প্রথমে score-এর মান ১০ ছিল। পরে একই নামে ১৫ রাখায় নতুন করে print করলে ১৫ দেখিয়েছে। Variable-এর মান এভাবেই বদলানো যায়।",
+                "bn": "প্রথমে score-এর মান ১০ ছিল। পরে একই নামে ১৫ রাখায় নতুন করে print করলে ১৫ দেখিয়েছে। Variable-এর মান এভাবেই বদলানো যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Variable দিয়ে যোগ",
+                "bn": "Variable দিয়ে যোগ"
+              },
+              "code": "first = 12\nsecond = 8\nresult = first + second\nprint(result)",
+              "expectedOutput": "20",
+              "explanation": {
+                "en": "দুটি সংখ্যাকে সরাসরি যোগ না করে variable-এ রেখেছি। তারপর তাদের যোগফল result-এ রেখেছি। এতে হিসাবটা বুঝতে ও পরে কাজে লাগাতে সুবিধা হয়।",
+                "bn": "দুটি সংখ্যাকে সরাসরি যোগ না করে variable-এ রেখেছি। তারপর তাদের যোগফল result-এ রেখেছি। এতে হিসাবটা বুঝতে ও পরে কাজে লাগাতে সুবিধা হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "দাম ও পরিমাণের হিসাব",
+                "bn": "দাম ও পরিমাণের হিসাব"
               },
               "code": "price = 120\nquantity = 3\ntotal = price * quantity\nprint(\"Total price:\", total)",
               "expectedOutput": "Total price: 360",
               "explanation": {
-                "en": "Variables make values reusable and make calculations easier to read.",
-                "bn": "Variable value পুনরায় ব্যবহার করতে সাহায্য করে এবং হিসাবকে সহজে পড়ার উপযোগী করে।"
+                "en": "একটি জিনিসের দাম ১২০ টাকা, আর কিনেছি ৩টি। দামকে পরিমাণ দিয়ে গুণ করে মোট খরচ বের করেছি।",
+                "bn": "একটি জিনিসের দাম ১২০ টাকা, আর কিনেছি ৩টি। দামকে পরিমাণ দিয়ে গুণ করে মোট খরচ বের করেছি।"
               }
             },
             {
               "title": {
-                "en": "Swap two variables",
-                "bn": "দুটি Variable-এর Value অদলবদল"
+                "en": "দুটি Variable-এর মান অদলবদল",
+                "bn": "দুটি Variable-এর মান অদলবদল"
               },
               "code": "first = \"Python\"\nsecond = \"Master\"\nfirst, second = second, first\nprint(first)\nprint(second)",
               "expectedOutput": "Master\nPython",
               "explanation": {
-                "en": "Python supports multiple assignment, which can swap values in one statement.",
-                "bn": "Python multiple assignment সমর্থন করে, তাই এক statement-এ দুটি value অদলবদল করা যায়।"
+                "en": "Python-এ এভাবে এক লাইনে দুটি variable-এর মান অদলবদল করা যায়। আগে first-এ Python ছিল, এখন Master এসেছে। আর second-এ Python গেছে।",
+                "bn": "Python-এ এভাবে এক লাইনে দুটি variable-এর মান অদলবদল করা যায়। আগে first-এ Python ছিল, এখন Master এসেছে। আর second-এ Python গেছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "ছোট বিল তৈরি",
+                "bn": "ছোট বিল তৈরি"
+              },
+              "code": "item = \"Notebook\"\nprice = 35\nquantity = 4\ntotal = price * quantity\nprint(\"Item:\", item)\nprint(\"Price:\", price)\nprint(\"Quantity:\", quantity)\nprint(\"Total bill:\", total)",
+              "expectedOutput": "Item: Notebook\nPrice: 35\nQuantity: 4\nTotal bill: 140",
+              "explanation": {
+                "en": "এখানে কয়েকটি variable একসঙ্গে কাজে লাগিয়েছি। পণ্যের নাম, দাম আর কয়টি কিনেছি সেগুলো আলাদা করে রেখেছি। তারপর হিসাব করে পুরো বিল দেখিয়েছি।",
+                "bn": "এখানে কয়েকটি variable একসঙ্গে কাজে লাগিয়েছি। পণ্যের নাম, দাম আর কয়টি কিনেছি সেগুলো আলাদা করে রেখেছি। তারপর হিসাব করে পুরো বিল দেখিয়েছি।"
               }
             }
           ]
@@ -737,38 +881,86 @@
           "codeExamples": [
             {
               "title": {
-                "en": "Ask for a name",
-                "bn": "নাম Input নেওয়া"
+                "en": "নাম নেওয়া",
+                "bn": "নাম নেওয়া"
               },
-              "code": "name = input(\"What is your name? \")\nprint(\"Welcome,\", name)",
-              "expectedOutput": "What is your name? Joy\nWelcome, Joy",
+              "code": "name = input(\"What is your name? \")\nprint(name)",
+              "expectedOutput": "What is your name? Joy\nJoy",
               "explanation": {
-                "en": "input() pauses for text; the typed value is returned as a string.",
-                "bn": "input() text নেওয়ার জন্য অপেক্ষা করে; দেওয়া value string হিসেবে return হয়।"
+                "en": "input() ব্যবহার করলে Python তোমার কাছ থেকে কিছু লিখে দিতে বলবে। তুমি যা লিখবে, সেটি name-এর মধ্যে জমা থাকবে।",
+                "bn": "input() ব্যবহার করলে Python তোমার কাছ থেকে কিছু লিখে দিতে বলবে। তুমি যা লিখবে, সেটি name-এর মধ্যে জমা থাকবে।"
               }
             },
             {
               "title": {
-                "en": "Take two numbers and add them",
-                "bn": "দুটি Number নিয়ে যোগ করা"
+                "en": "নাম নিয়ে অভিবাদন",
+                "bn": "নাম নিয়ে অভিবাদন"
+              },
+              "code": "name = input(\"Enter your name: \")\nprint(\"Hello,\", name)",
+              "expectedOutput": "Enter your name: Joy\nHello, Joy",
+              "explanation": {
+                "en": "এবার শুধু নাম দেখাইনি, নামের আগে Hello-ও বসিয়েছি। কমা দিয়ে আলাদা করায় মাঝখানে একটা ফাঁকা জায়গা এসেছে।",
+                "bn": "এবার শুধু নাম দেখাইনি, নামের আগে Hello-ও বসিয়েছি। কমা দিয়ে আলাদা করায় মাঝখানে একটা ফাঁকা জায়গা এসেছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুটি তথ্য নেওয়া",
+                "bn": "দুটি তথ্য নেওয়া"
+              },
+              "code": "name = input(\"Name: \")\ncity = input(\"City: \")\nprint(\"Hello\", name)\nprint(\"You live in\", city)",
+              "expectedOutput": "Name: Joy\nCity: Dhaka\nHello Joy\nYou live in Dhaka",
+              "explanation": {
+                "en": "দুটি input() দিয়ে দুটি আলাদা তথ্য নিয়েছি। প্রথমটি নাম, দ্বিতীয়টি শহর। পরে দুটোই আলাদাভাবে দেখিয়েছি।",
+                "bn": "দুটি input() দিয়ে দুটি আলাদা তথ্য নিয়েছি। প্রথমটি নাম, দ্বিতীয়টি শহর। পরে দুটোই আলাদাভাবে দেখিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুটি সংখ্যা যোগ",
+                "bn": "দুটি সংখ্যা যোগ"
               },
               "code": "first = int(input(\"First number: \"))\nsecond = int(input(\"Second number: \"))\nprint(\"Sum:\", first + second)",
               "expectedOutput": "First number: 12\nSecond number: 8\nSum: 20",
               "explanation": {
-                "en": "int() converts the input strings to integers before addition.",
-                "bn": "যোগ করার আগে int() input string-গুলোকে integer-এ convert করে।"
+                "en": "input() থেকে পাওয়া মান শুরুতে লেখা হিসেবে আসে। তাই যোগ করার আগে int() দিয়ে সংখ্যায় বদলে নিয়েছি। এরপর দুটি সংখ্যা যোগ করেছি।",
+                "bn": "input() থেকে পাওয়া মান শুরুতে লেখা হিসেবে আসে। তাই যোগ করার আগে int() দিয়ে সংখ্যায় বদলে নিয়েছি। এরপর দুটি সংখ্যা যোগ করেছি।"
               }
             },
             {
               "title": {
-                "en": "Build a simple profile",
-                "bn": "একটি Simple Profile তৈরি"
+                "en": "দাম ও পরিমাণ নিয়ে বিল",
+                "bn": "দাম ও পরিমাণ নিয়ে বিল"
               },
-              "code": "name = input(\"Name: \")\ncity = input(\"City: \")\nprint(\"--- Profile ---\")\nprint(\"Name:\", name)\nprint(\"City:\", city)",
-              "expectedOutput": "Name: Joy\nCity: Dhaka\n--- Profile ---\nName: Joy\nCity: Dhaka",
+              "code": "price = float(input(\"Price: \"))\nquantity = int(input(\"Quantity: \"))\ntotal = price * quantity\nprint(\"Total bill:\", total)",
+              "expectedOutput": "Price: 49.5\nQuantity: 3\nTotal bill: 148.5",
               "explanation": {
-                "en": "Multiple input() calls collect separate pieces of information.",
-                "bn": "একাধিক input() call ব্যবহার করে আলাদা আলাদা তথ্য নেওয়া যায়।"
+                "en": "এখানে দাম দশমিক হতে পারে বলে float() ব্যবহার করেছি। আর পণ্যের সংখ্যা পূর্ণসংখ্যা, তাই int() নিয়েছি। তারপর দুটো গুণ করে বিল বের করেছি।",
+                "bn": "এখানে দাম দশমিক হতে পারে বলে float() ব্যবহার করেছি। আর পণ্যের সংখ্যা পূর্ণসংখ্যা, তাই int() নিয়েছি। তারপর দুটো গুণ করে বিল বের করেছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "ব্যবহারকারীর পরিচিতি",
+                "bn": "ব্যবহারকারীর পরিচিতি"
+              },
+              "code": "name = input(\"Your name: \")\nage = input(\"Your age: \")\ncity = input(\"Your city: \")\nprint(\"--- Your Profile ---\")\nprint(\"Name:\", name)\nprint(\"Age:\", age)\nprint(\"City:\", city)",
+              "expectedOutput": "Your name: Joy\nYour age: 21\nYour city: Dhaka\n--- Your Profile ---\nName: Joy\nAge: 21\nCity: Dhaka",
+              "explanation": {
+                "en": "এবার তিনটি তথ্য নিয়ে ছোট একটা Profile বানিয়েছি। প্রতিটি input আলাদা variable-এ রেখেছি, তারপর একসঙ্গে সুন্দর করে দেখিয়েছি।",
+                "bn": "এবার তিনটি তথ্য নিয়ে ছোট একটা Profile বানিয়েছি। প্রতিটি input আলাদা variable-এ রেখেছি, তারপর একসঙ্গে সুন্দর করে দেখিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "নিজের ছোট্ট পরিচয়",
+                "bn": "নিজের ছোট্ট পরিচয়"
+              },
+              "code": "name = input(\"Name: \")\ncity = input(\"Where do you live? \")\nsubject = input(\"What are you learning? \")\nprint(\"Hello! I am\", name)\nprint(\"I live in\", city)\nprint(\"I am learning\", subject)\nprint(\"Nice to meet you!\")",
+              "expectedOutput": "Name: Joy\nWhere do you live? Dhaka\nWhat are you learning? Python\nHello! I am Joy\nI live in Dhaka\nI am learning Python\nNice to meet you!",
+              "explanation": {
+                "en": "এটা আগের উদাহরণগুলোর একটু বড় রূপ। নিজের কাছ থেকে কয়েকটি তথ্য নিয়ে সেগুলো দিয়ে একটা ছোট পরিচয় তৈরি করেছি। input() আর print() একসঙ্গে কীভাবে কাজ করে, এখানে তা পরিষ্কার হবে।",
+                "bn": "এটা আগের উদাহরণগুলোর একটু বড় রূপ। নিজের কাছ থেকে কয়েকটি তথ্য নিয়ে সেগুলো দিয়ে একটা ছোট পরিচয় তৈরি করেছি। input() আর print() একসঙ্গে কীভাবে কাজ করে, এখানে তা পরিষ্কার হবে।"
               }
             }
           ]
