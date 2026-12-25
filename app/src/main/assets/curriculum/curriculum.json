@@ -2309,6 +2309,68 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটা List বানানো",
+                "bn": "একটা List বানানো"
+              },
+              "code": "numbers = [10, 20, 30]\nprint(numbers)",
+              "expectedOutput": "[10, 20, 30]",
+              "explanation": {
+                "en": "এখানে কয়েকটা সংখ্যা একসঙ্গে একটা list-এ রেখেছি। List লিখতে square bracket [] ব্যবহার হয়।",
+                "bn": "এখানে কয়েকটা সংখ্যা একসঙ্গে একটা list-এ রেখেছি। List লিখতে square bracket [] ব্যবহার হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "List থেকে একটি item নেওয়া",
+                "bn": "List থেকে একটি item নেওয়া"
+              },
+              "code": "fruits = [\"apple\", \"banana\", \"mango\"]\nprint(fruits[0])\nprint(fruits[2])",
+              "expectedOutput": "apple\nmango",
+              "explanation": {
+                "en": "List-এর item-এর অবস্থান ০ থেকে গোনা শুরু হয়। তাই fruits[0] প্রথম item আর fruits[2] তৃতীয় item দেখায়।",
+                "bn": "List-এর item-এর অবস্থান ০ থেকে গোনা শুরু হয়। তাই fruits[0] প্রথম item আর fruits[2] তৃতীয় item দেখায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "List-এর item বদলানো",
+                "bn": "List-এর item বদলানো"
+              },
+              "code": "colors = [\"red\", \"blue\", \"green\"]\ncolors[1] = \"purple\"\nprint(colors)",
+              "expectedOutput": "['red', 'purple', 'green']",
+              "explanation": {
+                "en": "blue-এর জায়গায় purple বসিয়েছি। List পরিবর্তন করা যায়, তাই নির্দিষ্ট index ধরে পুরোনো item বদলে দেওয়া সম্ভব।",
+                "bn": "blue-এর জায়গায় purple বসিয়েছি। List পরিবর্তন করা যায়, তাই নির্দিষ্ট index ধরে পুরোনো item বদলে দেওয়া সম্ভব।"
+              }
+            },
+            {
+              "title": {
+                "en": "নতুন item যোগ ও বাদ দেওয়া",
+                "bn": "নতুন item যোগ ও বাদ দেওয়া"
+              },
+              "code": "tasks = [\"Read\", \"Practice\"]\ntasks.append(\"Revise\")\ntasks.remove(\"Read\")\nprint(tasks)",
+              "expectedOutput": "['Practice', 'Revise']",
+              "explanation": {
+                "en": "append() list-এর শেষে নতুন item যোগ করে। আর remove() যে value-টি বলি, সেটি list থেকে সরিয়ে দেয়।",
+                "bn": "append() list-এর শেষে নতুন item যোগ করে। আর remove() যে value-টি বলি, সেটি list থেকে সরিয়ে দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "ছোট্ট বাজারের List",
+                "bn": "ছোট্ট বাজারের List"
+              },
+              "code": "prices = [50, 80, 120, 30]\nprint(\"Items:\", len(prices))\nprint(\"Total:\", sum(prices))\nprint(\"Cheapest:\", min(prices))\nprint(\"Most expensive:\", max(prices))",
+              "expectedOutput": "Items: 4\nTotal: 280\nCheapest: 30\nMost expensive: 120",
+              "explanation": {
+                "en": "এবার list দিয়ে ছোট্ট বাজারের হিসাব করেছি। len() কয়টি item আছে, sum() সবগুলোর যোগফল, min() সবচেয়ে ছোট আর max() সবচেয়ে বড় মান বের করে।",
+                "bn": "এবার list দিয়ে ছোট্ট বাজারের হিসাব করেছি। len() কয়টি item আছে, sum() সবগুলোর যোগফল, min() সবচেয়ে ছোট আর max() সবচেয়ে বড় মান বের করে।"
+              }
+            }
           ]
         },
         {
@@ -2462,6 +2524,68 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি Tuple তৈরি",
+                "bn": "একটি Tuple তৈরি"
+              },
+              "code": "point = (10, 20)\nprint(point)",
+              "expectedOutput": "(10, 20)",
+              "explanation": {
+                "en": "Tuple-ও একসঙ্গে অনেকগুলো value রাখতে পারে। এটি সাধারণত parentheses () দিয়ে লেখা হয়।",
+                "bn": "Tuple-ও একসঙ্গে অনেকগুলো value রাখতে পারে। এটি সাধারণত parentheses () দিয়ে লেখা হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Tuple থেকে value পড়া",
+                "bn": "Tuple থেকে value পড়া"
+              },
+              "code": "days = (\"Sat\", \"Sun\", \"Mon\")\nprint(days[0])\nprint(days[2])",
+              "expectedOutput": "Sat\nMon",
+              "explanation": {
+                "en": "List-এর মতো Tuple-এও index দিয়ে item পড়া যায়। প্রথম item-এর index 0।",
+                "bn": "List-এর মতো Tuple-এও index দিয়ে item পড়া যায়। প্রথম item-এর index 0।"
+              }
+            },
+            {
+              "title": {
+                "en": "একটি item-এর Tuple",
+                "bn": "একটি item-এর Tuple"
+              },
+              "code": "single_value = (5,)\nprint(single_value)\nprint(type(single_value))",
+              "expectedOutput": "(5,)\n<class 'tuple'>",
+              "explanation": {
+                "en": "একটি মাত্র item থাকলে শেষে comma দিতে হয়। (5) লিখলে সেটি শুধু number, Tuple হবে না।",
+                "bn": "একটি মাত্র item থাকলে শেষে comma দিতে হয়। (5) লিখলে সেটি শুধু number, Tuple হবে না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Tuple unpacking",
+                "bn": "Tuple unpacking"
+              },
+              "code": "student = (\"Joy\", 21, \"Statistics\")\nname, age, subject = student\nprint(name)\nprint(age)\nprint(subject)",
+              "expectedOutput": "Joy\n21\nStatistics",
+              "explanation": {
+                "en": "একটি Tuple-এর value একসঙ্গে আলাদা variable-এ নেওয়াকে unpacking বলে। বাম পাশে variable-এর সংখ্যা আর Tuple-এর item-এর সংখ্যা মিলতে হবে।",
+                "bn": "একটি Tuple-এর value একসঙ্গে আলাদা variable-এ নেওয়াকে unpacking বলে। বাম পাশে variable-এর সংখ্যা আর Tuple-এর item-এর সংখ্যা মিলতে হবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুই variable-এর value অদলবদল",
+                "bn": "দুই variable-এর value অদলবদল"
+              },
+              "code": "first = \"Python\"\nsecond = \"Statistics\"\nfirst, second = second, first\nprint(first)\nprint(second)",
+              "expectedOutput": "Statistics\nPython",
+              "explanation": {
+                "en": "Python-এ Tuple unpacking ব্যবহার করে সহজেই দুই variable-এর value অদলবদল করা যায়। আলাদা temporary variable বানানোর দরকার পড়ে না।",
+                "bn": "Python-এ Tuple unpacking ব্যবহার করে সহজেই দুই variable-এর value অদলবদল করা যায়। আলাদা temporary variable বানানোর দরকার পড়ে না।"
+              }
             }
           ]
         },
@@ -2617,6 +2741,68 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি Set তৈরি",
+                "bn": "একটি Set তৈরি"
+              },
+              "code": "numbers = {1, 2, 3}\nprint(numbers)",
+              "expectedOutput": "{1, 2, 3}",
+              "explanation": {
+                "en": "Set-এ একাধিক value রাখা যায়। তবে এটি list-এর মতো index ধরে সাজানো থাকে না।",
+                "bn": "Set-এ একাধিক value রাখা যায়। তবে এটি list-এর মতো index ধরে সাজানো থাকে না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Duplicate নিজে থেকেই বাদ",
+                "bn": "Duplicate নিজে থেকেই বাদ"
+              },
+              "code": "scores = {80, 90, 80, 70, 90}\nprint(len(scores))\nprint(sorted(scores))",
+              "expectedOutput": "3\n[70, 80, 90]",
+              "explanation": {
+                "en": "একই value বারবার দিলেও Set সেটিকে একবারই রাখে। sorted() দিয়ে value-গুলো সাজিয়ে list আকারে দেখা যায়।",
+                "bn": "একই value বারবার দিলেও Set সেটিকে একবারই রাখে। sorted() দিয়ে value-গুলো সাজিয়ে list আকারে দেখা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Set-এ item যোগ ও বাদ",
+                "bn": "Set-এ item যোগ ও বাদ"
+              },
+              "code": "skills = {\"Python\", \"Excel\"}\nskills.add(\"SQL\")\nskills.discard(\"Excel\")\nprint(sorted(skills))",
+              "expectedOutput": "['Python', 'SQL']",
+              "explanation": {
+                "en": "add() দিয়ে নতুন value যোগ হয়। discard() value থাকলে বাদ দেয়, আর না থাকলেও error দেখায় না।",
+                "bn": "add() দিয়ে নতুন value যোগ হয়। discard() value থাকলে বাদ দেয়, আর না থাকলেও error দেখায় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুই Set-এর মিল ও অমিল",
+                "bn": "দুই Set-এর মিল ও অমিল"
+              },
+              "code": "a = {1, 2, 3}\nb = {3, 4, 5}\nprint(a | b)\nprint(a & b)",
+              "expectedOutput": "{1, 2, 3, 4, 5}\n{3}",
+              "explanation": {
+                "en": "| দিয়ে দুই Set-এর সব আলাদা value এক করা যায়, এটিই union। আর & দিয়ে দুই Set-এ যে value দুটোতেই আছে, সেটি পাওয়া যায়, এটিই intersection।",
+                "bn": "| দিয়ে দুই Set-এর সব আলাদা value এক করা যায়, এটিই union। আর & দিয়ে দুই Set-এ যে value দুটোতেই আছে, সেটি পাওয়া যায়, এটিই intersection।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুই ক্লাসের Common Student",
+                "bn": "দুই ক্লাসের Common Student"
+              },
+              "code": "morning = {\"Asha\", \"Rafi\", \"Nila\"}\nevening = {\"Rafi\", \"Nila\", \"Sami\"}\nprint(\"Both:\", sorted(morning & evening))\nprint(\"Only morning:\", sorted(morning - evening))",
+              "expectedOutput": "Both: ['Nila', 'Rafi']\nOnly morning: ['Asha']",
+              "explanation": {
+                "en": "এখানে দুই ক্লাসের শিক্ষার্থীদের Set বানিয়েছি। intersection দিয়ে দুই ক্লাসেই আছে এমন নাম পেয়েছি, আর minus দিয়ে শুধু morning ক্লাসে আছে এমন নাম বের করেছি।",
+                "bn": "এখানে দুই ক্লাসের শিক্ষার্থীদের Set বানিয়েছি। intersection দিয়ে দুই ক্লাসেই আছে এমন নাম পেয়েছি, আর minus দিয়ে শুধু morning ক্লাসে আছে এমন নাম বের করেছি।"
+              }
+            }
           ]
         },
         {
@@ -2770,6 +2956,68 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি Dictionary বানানো",
+                "bn": "একটি Dictionary বানানো"
+              },
+              "code": "student = {\"name\": \"Asha\", \"age\": 20}\nprint(student)",
+              "expectedOutput": "{'name': 'Asha', 'age': 20}",
+              "explanation": {
+                "en": "Dictionary-তে তথ্য key আর value জোড়ায় রাখা হয়। যেমন name হলো key, আর Asha হলো তার value।",
+                "bn": "Dictionary-তে তথ্য key আর value জোড়ায় রাখা হয়। যেমন name হলো key, আর Asha হলো তার value।"
+              }
+            },
+            {
+              "title": {
+                "en": "Key দিয়ে value নেওয়া",
+                "bn": "Key দিয়ে value নেওয়া"
+              },
+              "code": "book = {\"title\": \"Python Basics\", \"pages\": 180}\nprint(book[\"title\"])\nprint(book[\"pages\"])",
+              "expectedOutput": "Python Basics\n180",
+              "explanation": {
+                "en": "List-এ index ব্যবহার করেছিলাম, Dictionary-তে নির্দিষ্ট key লিখেই তার value পাওয়া যায়।",
+                "bn": "List-এ index ব্যবহার করেছিলাম, Dictionary-তে নির্দিষ্ট key লিখেই তার value পাওয়া যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "নতুন তথ্য যোগ ও Update",
+                "bn": "নতুন তথ্য যোগ ও Update"
+              },
+              "code": "profile = {\"name\": \"Joy\", \"city\": \"Dhaka\"}\nprofile[\"age\"] = 21\nprofile[\"city\"] = \"Narsingdi\"\nprint(profile)",
+              "expectedOutput": "{'name': 'Joy', 'city': 'Narsingdi', 'age': 21}",
+              "explanation": {
+                "en": "নতুন key লিখে value দিলে নতুন তথ্য যোগ হয়। আগে থেকে থাকা key-তে value দিলে পুরোনো তথ্য update হয়ে যায়।",
+                "bn": "নতুন key লিখে value দিলে নতুন তথ্য যোগ হয়। আগে থেকে থাকা key-তে value দিলে পুরোনো তথ্য update হয়ে যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "get দিয়ে নিরাপদে value খোঁজা",
+                "bn": "get দিয়ে নিরাপদে value খোঁজা"
+              },
+              "code": "student = {\"name\": \"Rafi\", \"department\": \"Statistics\"}\nprint(student.get(\"name\"))\nprint(student.get(\"cgpa\", \"Not added\"))",
+              "expectedOutput": "Rafi\nNot added",
+              "explanation": {
+                "en": "যে key নেই সেটি square bracket দিয়ে চাইলে error হতে পারে। get() ব্যবহার করলে key না থাকলে নিজের দেওয়া default value দেখানো যায়।",
+                "bn": "যে key নেই সেটি square bracket দিয়ে চাইলে error হতে পারে। get() ব্যবহার করলে key না থাকলে নিজের দেওয়া default value দেখানো যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "ছোট্ট Student Record",
+                "bn": "ছোট্ট Student Record"
+              },
+              "code": "student = {\"name\": \"Nila\", \"marks\": [80, 75, 90]}\ntotal = sum(student[\"marks\"])\naverage = total / len(student[\"marks\"])\nstudent[\"average\"] = round(average, 2)\nprint(\"Name:\", student[\"name\"])\nprint(\"Average:\", student[\"average\"])",
+              "expectedOutput": "Name: Nila\nAverage: 81.67",
+              "explanation": {
+                "en": "Dictionary-এর ভেতরে list-ও রাখা যায়। এখানে marks list থেকে মোট নম্বর ও গড় বের করে আবার Dictionary-তে average নামে রেখে দিয়েছি।",
+                "bn": "Dictionary-এর ভেতরে list-ও রাখা যায়। এখানে marks list থেকে মোট নম্বর ও গড় বের করে আবার Dictionary-তে average নামে রেখে দিয়েছি।"
+              }
             }
           ]
         },
@@ -2931,6 +3179,68 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি String দেখানো",
+                "bn": "একটি String দেখানো"
+              },
+              "code": "message = \"Hello Python\"\nprint(message)",
+              "expectedOutput": "Hello Python",
+              "explanation": {
+                "en": "String মানে text। Single quote বা double quote, দুইভাবেই text লেখা যায়।",
+                "bn": "String মানে text। Single quote বা double quote, দুইভাবেই text লেখা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Index দিয়ে অক্ষর পড়া",
+                "bn": "Index দিয়ে অক্ষর পড়া"
+              },
+              "code": "language = \"Python\"\nprint(language[0])\nprint(language[-1])",
+              "expectedOutput": "P\nn",
+              "explanation": {
+                "en": "Index 0 থেকে শুরু হয়। আর negative index ব্যবহার করলে শেষ দিক থেকে গোনা যায়, তাই -1 শেষ অক্ষরটি দেয়।",
+                "bn": "Index 0 থেকে শুরু হয়। আর negative index ব্যবহার করলে শেষ দিক থেকে গোনা যায়, তাই -1 শেষ অক্ষরটি দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Slicing দিয়ে অংশ নেওয়া",
+                "bn": "Slicing দিয়ে অংশ নেওয়া"
+              },
+              "code": "word = \"Programming\"\nprint(word[0:7])\nprint(word[7:])",
+              "expectedOutput": "Program\nming",
+              "explanation": {
+                "en": "Slicing দিয়ে String-এর নির্দিষ্ট অংশ নেওয়া যায়। প্রথম সংখ্যাটি কোথা থেকে শুরু হবে, আর শেষের সংখ্যাটি সেই অবস্থানের আগেই থামবে।",
+                "bn": "Slicing দিয়ে String-এর নির্দিষ্ট অংশ নেওয়া যায়। প্রথম সংখ্যাটি কোথা থেকে শুরু হবে, আর শেষের সংখ্যাটি সেই অবস্থানের আগেই থামবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "String পরিষ্কার ও বড় হাতের করা",
+                "bn": "String পরিষ্কার ও বড় হাতের করা"
+              },
+              "code": "name = \"  joy ahmed  \"\nclean_name = name.strip()\nprint(clean_name)\nprint(clean_name.upper())",
+              "expectedOutput": "joy ahmed\nJOY AHMED",
+              "explanation": {
+                "en": "strip() শুরু ও শেষের বাড়তি space সরায়। upper() সব অক্ষর বড় হাতের করে। এগুলো মূল String বদলায় না, নতুন String ফেরত দেয়।",
+                "bn": "strip() শুরু ও শেষের বাড়তি space সরায়। upper() সব অক্ষর বড় হাতের করে। এগুলো মূল String বদলায় না, নতুন String ফেরত দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "নাম থেকে পরিচিতি তৈরি",
+                "bn": "নাম থেকে পরিচিতি তৈরি"
+              },
+              "code": "full_name = \"  Joy Ahmed  \"\nclean_name = full_name.strip().title()\nparts = clean_name.split()\nprint(\"Name:\", clean_name)\nprint(\"First:\", parts[0])\nprint(\"Initial:\", parts[1][0])\nprint(\"Updated:\", clean_name.replace(\"Ahmed\", \"Rahman\"))",
+              "expectedOutput": "Name: Joy Ahmed\nFirst: Joy\nInitial: A\nUpdated: Joy Rahman",
+              "explanation": {
+                "en": "একসঙ্গে কয়েকটি String method ব্যবহার করেছি। strip() বাড়তি space সরায়, title() নামের প্রতিটি শব্দের প্রথম অক্ষর বড় করে, split() শব্দ আলাদা করে আর replace() নির্দিষ্ট text বদলায়।",
+                "bn": "একসঙ্গে কয়েকটি String method ব্যবহার করেছি। strip() বাড়তি space সরায়, title() নামের প্রতিটি শব্দের প্রথম অক্ষর বড় করে, split() শব্দ আলাদা করে আর replace() নির্দিষ্ট text বদলায়।"
+              }
             }
           ]
         }
