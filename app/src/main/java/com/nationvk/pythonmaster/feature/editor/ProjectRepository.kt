@@ -10,12 +10,78 @@ import kotlinx.coroutines.withContext
 
 data class LocalProject(val name: String)
 data class LocalProjectFile(val relativePath: String)
+data class ProjectBackup(val name: String, val files: Map<String, String>)
 
 @Singleton
 class ProjectRepository @Inject constructor(
     @ApplicationContext context: Context
 ) {
     private val root = File(context.filesDir, "python_projects").apply { mkdirs() }
+
+    suspend fun exportAllProjects(): List<ProjectBackup> = withContext(Dispatchers.IO) {
+        listProjects().map { project ->
+            val files = linkedMapOf<String, String>()
+            listFiles(project).forEach { file -> files[file.relativePath] = readFile(project, file.relativePath) }
+            ProjectBackup(project.name, files)
+        }
+    }
+
+    suspend fun replaceAllProjects(backups: List<ProjectBackup>) = withContext(Dispatchers.IO) {
+        require(backups.size <= 100) { "Backup contains too many projects." }
+        val names = backups.map { normalizeName(it.name) }
+        require(names.all { it.isNotBlank() } && names.distinct().size == names.size) {
+            "Backup contains invalid or duplicate project names."
+        }
+        require(backups.all { it.files.size in 1..200 && "main.py" in it.files }) {
+            "Every project must contain main.py and no more than 200 files."
+        }
+        var totalBytes = 0L
+        backups.forEach { project ->
+            project.files.forEach { (path, source) ->
+                validateBackupPath(path)
+                require(path.endsWith(".py", ignoreCase = true)) { "Only Python files are supported in project backups." }
+                val size = source.toByteArray(Charsets.UTF_8).size
+                require(size <= 512 * 1024) { "A project file exceeds the 512 KB limit." }
+                totalBytes += size
+                require(totalBytes <= 4L * 1024 * 1024) { "Project source exceeds the 4 MB backup limit." }
+            }
+        }
+
+        val parent = root.parentFile ?: error("Project storage is unavailable.")
+        val staging = File(parent, "python_projects_restore_${System.nanoTime()}")
+        val previous = File(parent, "python_projects_previous_${System.nanoTime()}")
+        check(staging.mkdirs()) { "Could not prepare project restore." }
+        try {
+            backups.forEach { project ->
+                val directory = File(staging, normalizeName(project.name))
+                check(directory.mkdirs()) { "Could not stage project." }
+                project.files.forEach { (relativePath, source) ->
+                    val target = File(directory, relativePath).canonicalFile
+                    require(target.toPath().startsWith(directory.canonicalFile.toPath())) { "Project path escapes its folder." }
+                    check(target.parentFile?.let { it.isDirectory || it.mkdirs() } == true)
+                    target.writeText(source)
+                }
+            }
+            check(root.renameTo(previous)) { "Could not preserve existing projects before restore." }
+            if (!staging.renameTo(root)) {
+                previous.renameTo(root)
+                error("Could not activate restored projects.")
+            }
+            previous.deleteRecursively()
+        } catch (error: Exception) {
+            if (!root.exists() && previous.exists()) previous.renameTo(root)
+            staging.deleteRecursively()
+            throw error
+        }
+    }
+
+    private fun validateBackupPath(path: String) {
+        val clean = path.trim().replace('\\\\', '/')
+        require(clean.isNotBlank() && clean == path && !clean.startsWith("/") &&
+            clean.split('/').none { it.isBlank() || it == "." || it == ".." }) {
+            "Backup contains an unsafe project file path."
+        }
+    }
 
     suspend fun listProjects(): List<LocalProject> = withContext(Dispatchers.IO) {
         root.listFiles()?.filter { it.isDirectory && File(it, "main.py").isFile }
