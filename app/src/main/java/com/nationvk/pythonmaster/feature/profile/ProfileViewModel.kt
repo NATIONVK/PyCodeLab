@@ -71,12 +71,12 @@ class ProfileViewModel @Inject constructor(
 
     fun exportBackup(uri: Uri) = runBackupOperation {
         val summary = backupRepository.exportTo(uri)
-        "Backup saved: ${summary.lessonCount} lessons, ${summary.quizAttemptCount} quiz attempts."
+        "Backup saved: ${summary.lessonCount} lessons, ${summary.quizAttemptCount} quiz attempts, ${summary.projectCount} projects."
     }
 
     fun restoreBackup(uri: Uri) = runBackupOperation {
         val summary = backupRepository.restoreFrom(uri)
-        "Restore complete: ${summary.lessonCount} lessons, ${summary.quizAttemptCount} quiz attempts. Reopen the app if a screen does not refresh."
+        "Restore complete: ${summary.lessonCount} lessons, ${summary.quizAttemptCount} quiz attempts, ${summary.projectCount} projects. Reopen the app if a screen does not refresh."
     }
 
     fun clearBackupMessage() { _backupMessage.value = null }
