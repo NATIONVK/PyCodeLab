@@ -155,7 +155,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         Card {
             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Backup & Restore", style = MaterialTheme.typography.titleLarge)
-                Text("তোমার profile, lesson progress, quiz history এবং app preferences একটি JSON backup file-এ সংরক্ষণ করতে পারবে।",
+                Text("তোমার profile, lesson progress, quiz history, Python projects ও app preferences একটি JSON backup file-এ সংরক্ষণ করতে পারবে।",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Button(
                     onClick = { createBackupLauncher.launch("python-master-backup.json") },
@@ -211,7 +211,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         AlertDialog(
             onDismissRequest = { showRestoreWarning = false },
             title = { Text("Restore backup?") },
-            text = { Text("বর্তমান lesson progress ও quiz history মুছে backup-এর data বসানো হবে। আগে বর্তমান data backup করে রেখেছ তো?") },
+            text = { Text("বর্তমান lesson progress, quiz history ও Python projects backup-এর data দিয়ে replace হবে। আগে বর্তমান data backup করে রেখেছ তো?") },
             confirmButton = {
                 TextButton(onClick = {
                     showRestoreWarning = false
