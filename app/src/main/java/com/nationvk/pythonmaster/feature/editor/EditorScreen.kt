@@ -242,7 +242,14 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             }
         }
 
-        BoxEditorArea(state.sourceCode, viewModel::updateCode, Modifier.weight(1f))
+        BoxEditorArea(
+            sourceCode = state.sourceCode,
+            onCodeChange = viewModel::updateCode,
+            modifier = Modifier.weight(1f),
+            debuggerLine = state.result?.trace?.getOrNull(traceIndex)?.line,
+            breakpoints = breakpoints,
+            onBreakpointToggle = { line -> breakpoints = if (line in breakpoints) breakpoints - line else breakpoints + line }
+        )
 
         Column(Modifier.fillMaxWidth().background(IdePanel)) {
             Surface(
@@ -371,9 +378,16 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
 }
 
 @Composable
-private fun BoxEditorArea(sourceCode: String, onCodeChange: (String) -> Unit, modifier: Modifier = Modifier) {
+private fun BoxEditorArea(
+    sourceCode: String,
+    onCodeChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    debuggerLine: Int? = null,
+    breakpoints: Set<Int> = emptySet(),
+    onBreakpointToggle: (Int) -> Unit = {}
+) {
     Surface(modifier = modifier.fillMaxWidth(), color = Color(0xFF171923)) {
-        EditorCodeEditor(sourceCode, onCodeChange, Modifier.fillMaxSize(), editorHeight = null)
+        EditorCodeEditor(sourceCode, onCodeChange, Modifier.fillMaxSize(), editorHeight = null, debuggerLine = debuggerLine, breakpoints = breakpoints, onBreakpointToggle = onBreakpointToggle)
     }
 }
 
