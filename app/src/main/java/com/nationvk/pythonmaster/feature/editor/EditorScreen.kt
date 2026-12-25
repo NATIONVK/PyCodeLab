@@ -329,14 +329,28 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                                         val next = (currentIndex + 1 until trace.size).firstOrNull { trace[it].function != function && trace[it].type in listOf("line", "return") }
                                         traceIndex = next ?: trace.lastIndex
                                     }, enabled = currentIndex < trace.lastIndex, compact = true)
-                                    IdeButton("Continue", {
-                                        val next = (currentIndex + 1 until trace.size).firstOrNull { trace[it].line in breakpoints }
-                                        traceIndex = next ?: trace.lastIndex
-                                    }, enabled = currentIndex < trace.lastIndex, compact = true)
+                                    IdeButton("Next BP", {
+                                        val next = (currentIndex + 1 until trace.size).firstOrNull {
+                                            trace[it].type == "line" && trace[it].line in breakpoints
+                                        }
+                                        if (next != null) traceIndex = next
+                                    }, enabled = breakpoints.isNotEmpty() && (currentIndex + 1 until trace.size).any {
+                                        trace[it].type == "line" && trace[it].line in breakpoints
+                                    }, compact = true)
+                                    IdeButton("Prev BP", {
+                                        val previous = (currentIndex - 1 downTo 0).firstOrNull {
+                                            trace[it].type == "line" && trace[it].line in breakpoints
+                                        }
+                                        if (previous != null) traceIndex = previous
+                                    }, enabled = breakpoints.isNotEmpty() && (0 until currentIndex).any {
+                                        trace[it].type == "line" && trace[it].line in breakpoints
+                                    }, compact = true)
                                 }
                                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    IdeButton("Reset", { traceIndex = 0 }, enabled = currentIndex > 0, compact = true)
                                     IdeButton("◀ Back", { traceIndex = (currentIndex - 1).coerceAtLeast(0) }, enabled = currentIndex > 0, compact = true)
                                     IdeButton("Next ▶", { traceIndex = (currentIndex + 1).coerceAtMost(trace.lastIndex) }, enabled = currentIndex < trace.lastIndex, compact = true)
+                                    IdeButton("Clear BP", { breakpoints = emptySet() }, enabled = breakpoints.isNotEmpty(), compact = true)
                                     currentEvent?.let { event ->
                                         IdeButton(if (event.line in breakpoints) "Remove BP" else "Set BP", {
                                             breakpoints = if (event.line in breakpoints) breakpoints - event.line else breakpoints + event.line
