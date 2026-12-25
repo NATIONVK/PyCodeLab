@@ -97,6 +97,10 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch { preferencesStore.setAvatarEmoji(emoji) }
     }
 
+    fun setAccentColor(color: String) {
+        viewModelScope.launch { preferencesStore.setAccentColor(color) }
+    }
+
     fun setDailyGoal(minutes: Int) {
         if (minutes !in setOf(15, 30, 45, 60)) return
         viewModelScope.launch {
