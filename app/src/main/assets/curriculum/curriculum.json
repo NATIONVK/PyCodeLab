@@ -4365,6 +4365,80 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "প্রথম Class তৈরি",
+                "bn": "প্রথম Class তৈরি"
+              },
+              "code": "class Student:\n    pass\n\nstudent = Student()\nprint(type(student).__name__)",
+              "expectedOutput": "Student",
+              "explanation": {
+                "en": "এখানে Student নামে একটা class বানিয়েছি। pass মানে আপাতত এর ভেতরে কিছু করছি না। পরে এই class থেকে student object তৈরি করেছি।",
+                "bn": "এখানে Student নামে একটা class বানিয়েছি। pass মানে আপাতত এর ভেতরে কিছু করছি না। পরে এই class থেকে student object তৈরি করেছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Object-এর নিজের তথ্য",
+                "bn": "Object-এর নিজের তথ্য"
+              },
+              "code": "class Student:\n    name = \"Asha\"\n\nstudent = Student()\nprint(student.name)",
+              "expectedOutput": "Asha",
+              "explanation": {
+                "en": "Class-এর ভেতরে name নামে তথ্য রেখেছি। Object দিয়ে student.name লিখে সেই তথ্য পড়তে পারি।",
+                "bn": "Class-এর ভেতরে name নামে তথ্য রেখেছি। Object দিয়ে student.name লিখে সেই তথ্য পড়তে পারি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Object-এর Method",
+                "bn": "Object-এর Method"
+              },
+              "code": "class Greeter:\n    def greet(self):\n        print(\"Hello!\")\n\nGreeter().greet()",
+              "expectedOutput": "Hello!",
+              "explanation": {
+                "en": "Class-এর ভেতরে greet() method আছে। Greeter() দিয়ে object বানিয়ে তার method চালিয়েছি।",
+                "bn": "Class-এর ভেতরে greet() method আছে। Greeter() দিয়ে object বানিয়ে তার method চালিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "একই Class থেকে একাধিক Object",
+                "bn": "একই Class থেকে একাধিক Object"
+              },
+              "code": "class Student:\n    def show(self):\n        print(\"I am a student\")\n\nfirst = Student()\nsecond = Student()\nfirst.show()\nsecond.show()",
+              "expectedOutput": "I am a student\nI am a student",
+              "explanation": {
+                "en": "একই class থেকে দুইটি আলাদা object বানানো যায়। দুটোরই একই method আছে, তাই দুটো থেকেই show() চালানো যাচ্ছে।",
+                "bn": "একই class থেকে দুইটি আলাদা object বানানো যায়। দুটোরই একই method আছে, তাই দুটো থেকেই show() চালানো যাচ্ছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Object-এর আলাদা Attribute",
+                "bn": "Object-এর আলাদা Attribute"
+              },
+              "code": "class Student:\n    pass\n\nfirst = Student()\nsecond = Student()\nfirst.name = \"Asha\"\nsecond.name = \"Rafi\"\nprint(first.name)\nprint(second.name)",
+              "expectedOutput": "Asha\nRafi",
+              "explanation": {
+                "en": "এখানে দুই object-এর name আলাদা। তাই একই class থেকে তৈরি হলেও প্রতিটি object নিজের তথ্য রাখতে পারে।",
+                "bn": "এখানে দুই object-এর name আলাদা। তাই একই class থেকে তৈরি হলেও প্রতিটি object নিজের তথ্য রাখতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Data ও কাজ একসঙ্গে",
+                "bn": "Data ও কাজ একসঙ্গে"
+              },
+              "code": "class Lamp:\n    def turn_on(self):\n        self.is_on = True\n        print(\"Lamp is on\")\n\nlamp = Lamp()\nlamp.turn_on()\nprint(lamp.is_on)",
+              "expectedOutput": "Lamp is on\nTrue",
+              "explanation": {
+                "en": "turn_on() method object-এর ভেতরে is_on নামে value তৈরি করছে। অর্থাৎ object নিজের অবস্থা মনে রাখতে পারছে।",
+                "bn": "turn_on() method object-এর ভেতরে is_on নামে value তৈরি করছে। অর্থাৎ object নিজের অবস্থা মনে রাখতে পারছে।"
+              }
+            }
           ]
         },
         {
@@ -4553,6 +4627,80 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Constructor দিয়ে নাম রাখা",
+                "bn": "Constructor দিয়ে নাম রাখা"
+              },
+              "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nperson = Person(\"Mina\")\nprint(person.name)",
+              "expectedOutput": "Mina",
+              "explanation": {
+                "en": "__init__ হলো object তৈরি হওয়ার সময় স্বয়ংক্রিয়ভাবে চলা বিশেষ method। এখানে name-টি object-এর মধ্যে রেখে দিয়েছি।",
+                "bn": "__init__ হলো object তৈরি হওয়ার সময় স্বয়ংক্রিয়ভাবে চলা বিশেষ method। এখানে name-টি object-এর মধ্যে রেখে দিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুইটি Attribute রাখা",
+                "bn": "দুইটি Attribute রাখা"
+              },
+              "code": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\nbook = Book(\"Python 101\", \"Rafi\")\nprint(book.title)\nprint(book.author)",
+              "expectedOutput": "Python 101\nRafi",
+              "explanation": {
+                "en": "Object বানানোর সময় title ও author পাঠিয়েছি। self দিয়ে দুটো তথ্যই object-এর নিজের মধ্যে জমা হয়েছে।",
+                "bn": "Object বানানোর সময় title ও author পাঠিয়েছি। self দিয়ে দুটো তথ্যই object-এর নিজের মধ্যে জমা হয়েছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "একই Class-এর আলাদা তথ্য",
+                "bn": "একই Class-এর আলাদা তথ্য"
+              },
+              "code": "class Player:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n\np1 = Player(\"Asha\", 10)\np2 = Player(\"Nabil\", 25)\nprint(p1.name, p1.score)\nprint(p2.name, p2.score)",
+              "expectedOutput": "Asha 10\nNabil 25",
+              "explanation": {
+                "en": "একই Player class থেকে দুইজন player তৈরি করেছি। প্রত্যেকের name ও score আলাদা করে সংরক্ষিত।",
+                "bn": "একই Player class থেকে দুইজন player তৈরি করেছি। প্রত্যেকের name ও score আলাদা করে সংরক্ষিত।"
+              }
+            },
+            {
+              "title": {
+                "en": "Constructor-এ Default Value",
+                "bn": "Constructor-এ Default Value"
+              },
+              "code": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\na = Account(\"Mina\")\nb = Account(\"Rafi\", 500)\nprint(a.balance)\nprint(b.balance)",
+              "expectedOutput": "0\n500",
+              "explanation": {
+                "en": "balance না দিলে 0 বসবে, আর চাইলে object তৈরির সময় নিজের মতো balance দেওয়া যাবে।",
+                "bn": "balance না দিলে 0 বসবে, আর চাইলে object তৈরির সময় নিজের মতো balance দেওয়া যাবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Object-এর Method দিয়ে তথ্য দেখানো",
+                "bn": "Object-এর Method দিয়ে তথ্য দেখানো"
+              },
+              "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def show(self):\n        print(f\"{self.name}: {self.price} taka\")\n\nitem = Product(\"Pen\", 15)\nitem.show()",
+              "expectedOutput": "Pen: 15 taka",
+              "explanation": {
+                "en": "এখানে object-এর তথ্য শুধু জমাই করিনি, show() method দিয়ে সেই তথ্য সুন্দর করে দেখিয়েছি। f-string দিয়ে name ও price বসানো হয়েছে।",
+                "bn": "এখানে object-এর তথ্য শুধু জমাই করিনি, show() method দিয়ে সেই তথ্য সুন্দর করে দেখিয়েছি। f-string দিয়ে name ও price বসানো হয়েছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Constructor-এ হিসাব করা",
+                "bn": "Constructor-এ হিসাব করা"
+              },
+              "code": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n        self.area = width * height\n\nbox = Rectangle(5, 3)\nprint(box.area)",
+              "expectedOutput": "15",
+              "explanation": {
+                "en": "Object তৈরি হওয়ার সময়ই width ও height দিয়ে area হিসাব করে রেখেছি। পরে box.area লিখলেই ফল পাওয়া যায়।",
+                "bn": "Object তৈরি হওয়ার সময়ই width ও height দিয়ে area হিসাব করে রেখেছি। পরে box.area লিখলেই ফল পাওয়া যায়।"
+              }
             }
           ]
         },
@@ -4764,6 +4912,80 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Instance Method",
+                "bn": "Instance Method"
+              },
+              "code": "class Dog:\n    def speak(self):\n        return \"Woof\"\n\ndog = Dog()\nprint(dog.speak())",
+              "expectedOutput": "Woof",
+              "explanation": {
+                "en": "Instance method object-এর ওপর কাজ করে। self দিয়ে method বুঝতে পারে কোন object থেকে তাকে ডাকা হয়েছে।",
+                "bn": "Instance method object-এর ওপর কাজ করে। self দিয়ে method বুঝতে পারে কোন object থেকে তাকে ডাকা হয়েছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Instance Attribute বদলানো",
+                "bn": "Instance Attribute বদলানো"
+              },
+              "code": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def increase(self):\n        self.value += 1\n\ncounter = Counter()\ncounter.increase()\ncounter.increase()\nprint(counter.value)",
+              "expectedOutput": "2",
+              "explanation": {
+                "en": "প্রতিবার increase() চালালে এই object-এর value এক করে বাড়ে। self.value মানে বর্তমান object-এর value।",
+                "bn": "প্রতিবার increase() চালালে এই object-এর value এক করে বাড়ে। self.value মানে বর্তমান object-এর value।"
+              }
+            },
+            {
+              "title": {
+                "en": "Class Attribute",
+                "bn": "Class Attribute"
+              },
+              "code": "class Employee:\n    company = \"ABC Ltd\"\n\n    def __init__(self, name):\n        self.name = name\n\na = Employee(\"Mina\")\nb = Employee(\"Rafi\")\nprint(a.company)\nprint(b.company)",
+              "expectedOutput": "ABC Ltd\nABC Ltd",
+              "explanation": {
+                "en": "company class-এর attribute, তাই সাধারণভাবে সব Employee object এটি ব্যবহার করতে পারে। name কিন্তু প্রত্যেক object-এর আলাদা।",
+                "bn": "company class-এর attribute, তাই সাধারণভাবে সব Employee object এটি ব্যবহার করতে পারে। name কিন্তু প্রত্যেক object-এর আলাদা।"
+              }
+            },
+            {
+              "title": {
+                "en": "Class Method দিয়ে Shared তথ্য",
+                "bn": "Class Method দিয়ে Shared তথ্য"
+              },
+              "code": "class Team:\n    members = 0\n\n    @classmethod\n    def add_member(cls):\n        cls.members += 1\n\nTeam.add_member()\nTeam.add_member()\nprint(Team.members)",
+              "expectedOutput": "2",
+              "explanation": {
+                "en": "@classmethod method-কে class-এর সঙ্গে যুক্ত করে। এখানে cls দিয়ে class-এর members value বাড়িয়েছি, কোনো নির্দিষ্ট object দিয়ে নয়।",
+                "bn": "@classmethod method-কে class-এর সঙ্গে যুক্ত করে। এখানে cls দিয়ে class-এর members value বাড়িয়েছি, কোনো নির্দিষ্ট object দিয়ে নয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Static Method",
+                "bn": "Static Method"
+              },
+              "code": "class Calculator:\n    @staticmethod\n    def add(a, b):\n        return a + b\n\nprint(Calculator.add(4, 6))",
+              "expectedOutput": "10",
+              "explanation": {
+                "en": "এই কাজের জন্য object বা class-এর আলাদা তথ্য দরকার নেই। তাই @staticmethod ব্যবহার করে সাধারণ হিসাবের method বানিয়েছি।",
+                "bn": "এই কাজের জন্য object বা class-এর আলাদা তথ্য দরকার নেই। তাই @staticmethod ব্যবহার করে সাধারণ হিসাবের method বানিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "তিন ধরনের Method একসঙ্গে",
+                "bn": "তিন ধরনের Method একসঙ্গে"
+              },
+              "code": "class Student:\n    school = \"Central School\"\n\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        return self.name\n\n    @classmethod\n    def school_name(cls):\n        return cls.school\n\n    @staticmethod\n    def pass_mark():\n        return 33\n\ns = Student(\"Asha\")\nprint(s.introduce())\nprint(Student.school_name())\nprint(Student.pass_mark())",
+              "expectedOutput": "Asha\nCentral School\n33",
+              "explanation": {
+                "en": "এখানে instance method নিজের object-এর name নেয়, class method class-এর school নেয়, আর static method কোনো object বা class data ছাড়াই pass mark জানায়।",
+                "bn": "এখানে instance method নিজের object-এর name নেয়, class method class-এর school নেয়, আর static method কোনো object বা class data ছাড়াই pass mark জানায়।"
+              }
+            }
           ]
         },
         {
@@ -4960,6 +5182,92 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Parent থেকে Child তৈরি",
+                "bn": "Parent থেকে Child তৈরি"
+              },
+              "code": "class Animal:\n    def eat(self):\n        print(\"Eating\")\n\nclass Dog(Animal):\n    pass\n\nDog().eat()",
+              "expectedOutput": "Eating",
+              "explanation": {
+                "en": "Dog class, Animal থেকে তৈরি হয়েছে। তাই Animal-এর eat() method Dog object-ও ব্যবহার করতে পারছে।",
+                "bn": "Dog class, Animal থেকে তৈরি হয়েছে। তাই Animal-এর eat() method Dog object-ও ব্যবহার করতে পারছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Child-এর নিজের Method",
+                "bn": "Child-এর নিজের Method"
+              },
+              "code": "class Animal:\n    def eat(self):\n        print(\"Eating\")\n\nclass Dog(Animal):\n    def bark(self):\n        print(\"Barking\")\n\ndog = Dog()\ndog.eat()\ndog.bark()",
+              "expectedOutput": "Eating\nBarking",
+              "explanation": {
+                "en": "Child class parent-এর method পায়, আবার নিজের নতুন method-ও যোগ করতে পারে।",
+                "bn": "Child class parent-এর method পায়, আবার নিজের নতুন method-ও যোগ করতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Method Overriding",
+                "bn": "Method Overriding"
+              },
+              "code": "class Animal:\n    def speak(self):\n        print(\"Some sound\")\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"Meow\")\n\nCat().speak()",
+              "expectedOutput": "Meow",
+              "explanation": {
+                "en": "Child class-এ parent-এর একই নামের method লিখলে child-এর method-টাই চলে। একে method overriding বলে।",
+                "bn": "Child class-এ parent-এর একই নামের method লিখলে child-এর method-টাই চলে। একে method overriding বলে।"
+              }
+            },
+            {
+              "title": {
+                "en": "super() দিয়ে Parent Method চালানো",
+                "bn": "super() দিয়ে Parent Method চালানো"
+              },
+              "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, roll):\n        super().__init__(name)\n        self.roll = roll\n\ns = Student(\"Asha\", 12)\nprint(s.name)\nprint(s.roll)",
+              "expectedOutput": "Asha\n12",
+              "explanation": {
+                "en": "super().__init__(name) দিয়ে parent class-এর constructor চালিয়েছি। ফলে name parent-এর মাধ্যমে আর roll child class-এ রাখা হয়েছে।",
+                "bn": "super().__init__(name) দিয়ে parent class-এর constructor চালিয়েছি। ফলে name parent-এর মাধ্যমে আর roll child class-এ রাখা হয়েছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "isinstance দিয়ে সম্পর্ক পরীক্ষা",
+                "bn": "isinstance দিয়ে সম্পর্ক পরীক্ষা"
+              },
+              "code": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\ndog = Dog()\nprint(isinstance(dog, Dog))\nprint(isinstance(dog, Animal))",
+              "expectedOutput": "True\nTrue",
+              "explanation": {
+                "en": "Dog object একই সঙ্গে Dog-এর instance এবং Animal-এর instance। কারণ Dog, Animal-কে inherit করেছে।",
+                "bn": "Dog object একই সঙ্গে Dog-এর instance এবং Animal-এর instance। কারণ Dog, Animal-কে inherit করেছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Multilevel Inheritance",
+                "bn": "Multilevel Inheritance"
+              },
+              "code": "class LivingThing:\n    def breathe(self):\n        print(\"Breathing\")\n\nclass Animal(LivingThing):\n    def move(self):\n        print(\"Moving\")\n\nclass Bird(Animal):\n    def fly(self):\n        print(\"Flying\")\n\nbird = Bird()\nbird.breathe()\nbird.move()\nbird.fly()",
+              "expectedOutput": "Breathing\nMoving\nFlying",
+              "explanation": {
+                "en": "এখানে Bird, Animal থেকে এবং Animal, LivingThing থেকে inherit করেছে। তাই Bird object তিন স্তরের method-ই ব্যবহার করতে পারে।",
+                "bn": "এখানে Bird, Animal থেকে এবং Animal, LivingThing থেকে inherit করেছে। তাই Bird object তিন স্তরের method-ই ব্যবহার করতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "একাধিক Parent থেকে Inheritance",
+                "bn": "একাধিক Parent থেকে Inheritance"
+              },
+              "code": "class Camera:\n    def take_photo(self):\n        print(\"Photo taken\")\n\nclass Phone:\n    def call(self):\n        print(\"Calling\")\n\nclass SmartPhone(Camera, Phone):\n    pass\n\nmobile = SmartPhone()\nmobile.take_photo()\nmobile.call()",
+              "expectedOutput": "Photo taken\nCalling",
+              "explanation": {
+                "en": "একটি class একাধিক parent class থেকে method পেতে পারে। SmartPhone এখানে Camera ও Phone দুই দিকের কাজই করছে।",
+                "bn": "একটি class একাধিক parent class থেকে method পেতে পারে। SmartPhone এখানে Camera ও Phone দুই দিকের কাজই করছে।"
+              }
+            }
           ]
         },
         {
@@ -5140,6 +5448,92 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Underscore দিয়ে Internal Attribute",
+                "bn": "Underscore দিয়ে Internal Attribute"
+              },
+              "code": "class Account:\n    def __init__(self, balance):\n        self._balance = balance\n\naccount = Account(500)\nprint(account._balance)",
+              "expectedOutput": "500",
+              "explanation": {
+                "en": "নামের শুরুতে single underscore দিলে বোঝায় এটি class-এর ভেতরের কাজে ব্যবহারের জন্য। Python তবু সরাসরি access আটকায় না।",
+                "bn": "নামের শুরুতে single underscore দিলে বোঝায় এটি class-এর ভেতরের কাজে ব্যবহারের জন্য। Python তবু সরাসরি access আটকায় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Getter Method দিয়ে Balance দেখা",
+                "bn": "Getter Method দিয়ে Balance দেখা"
+              },
+              "code": "class Account:\n    def __init__(self, balance):\n        self._balance = balance\n\n    def get_balance(self):\n        return self._balance\n\naccount = Account(750)\nprint(account.get_balance())",
+              "expectedOutput": "750",
+              "explanation": {
+                "en": "Balance সরাসরি না দেখিয়ে method দিয়ে দেখিয়েছি। এতে পরে নিয়ম যোগ বা পরিবর্তন করা সহজ হয়।",
+                "bn": "Balance সরাসরি না দেখিয়ে method দিয়ে দেখিয়েছি। এতে পরে নিয়ম যোগ বা পরিবর্তন করা সহজ হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Deposit ও Withdraw-এর নিয়ম",
+                "bn": "Deposit ও Withdraw-এর নিয়ম"
+              },
+              "code": "class Account:\n    def __init__(self, balance):\n        self._balance = balance\n\n    def deposit(self, amount):\n        if amount > 0:\n            self._balance += amount\n\n    def withdraw(self, amount):\n        if 0 < amount <= self._balance:\n            self._balance -= amount\n\n    def balance(self):\n        return self._balance\n\naccount = Account(1000)\naccount.deposit(300)\naccount.withdraw(200)\nprint(account.balance())",
+              "expectedOutput": "1100",
+              "explanation": {
+                "en": "টাকা যোগ বা তোলার নিয়ম method-এর মধ্যে রেখেছি। ফলে ভুল amount দিলে balance বদলাবে না।",
+                "bn": "টাকা যোগ বা তোলার নিয়ম method-এর মধ্যে রেখেছি। ফলে ভুল amount দিলে balance বদলাবে না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Property দিয়ে Attribute-এর মতো Access",
+                "bn": "Property দিয়ে Attribute-এর মতো Access"
+              },
+              "code": "class Temperature:\n    def __init__(self, celsius):\n        self._celsius = celsius\n\n    @property\n    def celsius(self):\n        return self._celsius\n\nt = Temperature(25)\nprint(t.celsius)",
+              "expectedOutput": "25",
+              "explanation": {
+                "en": "@property থাকায় celsius-কে method-এর মতো bracket দিয়ে নয়, attribute-এর মতো t.celsius লিখে পড়তে পারছি।",
+                "bn": "@property থাকায় celsius-কে method-এর মতো bracket দিয়ে নয়, attribute-এর মতো t.celsius লিখে পড়তে পারছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Polymorphism: একই Method, ভিন্ন কাজ",
+                "bn": "Polymorphism: একই Method, ভিন্ন কাজ"
+              },
+              "code": "class Dog:\n    def speak(self):\n        return \"Bark\"\n\nclass Cat:\n    def speak(self):\n        return \"Meow\"\n\nfor animal in [Dog(), Cat()]:\n    print(animal.speak())",
+              "expectedOutput": "Bark\nMeow",
+              "explanation": {
+                "en": "দুই class-এই speak() আছে, কিন্তু কাজ আলাদা। Loop-এ object বদলালেও একই method call করা যাচ্ছে।",
+                "bn": "দুই class-এই speak() আছে, কিন্তু কাজ আলাদা। Loop-এ object বদলালেও একই method call করা যাচ্ছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Duck Typing",
+                "bn": "Duck Typing"
+              },
+              "code": "class Printer:\n    def work(self):\n        print(\"Printing document\")\n\nclass Scanner:\n    def work(self):\n        print(\"Scanning document\")\n\ndef start_device(device):\n    device.work()\n\nstart_device(Printer())\nstart_device(Scanner())",
+              "expectedOutput": "Printing document\nScanning document",
+              "explanation": {
+                "en": "Function-টি object কোন class-এর তা জানতে চায় না। শুধু work() method থাকলেই চলে। Python-এ এই নমনীয় ধরনকে duck typing বলে।",
+                "bn": "Function-টি object কোন class-এর তা জানতে চায় না। শুধু work() method থাকলেই চলে। Python-এ এই নমনীয় ধরনকে duck typing বলে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Abstract Base Class",
+                "bn": "Abstract Base Class"
+              },
+              "code": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\nprint(Square(4).area())",
+              "expectedOutput": "16",
+              "explanation": {
+                "en": "ABC দিয়ে এমন base class বানিয়েছি যেখানে area() থাকা বাধ্যতামূলক। Square নিজের মতো করে area() লিখেছে। Abstract class-এর অসম্পূর্ণ object সরাসরি তৈরি করা যায় না।",
+                "bn": "ABC দিয়ে এমন base class বানিয়েছি যেখানে area() থাকা বাধ্যতামূলক। Square নিজের মতো করে area() লিখেছে। Abstract class-এর অসম্পূর্ণ object সরাসরি তৈরি করা যায় না।"
+              }
             }
           ]
         }
