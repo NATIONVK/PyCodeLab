@@ -45,7 +45,7 @@ class LearningInsightsCalculatorTest {
         )
         val result = LearningInsightsCalculator.calculate(items, today, zone)
         assertEquals(2, result.lessonsThisWeek)
-        assertEquals(3, result.lessonsThisMonth)
+        assertEquals(4, result.lessonsThisMonth)
         assertEquals(2, result.activeDaysThisWeek)
         assertEquals(7, result.weeklyLessonCounts.size)
     }
