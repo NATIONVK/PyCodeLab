@@ -61,9 +61,9 @@ for (const level of curriculum.levels ?? []) {
       errors.push(`${label}: key points must be bilingual`);
     }
 
-    if (level.number >= 1 && level.number <= 8) {
-      if (!Array.isArray(lesson.codeExamples) || lesson.codeExamples.length < 5 || lesson.codeExamples.length > 10) {
-        errors.push(`${label}: Level ${level.number} lesson must contain between 5 and 10 progressive code examples`);
+    if (level.number >= 1 && level.number <= 9) {
+      if (!Array.isArray(lesson.codeExamples) || lesson.codeExamples.length < 5) {
+        errors.push(`${label}: Level ${level.number} lesson must contain at least 5 progressive code examples`);
       } else if (lesson.codeExamples.some(sample =>
         !sample?.title?.en?.trim() || !sample?.title?.bn?.trim() ||
         !sample?.code?.trim() || !sample?.expectedOutput?.trim() ||
