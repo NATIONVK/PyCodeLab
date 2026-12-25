@@ -9,6 +9,8 @@ import com.nationvk.pythonmaster.data.local.QuizAttemptEntity
 import com.nationvk.pythonmaster.data.local.UserProfileEntity
 import com.nationvk.pythonmaster.data.preferences.AppPreferences
 import com.nationvk.pythonmaster.data.preferences.PreferencesStore
+import com.nationvk.pythonmaster.feature.editor.ProjectBackup
+import com.nationvk.pythonmaster.feature.editor.ProjectRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.ByteArrayOutputStream
 import java.nio.charset.StandardCharsets
@@ -28,7 +30,8 @@ data class BackupSummary(
 class BackupRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val database: PythonMasterDatabase,
-    private val preferencesStore: PreferencesStore
+    private val preferencesStore: PreferencesStore,
+    private val projectRepository: ProjectRepository
 ) {
     companion object {
         private const val FORMAT = "python-master-backup"
@@ -43,6 +46,7 @@ class BackupRepository @Inject constructor(
         val lessons = database.lessonProgressDao().getAllForBackup()
         val quizzes = database.quizAttemptDao().getAllForBackup()
         val preferences = preferencesStore.preferences.first()
+        val projects = projectRepository.exportAllProjects()
 
         val root = JSONObject()
             .put("format", FORMAT)
@@ -51,6 +55,7 @@ class BackupRepository @Inject constructor(
             .put("profile", profile?.let(::profileToJson) ?: JSONObject.NULL)
             .put("lessonProgress", JSONArray().apply { lessons.forEach { put(lessonToJson(it)) } })
             .put("quizAttempts", JSONArray().apply { quizzes.forEach { put(quizToJson(it)) } })
+            .put("projects", JSONArray().apply { projects.forEach { put(projectToJson(it)) } })
             .put("preferences", preferencesToJson(preferences))
 
         val bytes = root.toString(2).toByteArray(StandardCharsets.UTF_8)
@@ -83,8 +88,10 @@ class BackupRepository @Inject constructor(
 
         val lessonArray = root.getJSONArray("lessonProgress")
         val quizArray = root.getJSONArray("quizAttempts")
+        val projectArray = root.getJSONArray("projects")
         require(lessonArray.length() <= MAX_LESSONS) { "Backup contains too many lesson records." }
         require(quizArray.length() <= MAX_QUIZ_ATTEMPTS) { "Backup contains too many quiz records." }
+        require(projectArray.length() <= 100) { "Backup contains too many projects." }
 
         val lessons = (0 until lessonArray.length()).map { index ->
             val item = lessonArray.getJSONObject(index)
@@ -109,6 +116,18 @@ class BackupRepository @Inject constructor(
             QuizAttemptEntity(id, lessonId, selected, correct, item.getBoolean("isCorrect"), timestamp)
         }
 
+        val projects = (0 until projectArray.length()).map { index ->
+            val item = projectArray.getJSONObject(index)
+            val filesObject = item.getJSONObject("files")
+            val files = linkedMapOf<String, String>()
+            val keys = filesObject.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                files[key] = filesObject.getString(key)
+            }
+            ProjectBackup(item.getString("name"), files)
+        }
+
         val profileObject = root.optJSONObject("profile")
             ?: error("Backup is missing its learner profile.")
         val profile = profileFromJson(profileObject)
@@ -122,6 +141,7 @@ class BackupRepository @Inject constructor(
             if (quizzes.isNotEmpty()) database.quizAttemptDao().insertAllForRestore(quizzes)
             if (profile != null) database.userProfileDao().upsert(profile)
         }
+        projectRepository.replaceAllProjects(projects)
         preferencesStore.restorePreferences(preferences)
         return BackupSummary(lessons.size, quizzes.size, profile != null)
     }
@@ -155,6 +175,10 @@ class BackupRepository @Inject constructor(
         .put("id", value.id).put("lessonId", value.lessonId)
         .put("selectedIndex", value.selectedIndex).put("correctIndex", value.correctIndex)
         .put("isCorrect", value.isCorrect).put("attemptedAtEpochMillis", value.attemptedAtEpochMillis)
+
+    private fun projectToJson(value: ProjectBackup) = JSONObject().put("name", value.name).put(
+        "files", JSONObject().apply { value.files.forEach { (path, source) -> put(path, source) } }
+    )
 
     private fun preferencesToJson(value: AppPreferences) = JSONObject()
         .put("language", value.language).put("theme", value.theme)
