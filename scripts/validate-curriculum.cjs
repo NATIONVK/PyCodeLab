@@ -61,7 +61,7 @@ for (const level of curriculum.levels ?? []) {
       errors.push(`${label}: key points must be bilingual`);
     }
 
-    if (level.number >= 1 && level.number <= 7) {
+    if (level.number >= 1 && level.number <= 8) {
       if (!Array.isArray(lesson.codeExamples) || lesson.codeExamples.length < 5 || lesson.codeExamples.length > 10) {
         errors.push(`${label}: Level ${level.number} lesson must contain between 5 and 10 progressive code examples`);
       } else if (lesson.codeExamples.some(sample =>
@@ -79,6 +79,15 @@ for (const level of curriculum.levels ?? []) {
     if (lesson.lineByLine && lesson.lineByLine.some(line => typeof line?.code !== "string" || !line?.explanation?.en?.trim() || !line?.explanation?.bn?.trim())) {
       errors.push(`${label}: invalid line-by-line explanation`);
     }
+    if (level.number === 8) {
+      if (!Array.isArray(lesson.requiredConcepts) || lesson.requiredConcepts.length < 5 || lesson.requiredConcepts.some(item => !item?.en?.trim() || !item?.bn?.trim())) {
+        errors.push(`${label}: Level 8 project needs at least five bilingual required concepts`);
+      }
+      if (!Array.isArray(lesson.developmentSteps) || lesson.developmentSteps.length < 5 || lesson.developmentSteps.some(step => !step?.en?.trim() || !step?.bn?.trim())) {
+        errors.push(`${label}: Level 8 project needs at least five bilingual development steps`);
+      }
+    }
+
     if (level.number >= 9) {
       if (!Array.isArray(lesson.requiredConcepts) || lesson.requiredConcepts.length === 0) {
         errors.push(`${label}: missing required Python concepts`);
