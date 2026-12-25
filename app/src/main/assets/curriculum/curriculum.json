@@ -11468,6 +11468,68 @@
               "en": "Plan edge-case tests",
               "bn": "Plan edge-case tests"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "সমস্যা পরিষ্কার করে লেখা",
+                "bn": "সমস্যা পরিষ্কার করে লেখা"
+              },
+              "code": "problem = \"শিক্ষার্থীর নম্বর থেকে grade বের করা\"\ninputs = [\"score\"]\noutputs = [\"grade\"]\nprint(problem, inputs, outputs)",
+              "expectedOutput": "শিক্ষার্থীর নম্বর থেকে grade বের করা ['score'] ['grade']",
+              "explanation": {
+                "en": "Code শুরু করার আগে ঠিক করি program কী সমস্যার সমাধান করবে, কী input পাবে আর কী output দেবে। এতে মাঝপথে লক্ষ্য হারিয়ে যায় না।",
+                "bn": "Code শুরু করার আগে ঠিক করি program কী সমস্যার সমাধান করবে, কী input পাবে আর কী output দেবে। এতে মাঝপথে লক্ষ্য হারিয়ে যায় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Requirement list",
+                "bn": "Requirement list"
+              },
+              "code": "requirements = [\"নম্বর ০-১০০ হবে\", \"সঠিক grade দেখাবে\", \"ভুল input সামলাবে\"]\nfor item in requirements:\n    print(\"-\", item)",
+              "expectedOutput": "- নম্বর ০-১০০ হবে\n- সঠিক grade দেখাবে\n- ভুল input সামলাবে",
+              "explanation": {
+                "en": "Requirement মানে program-এর কাছে আমাদের প্রত্যাশা। আগে লিখে নিলে কোন কাজগুলো বাদ পড়েছে তা বোঝা সহজ হয়।",
+                "bn": "Requirement মানে program-এর কাছে আমাদের প্রত্যাশা। আগে লিখে নিলে কোন কাজগুলো বাদ পড়েছে তা বোঝা সহজ হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Acceptance criteria",
+                "bn": "Acceptance criteria"
+              },
+              "code": "def grade(score):\n    if not 0 <= score <= 100:\n        raise ValueError(\"Invalid score\")\n    if score >= 80:\n        return \"A+\"\n    return \"Needs grading rules\"\n\nassert grade(85) == \"A+\"\nprint(\"Basic check passed\")",
+              "expectedOutput": "Basic check passed",
+              "explanation": {
+                "en": "Acceptance criteria হলো এমন শর্ত, যেটা পূরণ হলে আমরা বলব কাজটি ঠিক হয়েছে। assert দিয়ে একটি শর্ত পরীক্ষা করছি।",
+                "bn": "Acceptance criteria হলো এমন শর্ত, যেটা পূরণ হলে আমরা বলব কাজটি ঠিক হয়েছে। assert দিয়ে একটি শর্ত পরীক্ষা করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "সমস্যাকে ছোট কাজে ভাগ",
+                "bn": "সমস্যাকে ছোট কাজে ভাগ"
+              },
+              "code": "def validate_score(score):\n    return 0 <= score <= 100\n\ndef get_grade(score):\n    if score >= 80:\n        return \"A+\"\n    return \"Other grade\"\n\nprint(validate_score(75), get_grade(85))",
+              "expectedOutput": "True A+",
+              "explanation": {
+                "en": "বড় কাজ একবারে না করে ছোট function-এ ভাগ করছি। একটি function input যাচাই করে, অন্যটি grade নির্ধারণ করে।",
+                "bn": "বড় কাজ একবারে না করে ছোট function-এ ভাগ করছি। একটি function input যাচাই করে, অন্যটি grade নির্ধারণ করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Design থেকে runnable flow",
+                "bn": "Design থেকে runnable flow"
+              },
+              "code": "def process_score(score):\n    if not isinstance(score, (int, float)):\n        return \"নম্বর সংখ্যা হতে হবে\"\n    if not 0 <= score <= 100:\n        return \"নম্বর ০-১০০-এর মধ্যে হতে হবে\"\n    if score >= 80:\n        return \"A+\"\n    if score >= 70:\n        return \"A\"\n    return \"আরও grade rule যোগ করো\"\n\nprint(process_score(76))",
+              "expectedOutput": "A",
+              "explanation": {
+                "en": "এখানে input check, range check এবং grade নির্ধারণ আলাদা ধাপে আছে। বাস্তব project-এ বাকি grade rule-গুলোও requirement অনুযায়ী সম্পূর্ণ করতে হবে।",
+                "bn": "এখানে input check, range check এবং grade নির্ধারণ আলাদা ধাপে আছে। বাস্তব project-এ বাকি grade rule-গুলোও requirement অনুযায়ী সম্পূর্ণ করতে হবে।"
+              }
+            }
           ]
         },
         {
@@ -11609,6 +11671,68 @@
             {
               "en": "Run regression and edge-case tests",
               "bn": "Run regression and edge-case tests"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Traceback পড়া",
+                "bn": "Traceback পড়া"
+              },
+              "code": "try:\n    number = int(\"hello\")\nexcept ValueError as error:\n    print(type(error).__name__)\n    print(\"ভুল input দেওয়া হয়েছে\")",
+              "expectedOutput": "ValueError\nভুল input দেওয়া হয়েছে",
+              "explanation": {
+                "en": "Error হলে traceback-এর শেষের অংশে error-এর ধরন ও কারণ থাকে। এখানে exception ধরে তার নাম দেখাচ্ছি, যাতে error বুঝতে সুবিধা হয়।",
+                "bn": "Error হলে traceback-এর শেষের অংশে error-এর ধরন ও কারণ থাকে। এখানে exception ধরে তার নাম দেখাচ্ছি, যাতে error বুঝতে সুবিধা হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "assert দিয়ে পরীক্ষা",
+                "bn": "assert দিয়ে পরীক্ষা"
+              },
+              "code": "def add(a, b):\n    return a + b\n\nassert add(2, 3) == 5\nassert add(-1, 1) == 0\nprint(\"সব assertion passed\")",
+              "expectedOutput": "সব assertion passed",
+              "explanation": {
+                "en": "assert দিয়ে প্রত্যাশিত ফলের সঙ্গে আসল ফল মিলিয়ে দেখি। কোনো শর্ত ভুল হলে Python AssertionError দেখাবে।",
+                "bn": "assert দিয়ে প্রত্যাশিত ফলের সঙ্গে আসল ফল মিলিয়ে দেখি। কোনো শর্ত ভুল হলে Python AssertionError দেখাবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Boundary test",
+                "bn": "Boundary test"
+              },
+              "code": "def is_adult(age):\n    return age >= 18\n\nfor age in [17, 18, 19]:\n    print(age, is_adult(age))",
+              "expectedOutput": "17 False\n18 True\n19 True",
+              "explanation": {
+                "en": "শুধু সাধারণ input নয়, সীমার কাছাকাছি মানও পরীক্ষা করা দরকার। ১৭, ১৮ ও ১৯ দিয়ে boundary আচরণ দেখছি।",
+                "bn": "শুধু সাধারণ input নয়, সীমার কাছাকাছি মানও পরীক্ষা করা দরকার। ১৭, ১৮ ও ১৯ দিয়ে boundary আচরণ দেখছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "একাধিক test case",
+                "bn": "একাধিক test case"
+              },
+              "code": "def divide(a, b):\n    if b == 0:\n        raise ZeroDivisionError(\"ভাগের সংখ্যা শূন্য হতে পারবে না\")\n    return a / b\n\ncases = [(8, 2), (9, 3)]\nfor a, b in cases:\n    print(divide(a, b))",
+              "expectedOutput": "4.0\n3.0",
+              "explanation": {
+                "en": "একই function-কে একাধিক input দিয়ে পরীক্ষা করছি। এতে একটি উদাহরণে ঠিক হলেও অন্য input-এ ভুল হচ্ছে কি না বোঝা যায়।",
+                "bn": "একই function-কে একাধিক input দিয়ে পরীক্ষা করছি। এতে একটি উদাহরণে ঠিক হলেও অন্য input-এ ভুল হচ্ছে কি না বোঝা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Test failure বুঝে ঠিক করা",
+                "bn": "Test failure বুঝে ঠিক করা"
+              },
+              "code": "def total_price(price, quantity):\n    return price * quantity\n\nassert total_price(10, 3) == 30\nassert total_price(0, 5) == 0\nprint(\"Tests passed\")",
+              "expectedOutput": "Tests passed",
+              "explanation": {
+                "en": "Test fail করলে অন্ধভাবে code বদলাব না। কোন input-এ কী output আশা করেছিলাম, আর কী পেয়েছি, সেটি মিলিয়ে কারণ বের করব।",
+                "bn": "Test fail করলে অন্ধভাবে code বদলাব না। কোন input-এ কী output আশা করেছিলাম, আর কী পেয়েছি, সেটি মিলিয়ে কারণ বের করব।"
+              }
             }
           ]
         },
@@ -11752,6 +11876,68 @@
               "en": "Test each module independently",
               "bn": "Test each module independently"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Function আলাদা করা",
+                "bn": "Function আলাদা করা"
+              },
+              "code": "def calculate_total(prices):\n    return sum(prices)\n\nprint(calculate_total([10, 20, 30]))",
+              "expectedOutput": "60",
+              "explanation": {
+                "en": "একটি নির্দিষ্ট কাজের জন্য আলাদা function রাখলে code পড়া ও পরীক্ষা করা সহজ হয়।",
+                "bn": "একটি নির্দিষ্ট কাজের জন্য আলাদা function রাখলে code পড়া ও পরীক্ষা করা সহজ হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Module-এ function রাখা",
+                "bn": "Module-এ function রাখা"
+              },
+              "code": "# calculator.py\ndef add(a, b):\n    return a + b\n\n# main.py\n# from calculator import add\n# print(add(2, 3))\nprint(\"একটি function module-এ রাখা হয়েছে\")",
+              "expectedOutput": "একটি function module-এ রাখা হয়েছে",
+              "explanation": {
+                "en": "একটি file-এ reusable function রাখলে অন্য file থেকেও import করা যায়। এখানে দুই file-এর উদাহরণ comment-এ দেখানো, যাতে এক ফাইলে চালালেও error না হয়।",
+                "bn": "একটি file-এ reusable function রাখলে অন্য file থেকেও import করা যায়। এখানে দুই file-এর উদাহরণ comment-এ দেখানো, যাতে এক ফাইলে চালালেও error না হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Import alias",
+                "bn": "Import alias"
+              },
+              "code": "import math as m\nprint(m.sqrt(81))",
+              "expectedOutput": "9.0",
+              "explanation": {
+                "en": "বড় module name ছোট করে ব্যবহার করতে alias দেওয়া যায়। এখানে math-কে m নামে ব্যবহার করছি।",
+                "bn": "বড় module name ছোট করে ব্যবহার করতে alias দেওয়া যায়। এখানে math-কে m নামে ব্যবহার করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Package structure বোঝা",
+                "bn": "Package structure বোঝা"
+              },
+              "code": "package_files = [\"shop/__init__.py\", \"shop/products.py\", \"shop/orders.py\", \"main.py\"]\nfor path in package_files:\n    print(path)",
+              "expectedOutput": "shop/__init__.py\nshop/products.py\nshop/orders.py\nmain.py",
+              "explanation": {
+                "en": "একটি package-এ সম্পর্কিত module-গুলো এক জায়গায় থাকে। __init__.py package structure বোঝাতে ব্যবহৃত হয়।",
+                "bn": "একটি package-এ সম্পর্কিত module-গুলো এক জায়গায় থাকে। __init__.py package structure বোঝাতে ব্যবহৃত হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Reusable module design",
+                "bn": "Reusable module design"
+              },
+              "code": "def calculate_discount(price, percent):\n    if price < 0 or not 0 <= percent <= 100:\n        raise ValueError(\"দাম বা discount সঠিক নয়\")\n    return price * (1 - percent / 100)\n\nprint(calculate_discount(1000, 15))",
+              "expectedOutput": "850.0",
+              "explanation": {
+                "en": "Function-কে এমনভাবে বানাচ্ছি যেন অন্য project-ও ব্যবহার করতে পারে। Input validation function-এর ভেতরে থাকায় ভুল data শুরুতেই ধরা পড়ে।",
+                "bn": "Function-কে এমনভাবে বানাচ্ছি যেন অন্য project-ও ব্যবহার করতে পারে। Input validation function-এর ভেতরে থাকায় ভুল data শুরুতেই ধরা পড়ে।"
+              }
+            }
           ]
         },
         {
@@ -11893,6 +12079,68 @@
             {
               "en": "Handle missing or malformed files",
               "bn": "Handle missing or malformed files"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "JSON data তৈরি",
+                "bn": "JSON data তৈরি"
+              },
+              "code": "import json\nstudent = {\"name\": \"Asha\", \"score\": 88}\ntext = json.dumps(student)\nprint(text)",
+              "expectedOutput": "{\"name\": \"Asha\", \"score\": 88}",
+              "explanation": {
+                "en": "Python dictionary-কে JSON text-এ রূপান্তর করছি। JSON দিয়ে data file-এ রেখে পরে আবার পড়া যায়।",
+                "bn": "Python dictionary-কে JSON text-এ রূপান্তর করছি। JSON দিয়ে data file-এ রেখে পরে আবার পড়া যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "JSON parse করা",
+                "bn": "JSON parse করা"
+              },
+              "code": "import json\nraw = '{\"name\": \"Rafi\", \"score\": 76}'\ndata = json.loads(raw)\nprint(data[\"name\"], data[\"score\"])",
+              "expectedOutput": "Rafi 76",
+              "explanation": {
+                "en": "JSON text থেকে Python dictionary তৈরি করতে loads() ব্যবহার হয়। এরপর সাধারণ dictionary-এর মতো data পড়তে পারি।",
+                "bn": "JSON text থেকে Python dictionary তৈরি করতে loads() ব্যবহার হয়। এরপর সাধারণ dictionary-এর মতো data পড়তে পারি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Pathlib দিয়ে path",
+                "bn": "Pathlib দিয়ে path"
+              },
+              "code": "from pathlib import Path\nfolder = Path(\"data\")\nfile_path = folder / \"students.json\"\nprint(file_path.name, file_path.suffix)",
+              "expectedOutput": "students.json .json",
+              "explanation": {
+                "en": "Pathlib দিয়ে file path তৈরি করলে operating system অনুযায়ী path separator নিজে সামলানো হয়।",
+                "bn": "Pathlib দিয়ে file path তৈরি করলে operating system অনুযায়ী path separator নিজে সামলানো হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Safe validation",
+                "bn": "Safe validation"
+              },
+              "code": "def validate_student(data):\n    if not isinstance(data, dict):\n        raise TypeError(\"Student data dictionary হতে হবে\")\n    if not data.get(\"name\"):\n        raise ValueError(\"নাম দেওয়া হয়নি\")\n    return True\n\nprint(validate_student({\"name\": \"Asha\"}))",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "File থেকে পাওয়া data-ও যাচাই করতে হয়। এখানে data dictionary কি না এবং নাম আছে কি না পরীক্ষা করছি।",
+                "bn": "File থেকে পাওয়া data-ও যাচাই করতে হয়। এখানে data dictionary কি না এবং নাম আছে কি না পরীক্ষা করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Persistence flow demonstration",
+                "bn": "Persistence flow demonstration"
+              },
+              "code": "import json\nfrom pathlib import Path\npath = Path(\"student_demo.json\")\ndata = {\"name\": \"Mina\", \"score\": 91}\npath.write_text(json.dumps(data), encoding=\"utf-8\")\nloaded = json.loads(path.read_text(encoding=\"utf-8\"))\nprint(loaded[\"name\"], loaded[\"score\"])\npath.unlink()",
+              "expectedOutput": "Mina 91",
+              "explanation": {
+                "en": "এখানে JSON file-এ data লিখে আবার পড়ছি। শেষে demo file মুছে দিচ্ছি, যাতে practice folder অপ্রয়োজনীয় file-এ ভরে না যায়।",
+                "bn": "এখানে JSON file-এ data লিখে আবার পড়ছি। শেষে demo file মুছে দিচ্ছি, যাতে practice folder অপ্রয়োজনীয় file-এ ভরে না যায়।"
+              }
             }
           ]
         },
@@ -12036,6 +12284,68 @@
             {
               "en": "Document usage and limitations",
               "bn": "Document usage and limitations"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Final project scope",
+                "bn": "Final project scope"
+              },
+              "code": "features = [\"Record যোগ\", \"Record search\", \"Data save\", \"Data load\", \"Report\"]\nfor feature in features:\n    print(\"[ ]\", feature)",
+              "expectedOutput": "[ ] Record যোগ\n[ ] Record search\n[ ] Data save\n[ ] Data load\n[ ] Report",
+              "explanation": {
+                "en": "Final project শুরু করার আগে কী কী feature থাকবে তা ঠিক করি। ছোট scope দিয়ে শুরু করে পরে বাড়ানো ভালো।",
+                "bn": "Final project শুরু করার আগে কী কী feature থাকবে তা ঠিক করি। ছোট scope দিয়ে শুরু করে পরে বাড়ানো ভালো।"
+              }
+            },
+            {
+              "title": {
+                "en": "Data model তৈরি",
+                "bn": "Data model তৈরি"
+              },
+              "code": "def make_student(student_id, name, score):\n    return {\"id\": student_id, \"name\": name, \"score\": score}\n\nprint(make_student(\"S01\", \"Asha\", 88))",
+              "expectedOutput": "{'id': 'S01', 'name': 'Asha', 'score': 88}",
+              "explanation": {
+                "en": "প্রতিটি student-এর তথ্য একই কাঠামোয় রাখছি। এতে record যোগ, খোঁজা ও save করা সহজ হবে।",
+                "bn": "প্রতিটি student-এর তথ্য একই কাঠামোয় রাখছি। এতে record যোগ, খোঁজা ও save করা সহজ হবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "CRUD function",
+                "bn": "CRUD function"
+              },
+              "code": "students = {}\ndef add_student(record):\n    if record[\"id\"] in students:\n        raise ValueError(\"ID আগে থেকেই আছে\")\n    students[record[\"id\"]] = record\n\ndef find_student(student_id):\n    return students.get(student_id)\n\nadd_student({\"id\": \"S01\", \"name\": \"Asha\"})\nprint(find_student(\"S01\"))",
+              "expectedOutput": "{'id': 'S01', 'name': 'Asha'}",
+              "explanation": {
+                "en": "এখানে record যোগ এবং খোঁজার কাজ আলাদা function-এ রেখেছি। ID duplicate হলে নতুন record গ্রহণ করছি না।",
+                "bn": "এখানে record যোগ এবং খোঁজার কাজ আলাদা function-এ রেখেছি। ID duplicate হলে নতুন record গ্রহণ করছি না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Automated checks",
+                "bn": "Automated checks"
+              },
+              "code": "def average(scores):\n    if not scores:\n        raise ValueError(\"কমপক্ষে একটি নম্বর লাগবে\")\n    return sum(scores) / len(scores)\n\nassert average([80, 100]) == 90\ntry:\n    average([])\nexcept ValueError:\n    print(\"Empty input handled\")",
+              "expectedOutput": "Empty input handled",
+              "explanation": {
+                "en": "সঠিক ফলের পাশাপাশি ভুল বা খালি input-ও পরীক্ষা করছি। ভালো project-এ দুই ধরনের test-ই থাকা দরকার।",
+                "bn": "সঠিক ফলের পাশাপাশি ভুল বা খালি input-ও পরীক্ষা করছি। ভালো project-এ দুই ধরনের test-ই থাকা দরকার।"
+              }
+            },
+            {
+              "title": {
+                "en": "Final review checklist",
+                "bn": "Final review checklist"
+              },
+              "code": "review = {\"works\": True, \"validated\": True, \"tested\": True, \"documented\": False}\nfor item, done in review.items():\n    print(item, \"OK\" if done else \"TODO\")",
+              "expectedOutput": "works OK\nvalidated OK\ntested OK\ndocumented TODO",
+              "explanation": {
+                "en": "Project শেষ মানে শুধু code run হওয়া নয়। validation, test এবং documentation-ও দেখে নিতে হবে। এখানে review checklist দেখাচ্ছি।",
+                "bn": "Project শেষ মানে শুধু code run হওয়া নয়। validation, test এবং documentation-ও দেখে নিতে হবে। এখানে review checklist দেখাচ্ছি।"
+              }
             }
           ]
         }
