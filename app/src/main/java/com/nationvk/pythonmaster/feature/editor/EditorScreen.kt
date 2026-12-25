@@ -169,6 +169,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     DropdownMenuItem(text = { Text("New Python file") }, enabled = state.projectName != null, onClick = { showMore = false; showCreateFile = true })
                     DropdownMenuItem(text = { Text("Import .py") }, onClick = { showMore = false; importLauncher.launch(arrayOf("text/*", "application/octet-stream")) })
                     DropdownMenuItem(text = { Text("Export .py") }, onClick = { showMore = false; exportLauncher.launch(state.activeFilePath.substringAfterLast("/")) })
+                    DropdownMenuItem(text = { Text("Duplicate active file") }, enabled = state.projectName != null && !state.isProjectBusy, onClick = { showMore = false; duplicatePath = "copy_" + state.activeFilePath.substringAfterLast("/"); showDuplicate = true })
                     DropdownMenuItem(text = { Text("Rename active file") }, enabled = state.projectName != null && state.activeFilePath != "main.py", onClick = { showMore = false; renamePath = state.activeFilePath; showRename = true })
                     DropdownMenuItem(text = { Text("Delete active file") }, enabled = state.projectName != null && state.activeFilePath != "main.py", onClick = { showMore = false; showDelete = true })
                 }
