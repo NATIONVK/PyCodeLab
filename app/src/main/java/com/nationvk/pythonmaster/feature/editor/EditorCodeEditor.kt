@@ -1,6 +1,9 @@
 package com.nationvk.pythonmaster.feature.editor
 
 import android.annotation.SuppressLint
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -9,12 +12,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import org.json.JSONObject
 
-private class EditorBridge(private val onCodeChanged: (String) -> Unit) {
+private class EditorBridge(context: Context, private val onCodeChanged: (String) -> Unit) {\n    private val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager\n\n    @JavascriptInterface\n    fun copyToClipboard(text: String) {\n        clipboard.setPrimaryClip(ClipData.newPlainText("Python code", text))\n    }\n\n    @JavascriptInterface\n    fun readClipboard(): String = clipboard.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
     @JavascriptInterface
     fun onCodeChanged(code: String) {
         onCodeChanged.invoke(code)
@@ -29,7 +33,7 @@ fun EditorCodeEditor(
     modifier: Modifier = Modifier,
     editorHeight: Dp = 320.dp
 ) {
-    val bridge = remember(onCodeChange) { EditorBridge(onCodeChange) }
+    val context = LocalContext.current\n    val bridge = remember(context, onCodeChange) { EditorBridge(context, onCodeChange) }
     AndroidView(
         modifier = modifier.fillMaxWidth().height(editorHeight),
         factory = { context ->
