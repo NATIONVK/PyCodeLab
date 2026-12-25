@@ -1,4 +1,4 @@
-import { Compartment, EditorState } from "@codemirror/state";
+import { Compartment, EditorState, StateField, RangeSet } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, gutter, GutterMarker, Decoration } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo, indentMore, indentLess, indentSelection } from "@codemirror/commands";
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from "@codemirror/autocomplete";
@@ -21,7 +21,7 @@ class BreakpointMarker extends GutterMarker {
   }
 }
 const breakpointMarker = new BreakpointMarker();
-const debuggerField = EditorState.field({
+const debuggerField = StateField.define({
   create() { return Decoration.none; },
   update(value, transaction) {
     const ranges = [];
@@ -109,7 +109,7 @@ function createEditor(initialValue) {
           const ranges = debuggerBreakpoints
             .filter(number => number > 0 && number <= editor.state.doc.lines)
             .map(number => breakpointMarker.range(editor.state.doc.line(number).from));
-          return Decoration.set(ranges, true);
+          return RangeSet.of(ranges, true);
         },
         domEventHandlers: {
           click: (editor, line) => {
