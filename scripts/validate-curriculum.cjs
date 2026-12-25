@@ -61,7 +61,7 @@ for (const level of curriculum.levels ?? []) {
       errors.push(`${label}: key points must be bilingual`);
     }
 
-    if (level.number >= 1 && level.number <= 9) {
+    if (level.number >= 1 && level.number <= 10) {
       if (!Array.isArray(lesson.codeExamples) || lesson.codeExamples.length < 5) {
         errors.push(`${label}: Level ${level.number} lesson must contain at least 5 progressive code examples`);
       } else if (lesson.codeExamples.some(sample =>
