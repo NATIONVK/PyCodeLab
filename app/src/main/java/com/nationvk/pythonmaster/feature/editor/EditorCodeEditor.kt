@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -44,7 +45,11 @@ private class EditorBridge(context: Context, private val onCodeChangeCallback: (
 @Composable
 fun EditorCodeEditor(sourceCode: String, onCodeChange: (String) -> Unit, modifier: Modifier = Modifier, editorHeight: Dp? = 320.dp, debuggerLine: Int? = null, breakpoints: Set<Int> = emptySet(), onBreakpointToggle: (Int) -> Unit = {}) {
     val context = LocalContext.current
-    val bridge = remember(context, onCodeChange, onBreakpointToggle) { EditorBridge(context, onCodeChange, onBreakpointToggle) }
+    val latestCodeChange = rememberUpdatedState(onCodeChange)
+    val latestBreakpointToggle = rememberUpdatedState(onBreakpointToggle)
+    val bridge = remember(context) {
+        EditorBridge(context, { latestCodeChange.value(it) }, { latestBreakpointToggle.value(it) })
+    }
 
     AndroidView(
         modifier = if (editorHeight == null) modifier.fillMaxSize() else modifier.fillMaxWidth().height(editorHeight),
