@@ -148,7 +148,7 @@
       addButton("Copy",()=>{const s=textarea.value.slice(textarea.selectionStart,textarea.selectionEnd)||textarea.value;navigator.clipboard?.writeText(s).catch(()=>{});}),
       addButton("Cut",()=>{const s=textarea.value.slice(textarea.selectionStart,textarea.selectionEnd);if(s){navigator.clipboard?.writeText(s).catch(()=>{});replaceRange(textarea.selectionStart,textarea.selectionEnd,"");}}),
       addButton("Paste",async()=>{try{const s=await navigator.clipboard.readText();replaceRange(textarea.selectionStart,textarea.selectionEnd,s)}catch(_){alert("Use the Android keyboard Paste action if clipboard access is unavailable.")}}),
-      addButton("Format",formatCode), addButton("Find",findReplace),
+      addButton("Indent",formatCode), addButton("Find",findReplace),
       addButton("A−",()=>{fontSize=Math.max(10,fontSize-1);shell.style.fontSize=fontSize+"px"}),
       addButton("A+",()=>{fontSize=Math.min(28,fontSize+1);shell.style.fontSize=fontSize+"px"}),
       addButton("Theme",()=>{const next=theme==="cosmic"?"light":theme==="light"?"amoled":"cosmic";applyTheme(next)}),
