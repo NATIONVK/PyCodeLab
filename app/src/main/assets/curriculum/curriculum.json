@@ -3424,6 +3424,68 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "প্রথম Function তৈরি",
+                "bn": "প্রথম Function তৈরি"
+              },
+              "code": "def say_hello():\n    print(\"Hello Python!\")\n\nsay_hello()",
+              "expectedOutput": "Hello Python!",
+              "explanation": {
+                "en": "def দিয়ে say_hello নামে function বানিয়েছি। ভেতরের print লাইনটি function call না করা পর্যন্ত চলবে না। শেষে say_hello() লিখে function-টি চালিয়েছি।",
+                "bn": "def দিয়ে say_hello নামে function বানিয়েছি। ভেতরের print লাইনটি function call না করা পর্যন্ত চলবে না। শেষে say_hello() লিখে function-টি চালিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "একই Function বারবার ব্যবহার",
+                "bn": "একই Function বারবার ব্যবহার"
+              },
+              "code": "def welcome():\n    print(\"Welcome to Python Master\")\n\nwelcome()\nwelcome()\nwelcome()",
+              "expectedOutput": "Welcome to Python Master\nWelcome to Python Master\nWelcome to Python Master",
+              "explanation": {
+                "en": "একবার function লিখেই তিনবার চালিয়েছি। একই কাজ বারবার দরকার হলে পুরো code কপি না করে function call করলেই হয়।",
+                "bn": "একবার function লিখেই তিনবার চালিয়েছি। একই কাজ বারবার দরকার হলে পুরো code কপি না করে function call করলেই হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Function-এর ভেতরে একাধিক কাজ",
+                "bn": "Function-এর ভেতরে একাধিক কাজ"
+              },
+              "code": "def show_profile():\n    print(\"Name: Joy\")\n    print(\"Department: Statistics\")\n    print(\"Goal: Learn Python\")\n\nshow_profile()",
+              "expectedOutput": "Name: Joy\nDepartment: Statistics\nGoal: Learn Python",
+              "explanation": {
+                "en": "একটি function-এর ভেতরে একাধিক line থাকতে পারে। সবগুলো line একই indentation-এ থাকায় বোঝা যায় এগুলো show_profile-এর অংশ।",
+                "bn": "একটি function-এর ভেতরে একাধিক line থাকতে পারে। সবগুলো line একই indentation-এ থাকায় বোঝা যায় এগুলো show_profile-এর অংশ।"
+              }
+            },
+            {
+              "title": {
+                "en": "Function দিয়ে হিসাব করা",
+                "bn": "Function দিয়ে হিসাব করা"
+              },
+              "code": "def show_total():\n    price = 120\n    quantity = 3\n    total = price * quantity\n    print(\"Total:\", total)\n\nshow_total()",
+              "expectedOutput": "Total: 360",
+              "explanation": {
+                "en": "Function-এর ভেতরে variable তৈরি করে হিসাবও করা যায়। এখানে দাম আর পরিমাণ গুণ করে মোট টাকা দেখিয়েছি।",
+                "bn": "Function-এর ভেতরে variable তৈরি করে হিসাবও করা যায়। এখানে দাম আর পরিমাণ গুণ করে মোট টাকা দেখিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "একাধিক কাজের ছোট Program",
+                "bn": "একাধিক কাজের ছোট Program"
+              },
+              "code": "def show_item(name, price):\n    print(\"Item:\", name)\n    print(\"Price:\", price)\n\ndef show_bill():\n    show_item(\"Notebook\", 80)\n    show_item(\"Pen\", 15)\n    print(\"Total:\", 80 + 15)\n\nshow_bill()",
+              "expectedOutput": "Item: Notebook\nPrice: 80\nItem: Pen\nPrice: 15\nTotal: 95",
+              "explanation": {
+                "en": "এখানে একটি function আরেকটি function-কে call করছে। show_bill-এর ভেতর show_item দুইবার চালানো হয়েছে, ফলে code গুছিয়ে রাখা এবং পরে পরিবর্তন করা সহজ হয়।",
+                "bn": "এখানে একটি function আরেকটি function-কে call করছে। show_bill-এর ভেতর show_item দুইবার চালানো হয়েছে, ফলে code গুছিয়ে রাখা এবং পরে পরিবর্তন করা সহজ হয়।"
+              }
+            }
           ]
         },
         {
@@ -3591,6 +3653,68 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি Parameter ব্যবহার",
+                "bn": "একটি Parameter ব্যবহার"
+              },
+              "code": "def greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Asha\")",
+              "expectedOutput": "Hello Asha",
+              "explanation": {
+                "en": "name হলো parameter, অর্থাৎ function-এর ভেতরে পাওয়া variable। greet(\"Asha\") লেখার সময় Asha হলো argument, যে value-টি পাঠানো হচ্ছে।",
+                "bn": "name হলো parameter, অর্থাৎ function-এর ভেতরে পাওয়া variable। greet(\"Asha\") লেখার সময় Asha হলো argument, যে value-টি পাঠানো হচ্ছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুটি Parameter নেওয়া",
+                "bn": "দুটি Parameter নেওয়া"
+              },
+              "code": "def introduce(name, subject):\n    print(name, \"studies\", subject)\n\nintroduce(\"Joy\", \"Statistics\")",
+              "expectedOutput": "Joy studies Statistics",
+              "explanation": {
+                "en": "Function-এ একাধিক parameter রাখা যায়। Call করার সময় একই ক্রমে argument দিলে প্রথম value name-এ আর দ্বিতীয় value subject-এ যায়।",
+                "bn": "Function-এ একাধিক parameter রাখা যায়। Call করার সময় একই ক্রমে argument দিলে প্রথম value name-এ আর দ্বিতীয় value subject-এ যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Keyword Argument",
+                "bn": "Keyword Argument"
+              },
+              "code": "def show_result(name, marks):\n    print(name, \"got\", marks, \"marks\")\n\nshow_result(marks=88, name=\"Nila\")",
+              "expectedOutput": "Nila got 88 marks",
+              "explanation": {
+                "en": "এবার argument-এর সঙ্গে parameter-এর নামও লিখেছি। তাই ক্রম বদলালেও Python বুঝতে পারে কোন value কোন parameter-এ যাবে।",
+                "bn": "এবার argument-এর সঙ্গে parameter-এর নামও লিখেছি। তাই ক্রম বদলালেও Python বুঝতে পারে কোন value কোন parameter-এ যাবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Default Parameter",
+                "bn": "Default Parameter"
+              },
+              "code": "def greet(name, message=\"Welcome\"):\n    print(message, name)\n\ngreet(\"Rafi\")\ngreet(\"Asha\", \"Good morning\")",
+              "expectedOutput": "Welcome Rafi\nGood morning Asha",
+              "explanation": {
+                "en": "message-এর default value Welcome রাখা হয়েছে। Call করার সময় message না দিলে সেটিই ব্যবহার হবে, আর চাইলে নিজের value পাঠিয়ে বদলে দেওয়া যাবে।",
+                "bn": "message-এর default value Welcome রাখা হয়েছে। Call করার সময় message না দিলে সেটিই ব্যবহার হবে, আর চাইলে নিজের value পাঠিয়ে বদলে দেওয়া যাবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "দাম ও পরিমাণ দিয়ে Bill",
+                "bn": "দাম ও পরিমাণ দিয়ে Bill"
+              },
+              "code": "def calculate_bill(item, price, quantity=1):\n    total = price * quantity\n    print(item, \"total:\", total)\n\ncalculate_bill(\"Pen\", 15)\ncalculate_bill(\"Notebook\", 80, 3)",
+              "expectedOutput": "Pen total: 15\nNotebook total: 240",
+              "explanation": {
+                "en": "এখানে quantity-এর default 1। তাই Pen-এর ক্ষেত্রে quantity না দিলেও হিসাব হয়েছে। Notebook-এর ক্ষেত্রে 3 পাঠানোয় ৮০ গুণ ৩ করে ২৪০ এসেছে।",
+                "bn": "এখানে quantity-এর default 1। তাই Pen-এর ক্ষেত্রে quantity না দিলেও হিসাব হয়েছে। Notebook-এর ক্ষেত্রে 3 পাঠানোয় ৮০ গুণ ৩ করে ২৪০ এসেছে।"
+              }
             }
           ]
         },
@@ -3767,6 +3891,68 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Return দিয়ে ফলাফল ফেরত",
+                "bn": "Return দিয়ে ফলাফল ফেরত"
+              },
+              "code": "def add(a, b):\n    return a + b\n\nanswer = add(10, 5)\nprint(answer)",
+              "expectedOutput": "15",
+              "explanation": {
+                "en": "return function-এর হিসাব করা ফলাফল বাইরে পাঠায়। তাই add() থেকে পাওয়া value answer variable-এ রেখেছি।",
+                "bn": "return function-এর হিসাব করা ফলাফল বাইরে পাঠায়। তাই add() থেকে পাওয়া value answer variable-এ রেখেছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Return value দিয়ে পরের হিসাব",
+                "bn": "Return value দিয়ে পরের হিসাব"
+              },
+              "code": "def square(number):\n    return number * number\n\nresult = square(6) + 4\nprint(result)",
+              "expectedOutput": "40",
+              "explanation": {
+                "en": "square(6) প্রথমে ৩৬ ফেরত দেয়। এরপর সেই ফলের সঙ্গে ৪ যোগ হয়ে result-এ ৪০ রাখা হয়।",
+                "bn": "square(6) প্রথমে ৩৬ ফেরত দেয়। এরপর সেই ফলের সঙ্গে ৪ যোগ হয়ে result-এ ৪০ রাখা হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Return না থাকলে কী হয়",
+                "bn": "Return না থাকলে কী হয়"
+              },
+              "code": "def show_message():\n    print(\"Learning Python\")\n\nresult = show_message()\nprint(result)",
+              "expectedOutput": "Learning Python\nNone",
+              "explanation": {
+                "en": "এই function শুধু print করেছে, কোনো value return করেনি। তাই result variable-এ Python-এর None এসেছে।",
+                "bn": "এই function শুধু print করেছে, কোনো value return করেনি। তাই result variable-এ Python-এর None এসেছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Local Variable বোঝা",
+                "bn": "Local Variable বোঝা"
+              },
+              "code": "def calculate():\n    price = 50\n    quantity = 4\n    return price * quantity\n\nbill = calculate()\nprint(\"Bill:\", bill)",
+              "expectedOutput": "Bill: 200",
+              "explanation": {
+                "en": "price আর quantity function-এর ভেতরে তৈরি হয়েছে, তাই এগুলো local variable। function-এর বাইরে bill নামে return করা ফলাফলটি ব্যবহার করেছি।",
+                "bn": "price আর quantity function-এর ভেতরে তৈরি হয়েছে, তাই এগুলো local variable। function-এর বাইরে bill নামে return করা ফলাফলটি ব্যবহার করেছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Parameter ও Return দিয়ে হিসাব",
+                "bn": "Parameter ও Return দিয়ে হিসাব"
+              },
+              "code": "def calculate_average(marks):\n    total = sum(marks)\n    average = total / len(marks)\n    return round(average, 2)\n\nscores = [80, 75, 90, 85]\nresult = calculate_average(scores)\nprint(\"Average:\", result)",
+              "expectedOutput": "Average: 82.5",
+              "explanation": {
+                "en": "marks list parameter হিসেবে function-এ গেছে। sum() মোট নম্বর বের করেছে, len() কয়টি নম্বর আছে জানিয়েছে, তারপর গড় return করেছি। বাইরে result দিয়ে সেই গড় দেখিয়েছি।",
+                "bn": "marks list parameter হিসেবে function-এ গেছে। sum() মোট নম্বর বের করেছে, len() কয়টি নম্বর আছে জানিয়েছে, তারপর গড় return করেছি। বাইরে result দিয়ে সেই গড় দেখিয়েছি।"
+              }
+            }
           ]
         },
         {
@@ -3927,6 +4113,68 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি Lambda Function",
+                "bn": "একটি Lambda Function"
+              },
+              "code": "double = lambda number: number * 2\nprint(double(6))",
+              "expectedOutput": "12",
+              "explanation": {
+                "en": "lambda দিয়ে ছোট function এক লাইনে লেখা যায়। এখানে number-এর দ্বিগুণ ফেরত দেওয়া হচ্ছে। ছোট expression-এর জন্য এটি সুবিধাজনক।",
+                "bn": "lambda দিয়ে ছোট function এক লাইনে লেখা যায়। এখানে number-এর দ্বিগুণ ফেরত দেওয়া হচ্ছে। ছোট expression-এর জন্য এটি সুবিধাজনক।"
+              }
+            },
+            {
+              "title": {
+                "en": "Lambda দিয়ে Sort করা",
+                "bn": "Lambda দিয়ে Sort করা"
+              },
+              "code": "students = [(\"Rafi\", 75), (\"Asha\", 92), (\"Nila\", 84)]\nresult = sorted(students, key=lambda student: student[1])\nprint(result)",
+              "expectedOutput": "[('Rafi', 75), ('Nila', 84), ('Asha', 92)]",
+              "explanation": {
+                "en": "প্রতিটি student tuple-এর দ্বিতীয় অংশ হলো marks। sorted-এর key হিসেবে lambda দেওয়ায় নম্বর অনুযায়ী ছোট থেকে বড় সাজানো হয়েছে।",
+                "bn": "প্রতিটি student tuple-এর দ্বিতীয় অংশ হলো marks। sorted-এর key হিসেবে lambda দেওয়ায় নম্বর অনুযায়ী ছোট থেকে বড় সাজানো হয়েছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Recursion দিয়ে Countdown",
+                "bn": "Recursion দিয়ে Countdown"
+              },
+              "code": "def countdown(number):\n    if number == 0:\n        print(\"Go!\")\n        return\n    print(number)\n    countdown(number - 1)\n\ncountdown(3)",
+              "expectedOutput": "3\n2\n1\nGo!",
+              "explanation": {
+                "en": "এখানে countdown function নিজেকেই call করছে, এটিই recursion। number শূন্য হলে base case কাজ করে এবং function থেমে যায়। এই থামার শর্ত না থাকলে function চলতেই থাকতে পারে।",
+                "bn": "এখানে countdown function নিজেকেই call করছে, এটিই recursion। number শূন্য হলে base case কাজ করে এবং function থেমে যায়। এই থামার শর্ত না থাকলে function চলতেই থাকতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Recursion দিয়ে Factorial",
+                "bn": "Recursion দিয়ে Factorial"
+              },
+              "code": "def factorial(number):\n    if number <= 1:\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))",
+              "expectedOutput": "120",
+              "explanation": {
+                "en": "Factorial মানে ৫ × ৪ × ৩ × ২ × ১। function প্রতিবার ছোট number নিয়ে নিজেকে call করে, আর number ১ বা কম হলে base case থেকে ১ ফেরত দেয়।",
+                "bn": "Factorial মানে ৫ × ৪ × ৩ × ২ × ১। function প্রতিবার ছোট number নিয়ে নিজেকে call করে, আর number ১ বা কম হলে base case থেকে ১ ফেরত দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Built-in ও Lambda একসঙ্গে",
+                "bn": "Built-in ও Lambda একসঙ্গে"
+              },
+              "code": "numbers = [5, 2, 8, 1, 4]\neven_numbers = list(filter(lambda n: n % 2 == 0, numbers))\ndoubled = list(map(lambda n: n * 2, even_numbers))\nprint(\"Even:\", even_numbers)\nprint(\"Doubled:\", doubled)\nprint(\"Total:\", sum(doubled))",
+              "expectedOutput": "Even: [2, 8, 4]\nDoubled: [4, 16, 8]\nTotal: 28",
+              "explanation": {
+                "en": "filter() দিয়ে জোড় সংখ্যা বেছে নিয়েছি, map() দিয়ে প্রতিটিকে দ্বিগুণ করেছি, আর sum() দিয়ে সবগুলোর যোগফল পেয়েছি। lambda এখানে ছোট শর্ত ও হিসাব লিখতে সাহায্য করেছে।",
+                "bn": "filter() দিয়ে জোড় সংখ্যা বেছে নিয়েছি, map() দিয়ে প্রতিটিকে দ্বিগুণ করেছি, আর sum() দিয়ে সবগুলোর যোগফল পেয়েছি। lambda এখানে ছোট শর্ত ও হিসাব লিখতে সাহায্য করেছে।"
+              }
             }
           ]
         }
