@@ -61,6 +61,18 @@ for (const level of curriculum.levels ?? []) {
       errors.push(`${label}: key points must be bilingual`);
     }
 
+    if (level.number === 1) {
+      if (!Array.isArray(lesson.codeExamples) || lesson.codeExamples.length < 3) {
+        errors.push(`${label}: Level 1 lesson needs at least three additional code examples`);
+      } else if (lesson.codeExamples.some(sample =>
+        !sample?.title?.en?.trim() || !sample?.title?.bn?.trim() ||
+        !sample?.code?.trim() || !sample?.expectedOutput?.trim() ||
+        !sample?.explanation?.en?.trim() || !sample?.explanation?.bn?.trim()
+      )) {
+        errors.push(`${label}: Level 1 code examples must include bilingual titles/explanations, code and output`);
+      }
+    }
+
     if (level.number <= 8 && (!Array.isArray(lesson.lineByLine) || lesson.lineByLine.length === 0)) {
       errors.push(`${label}: existing lesson needs line-by-line explanations`);
     }
