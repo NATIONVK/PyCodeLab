@@ -17,7 +17,8 @@ data class AppPreferences(
     val language: String = "en",
     val theme: String = "system",
     val dailyGoalMinutes: Int = 30,
-    val avatarEmoji: String = "🐍"
+    val avatarEmoji: String = "🐍",
+    val accentColor: String = "purple"
 )
 
 @Singleton
@@ -29,6 +30,7 @@ class PreferencesStore @Inject constructor(
         val THEME = stringPreferencesKey("theme")
         val DAILY_GOAL = intPreferencesKey("daily_goal_minutes")
         val AVATAR_EMOJI = stringPreferencesKey("avatar_emoji")
+        val ACCENT_COLOR = stringPreferencesKey("accent_color")
     }
 
     val preferences: Flow<AppPreferences> = context.pythonMasterDataStore.data.map { values ->
@@ -36,7 +38,8 @@ class PreferencesStore @Inject constructor(
             language = values[Keys.LANGUAGE] ?: "en",
             theme = values[Keys.THEME] ?: "system",
             dailyGoalMinutes = values[Keys.DAILY_GOAL] ?: 30,
-            avatarEmoji = values[Keys.AVATAR_EMOJI] ?: "🐍"
+            avatarEmoji = values[Keys.AVATAR_EMOJI] ?: "🐍",
+            accentColor = values[Keys.ACCENT_COLOR] ?: "purple"
         )
     }
 
@@ -51,6 +54,11 @@ class PreferencesStore @Inject constructor(
     suspend fun setAvatarEmoji(emoji: String) {
         require(emoji in setOf("🐍", "🚀", "🧠", "💻", "🦉", "⚡", "🌟", "🎯"))
         context.pythonMasterDataStore.edit { it[Keys.AVATAR_EMOJI] = emoji }
+    }
+
+    suspend fun setAccentColor(color: String) {
+        require(color in setOf("purple", "blue", "green", "pink", "amber"))
+        context.pythonMasterDataStore.edit { it[Keys.ACCENT_COLOR] = color }
     }
 
     suspend fun setDailyGoal(minutes: Int) {
