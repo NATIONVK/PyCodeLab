@@ -27,10 +27,23 @@
 window.addEventListener('load',()=>{
  const editor=window.PythonMasterEditor;
  if(!editor){document.getElementById('status').textContent='Editor bundle unavailable';return}
- const tabs=[{id:1,name:'main.py',code:'print("Hello, Python Master!")'}];
- let activeId=1,nextId=2;
+ const STORAGE_KEY='pythonmaster.editor.tabs.v1';
+ function loadWorkspace(){
+  try{
+   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+   if(saved&&Array.isArray(saved.tabs)&&saved.tabs.length){
+    const valid=saved.tabs.filter(t=>t&&typeof t.name==='string'&&typeof t.code==='string').map((t,i)=>({id:Number.isInteger(t.id)?t.id:i+1,name:t.name,code:t.code}));
+    if(valid.length)return {tabs:valid,activeId:valid.some(t=>t.id===saved.activeId)?saved.activeId:valid[0].id};
+   }
+  }catch(_){}
+  return {tabs:[{id:1,name:'main.py',code:'print("Hello, Python Master!")'}],activeId:1};
+ }
+ const restored=loadWorkspace();
+ const tabs=restored.tabs;
+ let activeId=restored.activeId,nextId=Math.max(...tabs.map(t=>t.id))+1;
  const tabsNode=document.getElementById('tabs');
- function active(){return tabs.find(t=>t.id===activeId)}
+ function active(){return tabs.find(t=>t.id===activeId)||tabs[0]}
+ function persistWorkspace(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({tabs,activeId}))}catch(_){}}
  function emit(){if(window.EditorBridge)window.EditorBridge.onCodeChanged(active().code)}
  function renderTabs(){
   tabsNode.innerHTML='';
@@ -42,30 +55,33 @@ window.addEventListener('load',()=>{
  }
  function switchTo(id){
   const current=active();if(current)current.code=editor.getValue();
-  activeId=id;editor.setEditorValue(active().code);renderTabs();emit();
+  activeId=id;editor.setEditorValue(active().code);renderTabs();persistWorkspace();emit();
  }
+ window.addEventListener('pythonmaster:code-change',event=>{
+  const file=active();if(file){file.code=String(event.detail??'');persistWorkspace()}
+ });
  editor.init(active().code);
  editor.getValue=()=>window.PythonMasterEditor.getValue();
  window.setEditorValue=value=>{const next=String(value??"");if(editor.getValue()===next)return;active().code=next;editor.setEditorValue(next)};
- renderTabs();
+ renderTabs();persistWorkspace();
  document.getElementById('newFile').addEventListener('click',()=>{
   const name=prompt('New Python file name','untitled.py');if(!name)return;
   const safe=name.trim();if(!safe)return;
   if(tabs.some(t=>t.name.toLowerCase()===safe.toLowerCase())){alert('A file with this name is already open.');return}
   const current=active();current.code=editor.getValue();
   const file={id:nextId++,name:safe.endsWith('.py')?safe:safe+'.py',code:''};tabs.push(file);activeId=file.id;
-  editor.setEditorValue('');renderTabs();emit();
+  editor.setEditorValue('');renderTabs();persistWorkspace();emit();
  });
  document.getElementById('renameFile').addEventListener('click',()=>{
   const file=active(),name=prompt('Rename file',file.name);if(!name)return;
   const safe=name.trim();if(!safe)return;
   if(tabs.some(t=>t.id!==file.id&&t.name.toLowerCase()===safe.toLowerCase())){alert('A file with this name is already open.');return}
-  file.name=safe.endsWith('.py')?safe:safe+'.py';renderTabs();
+  file.name=safe.endsWith('.py')?safe:safe+'.py';renderTabs();persistWorkspace();
  });
  document.getElementById('closeFile').addEventListener('click',()=>{
   if(tabs.length===1){alert('Keep at least one file open.');return}
   const index=tabs.findIndex(t=>t.id===activeId);tabs.splice(index,1);activeId=tabs[Math.max(0,index-1)].id;
-  editor.setEditorValue(active().code);renderTabs();emit();
+  editor.setEditorValue(active().code);renderTabs();persistWorkspace();emit();
  });
  document.getElementById('undo').addEventListener('click',()=>editor.undo());
  document.getElementById('redo').addEventListener('click',()=>editor.redo());
