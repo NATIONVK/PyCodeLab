@@ -1,91 +1,119 @@
-# Python Master
+# PYTHON MASTER
 
 **LEARN. CODE. PRACTICE. BUILD.**
 
-A native Android Python learning and development environment built with Kotlin and Jetpack Compose. The product direction is offline-first, bilingual (Bangla and English), and designed around a real embedded Python runtime.
+PYTHON MASTER is a native Android Python learning and development app built with Kotlin, Jetpack Compose, MVVM/Clean Architecture, and an embedded Chaquopy Python runtime.
 
-## Current status
+The project is designed around offline-first learning, Bangla and English lesson content, and a mobile-friendly Python coding workspace.
 
-Phase 1 foundation, the first Phase 2 runtime implementation, and the Phase 3 curriculum foundation have been pushed to `main`.
+## Project status
 
-Implemented:
-- Kotlin + Jetpack Compose + Material 3 application shell.
-- Five-destination navigation.
-- Hilt dependency injection.
-- Initial Room profile persistence and DataStore preferences.
+The repository contains the Android application foundation, embedded Python execution, learning curriculum infrastructure, and an evolving full-screen IDE.
+
+### Implemented foundations
+
+- Native Android application using Kotlin, Jetpack Compose and Material 3.
+- MVVM/Clean Architecture structure and Hilt dependency injection.
+- Room persistence and DataStore preferences.
 - Chaquopy 17.2.0 with embedded Python 3.12.
-- Kotlin execution interface and serialized runtime manager.
-- Python stdout, stderr, traceback, standard-input capture and output-size cap.
-- A local WebView code editor connected to the actual embedded interpreter.
-- Bundled bilingual curriculum JSON with eight learning levels and five starter lessons.
-- A curriculum repository and lesson viewer with definitions, explanations, syntax, examples, expected output, real-world use, common mistakes, exercises, solutions and quick-check quizzes.
-- Bangla / English lesson-content switching.
-- Room-backed lesson completion records with a version 1 to 2 database migration.
-- Dashboard counters and recent-completion records sourced from the local database.
-- Android instrumentation tests for Room lesson persistence and duplicate completion updates.
-- Room-backed quiz attempt history with attempt and correct-answer counters, plus a version 2 to 3 migration.
-- CodeMirror 6 editor source with Python syntax highlighting, autocomplete, bracket matching, line numbers, undo/redo and a local WebView bridge.
-- Session-only multi-file editor tabs with create, rename and close actions.
-- Android Storage Access Framework import and export actions for Python source files (active editor content).
-- App-private persistent project folders with project creation, project listing, opening, and explicit save of `main.py`.
+- Offline Python execution with captured standard output, standard error, standard input and tracebacks.
+- Bounded console output to reduce accidental memory growth.
+- Serialized interpreter access through a coroutine mutex.
+- Local CodeMirror 6 editor bundled into the app and displayed in a WebView.
+- Python syntax highlighting, line numbers, autocomplete suggestions, bracket matching and auto-closing brackets.
+- Editor undo/redo, search and replace, code folding, indentation tools, font-size controls and editor themes.
+- Editor to Android bridge for source updates, clipboard actions and debugger breakpoint toggles.
+- Project workspace with project creation, nested Python files, file search, duplicate, rename, delete, save and multi-file execution.
+- Android Storage Access Framework import and export for Python source files.
+- Execution output panels, terminal input, execution history and trace inspection.
+- Trace replay controls, breakpoint navigation, current-line highlighting, variable snapshots, call-stack view and watch list.
+- Bilingual learning-content infrastructure and local lesson progress persistence.
 
-Not yet verified:
-- A completed Android Gradle build (CI verification in progress).
-- Runtime execution on a physical Android device.
-- CodeMirror editor integration.
-- Runtime cancellation or strong isolation.
+### Debugger scope
 
-## Technology
+The current debugger is a **recorded execution-trace inspector**. It can replay captured trace events and navigate between recorded lines and breakpoints. It is not yet a live interactive debugger: it does not pause arbitrary running code at a breakpoint or provide true runtime pause/resume and instruction stepping.
 
-- Kotlin + Jetpack Compose + Material 3
-- Clean Architecture / MVVM
-- Room + SQLite and DataStore
-- Hilt dependency injection
-- Chaquopy 17.2.0 / Python 3.12
-- CodeMirror 6 bundled into a local Android WebView
+### Runtime and security limitations
 
-## Build
+- Python code runs inside the Android app process. This runtime is not a secure sandbox. Do not execute untrusted code.
+- Hard execution timeouts and safe interruption of arbitrary Python code are not provided.
+- Trace collection is bounded to protect the app from unbounded trace growth.
+- Console output is capped.
+- Third-party Python packages must be evaluated individually for Android compatibility and wheel availability.
+- Device-level behavior still requires testing on physical Android hardware.
 
-Open this repository in Android Studio with JDK 17 and allow Gradle to sync. The repository does not yet include a Gradle wrapper, so the following command requires a locally installed compatible Gradle 8.13:
+## Technology stack
+
+| Area | Technology |
+|---|---|
+| Android UI | Kotlin, Jetpack Compose, Material 3 |
+| Architecture | MVVM, Clean Architecture, Hilt |
+| Local data | Room / SQLite, DataStore |
+| Python runtime | Chaquopy 17.2.0, Python 3.12 |
+| Code editor | CodeMirror 6, JavaScript, local WebView |
+| Build | Gradle 8.13, GitHub Actions |
+
+## Build locally
+
+Requirements:
+
+- JDK 17
+- Gradle 8.13
+- Node.js 20 and npm
+
+This repository currently does not include the Gradle wrapper. From the repository root:
 
 ```bash
-./gradlew :app:assembleDebug
+npm install --no-audit --no-fund
+npm run build
+gradle :app:testDebugUnitTest :app:assembleDebug --stacktrace
 ```
 
-GitHub Actions runs the debug build on pushes. No release APK or successful build is currently claimed until the latest workflow completes.
+The editor build bundles CodeMirror assets into `app/src/main/assets/editor`. The Gradle command runs Android unit tests and assembles the debug APK.
+
+## Automated checks
+
+GitHub Actions runs the following checks on pushes and pull requests targeting `main`:
+
+1. Validate the learning curriculum.
+2. Run Python runtime regression tests with `unittest`.
+3. Install dependencies and build the offline CodeMirror bundle.
+4. Run Android debug unit tests.
+5. Assemble the debug APK.
+6. Upload the APK as a workflow artifact when the build succeeds.
+
+A commit being pushed does not mean the Android build has passed. Check the latest workflow run for its final result and artifact availability.
 
 ## Supported runtime ABIs
 
-- `arm64-v8a` for current Android devices.
-- `x86_64` for compatible emulators.
+- `arm64-v8a`
+- `x86_64`
 
-The Python interpreter is packaged into the application, so supported code execution does not require a separate Python installation or an internet connection.
+The embedded interpreter is packaged with the app. Supported Python execution therefore does not require a separate Python installation or an internet connection.
 
-## Runtime behavior and limitations
+## Python runtime regression tests
 
-The first execution bridge supports multiline source, standard input supplied as newline-separated text, stdout, stderr, Python tracebacks, execution duration and a bounded captured-output size. Execution requests are serialized to avoid concurrent access to the embedded interpreter.
+Run the host-side runtime tests from the repository root:
 
-This is not a secure sandbox. Python code runs within the app process and may access resources available to that process. Do not run untrusted code. Hard execution timeouts and safe interruption of arbitrary Python code are not provided by this first implementation.
+```bash
+python -m unittest discover -s tests -v
+```
 
-Third-party Python packages will be evaluated individually for Android wheel availability and compatibility before being advertised as supported.
+The regression suite covers standard input/output, syntax-error reporting, output limits, nested project imports, rejection of parent-directory traversal, and bounded trace collection.
 
 ## Roadmap
 
-1. Foundation: Android project, theme, navigation, DI and persistence.
-2. Python runtime: Chaquopy bridge and real execution tests.
-3. Learning engine: structured bilingual curriculum foundation added; persistent lesson completion tracking and DAO instrumentation tests have been added; device execution and broader analytics remain.
-4. Editor: CodeMirror 6 source integration, session-only file tabs, SAF import/export, and app-private project folders with persistent `main.py` save/open added; persistent multi-file tabs and build/device verification remain.
-5. Practice and quiz engines.
-6. Durable multi-file project workspace, tab restoration, and project-wide import/export.
-7. Dashboard, analytics, achievements and settings.
-8. QA and release packaging.
+- [x] Android application foundation and local persistence.
+- [x] Embedded Python execution bridge.
+- [x] CodeMirror editor integration and offline asset bundling.
+- [x] Project workspace and multi-file execution path.
+- [x] Execution history and trace replay foundation.
+- [x] Python runtime regression tests added to CI.
+- [ ] Complete Android CI build and resolve any remaining build failures.
+- [ ] Verify editor and Python execution on physical Android devices.
+- [ ] Expand automated UI, project-workspace and lesson-flow coverage.
+- [ ] Release packaging and artifact verification.
 
 ## Development policy
 
-Never claim a feature, test, build, or APK is complete until it has actually been implemented and verified.
-
-
-### Editor workspace update
-- Added an offline local WebView editor surface with line numbers, synchronized Kotlin state, and four-space Tab indentation.
-- The editor communicates changes through a narrow JavaScript interface and keeps Python execution in the existing Chaquopy runtime.
-- CodeMirror 6 is now integrated in the editor source and bundled by the Android CI workflow. File tabs currently live only in the editor session; persistent project storage and Android file import/export remain pending. The Android build and on-device behavior still require verification.
+Features, tests, builds and APKs are only described as complete after they have been implemented and their relevant checks have passed. A successful source commit alone is not proof of a successful Android build.
