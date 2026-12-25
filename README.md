@@ -117,9 +117,10 @@ The Profile screen now includes:
 - Five selectable app-wide accent palettes (Purple, Blue, Green, Pink and Amber), saved locally and applied through Material 3 colour schemes.
 - Current learning streak, active days, and weekly/monthly lesson-completion analytics derived from saved completion dates.
 - A seven-day activity breakdown and a Home dashboard streak summary.
-- A note explaining that profile and preferences are stored locally and are not backed up automatically.
+- Offline JSON backup and restore for learner profile, lesson progress, quiz history and app preferences through Android's Storage Access Framework.
+- Backup schema versioning, a 5 MB input/output limit, record-count limits, field validation, and restore confirmation before replacing existing progress.
 
-Profile fields are stored in Room. App preferences are stored with DataStore. Existing lesson progress is read from the current progress DAO and is not reset by this update.
+Profile fields are stored in Room. App preferences are stored with DataStore. Backup export reads the current persisted records; restore validates the complete JSON document before replacing lesson and quiz records in a Room transaction, then applies validated preferences. Backups are local files selected by the user and are not uploaded to a server. Keep a copy outside the device before reinstalling the app.
 
 ## Roadmap
 
@@ -129,6 +130,8 @@ Profile fields are stored in Room. App preferences are stored with DataStore. Ex
 - [x] Unit tests for streak boundaries and date-based analytics.
 - [x] Progress-based achievement milestones and quiz reward tests.
 - [x] App-wide accent palette customization.
+- [x] Offline profile, progress, quiz and preference backup export.
+- [x] Validated backup restore with confirmation and transactional Room replacement.
 
 - [x] Android application foundation and local persistence.
 - [x] Embedded Python execution bridge.
@@ -137,6 +140,7 @@ Profile fields are stored in Room. App preferences are stored with DataStore. Ex
 - [x] Execution history and trace replay foundation.
 - [x] Python runtime regression tests added to CI.
 - [ ] Complete Android CI build and resolve any remaining build failures.
+- [ ] Complete app-wide Bangla/English localization; current language preference is persisted but not yet applied to every screen.
 - [ ] Verify editor and Python execution on physical Android devices.
 - [ ] Expand automated UI, project-workspace and lesson-flow coverage.
 - [ ] Release packaging and artifact verification.
