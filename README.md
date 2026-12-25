@@ -117,10 +117,10 @@ The Profile screen now includes:
 - Five selectable app-wide accent palettes (Purple, Blue, Green, Pink and Amber), saved locally and applied through Material 3 colour schemes.
 - Current learning streak, active days, and weekly/monthly lesson-completion analytics derived from saved completion dates.
 - A seven-day activity breakdown and a Home dashboard streak summary.
-- Offline JSON backup and restore for learner profile, lesson progress, quiz history and app preferences through Android's Storage Access Framework.
+- Offline JSON backup and restore for learner profile, lesson progress, quiz history, Python project source files and app preferences through Android's Storage Access Framework.
 - Backup schema versioning, a 5 MB input/output limit, record-count limits, field validation, and restore confirmation before replacing existing progress.
 
-Profile fields are stored in Room. App preferences are stored with DataStore. Backup export reads the current persisted records; restore validates the complete JSON document before replacing lesson and quiz records in a Room transaction, then applies validated preferences. Backups are local files selected by the user and are not uploaded to a server. Keep a copy outside the device before reinstalling the app.
+Profile fields are stored in Room. App preferences are stored with DataStore. Backup export reads the current persisted records and Python project files. Restore validates the JSON schema and record fields before replacing lesson and quiz records in a Room transaction, stages Python projects before swapping the project directory, then applies validated preferences. Room and filesystem changes cannot share one cross-storage transaction, so keep an untouched copy of the backup. Backups are local files selected by the user and are not uploaded to a server.
 
 ## Roadmap
 
@@ -131,7 +131,7 @@ Profile fields are stored in Room. App preferences are stored with DataStore. Ba
 - [x] Progress-based achievement milestones and quiz reward tests.
 - [x] App-wide accent palette customization.
 - [x] Offline profile, progress, quiz and preference backup export.
-- [x] Validated backup restore with confirmation and transactional Room replacement.
+- [x] Validated backup restore with confirmation, transactional Room replacement and staged Python project replacement.
 
 - [x] Android application foundation and local persistence.
 - [x] Embedded Python execution bridge.
