@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -29,11 +31,13 @@ private class EditorBridge(context: Context, private val onCodeChangeCallback: (
     @JavascriptInterface
     fun readClipboard(): String = clipboard.primaryClip?.getItemAt(0)?.coerceToText(appContext)?.toString().orEmpty()
 
-    @JavascriptInterface
-    fun onCodeChanged(code: String) { onCodeChangeCallback.invoke(code) }
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     @JavascriptInterface
-    fun onBreakpointToggle(line: Int) { onBreakpointToggle.invoke(line) }
+    fun onCodeChanged(code: String) { mainHandler.post { onCodeChangeCallback.invoke(code) } }
+
+    @JavascriptInterface
+    fun onBreakpointToggle(line: Int) { mainHandler.post { onBreakpointToggle.invoke(line) } }
 }
 
 @SuppressLint("SetJavaScriptEnabled")
