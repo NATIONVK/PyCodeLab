@@ -59,7 +59,7 @@ fun EditorCodeEditor(
             WebView(viewContext).apply {
                 setBackgroundColor(android.graphics.Color.rgb(16, 16, 24))
                 settings.javaScriptEnabled = true
-                settings.domStorageEnabled = false
+                settings.domStorageEnabled = true
                 settings.allowFileAccess = true
                 settings.allowContentAccess = false
                 settings.allowFileAccessFromFileURLs = false
