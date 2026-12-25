@@ -1,19 +1,111 @@
 package com.nationvk.pythonmaster.feature.profile
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun ProfileScreen() {
-    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Profile & Settings", style = MaterialTheme.typography.headlineMedium)
-        Text("Local preferences, theme controls and profile settings will be implemented in Phase 7.")
+fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
+    val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val preferences by viewModel.preferences.collectAsStateWithLifecycle()
+    val completedCount by viewModel.completedCount.collectAsStateWithLifecycle()
+    var showNameDialog by remember { mutableStateOf(false) }
+    var draftName by remember(profile?.displayName) { mutableStateOf(profile?.displayName.orEmpty()) }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("প্রোফাইল ও সেটিংস", style = MaterialTheme.typography.headlineMedium)
+        Text("তোমার শেখার অগ্রগতি এবং অ্যাপের পছন্দগুলো নিয়ন্ত্রণ করো।",
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+        Card {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("LEARNER PROFILE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(profile?.displayName?.takeIf { it.isNotBlank() } ?: "শিক্ষার্থীর নাম যোগ করো",
+                    style = MaterialTheme.typography.headlineSmall)
+                Text("Experience: " + (profile?.experienceLevel ?: "beginner"))
+                TextButton(onClick = { draftName = profile?.displayName.orEmpty(); showNameDialog = true }) {
+                    Text("নাম পরিবর্তন")
+                }
+            }
+        }
+
+        Card {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Learning progress", style = MaterialTheme.typography.titleLarge)
+                Text("$completedCount / 53 lessons completed", style = MaterialTheme.typography.headlineSmall)
+                LinearProgressIndicator(
+                    progress = { (completedCount / 53f).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Text("${((completedCount / 53f).coerceIn(0f, 1f) * 100).toInt()}% completed")
+            }
+        }
+
+        ProfileSettingsSection("অভিজ্ঞতার স্তর", "তোমার বর্তমান Python দক্ষতা বেছে নাও।") {
+            ChoiceRow(listOf("beginner" to "Beginner", "intermediate" to "Intermediate", "advanced" to "Advanced"),
+                profile?.experienceLevel ?: "beginner", viewModel::saveExperienceLevel)
+        }
+        ProfileSettingsSection("অ্যাপের ভাষা", "পছন্দের interface language বেছে নাও।") {
+            ChoiceRow(listOf("en" to "English", "bn" to "বাংলা"), preferences.language, viewModel::setLanguage)
+            Text("ভাষার পছন্দ সংরক্ষিত হচ্ছে। সব screen-এর অনুবাদ integration এখনো সম্পূর্ণ হয়নি।",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        ProfileSettingsSection("Appearance", "System, Dark অথবা Light theme বেছে নাও।") {
+            ChoiceRow(listOf("system" to "System", "dark" to "Dark", "light" to "Light"),
+                preferences.theme, viewModel::setTheme)
+        }
+        ProfileSettingsSection("দৈনিক শেখার লক্ষ্য", "প্রতিদিন কত মিনিট Python শিখবে?") {
+            ChoiceRow(listOf("15" to "15 min", "30" to "30 min", "45" to "45 min", "60" to "60 min"),
+                preferences.dailyGoalMinutes.toString(), { viewModel.setDailyGoal(it.toInt()) })
+        }
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("ডেটা ও প্রাইভেসি", style = MaterialTheme.typography.titleMedium)
+                Text("Profile ও preferences এই device-এ localভাবে সংরক্ষিত হয়। App data clear বা uninstall করলে backup ছাড়া এগুলো হারিয়ে যেতে পারে।",
+                    style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+    }
+
+    if (showNameDialog) {
+        AlertDialog(
+            onDismissRequest = { showNameDialog = false },
+            title = { Text("তোমার নাম") },
+            text = { OutlinedTextField(value = draftName, onValueChange = { draftName = it.take(40) },
+                label = { Text("Display name") }, singleLine = true) },
+            confirmButton = { TextButton(onClick = {
+                viewModel.saveDisplayName(draftName)
+                showNameDialog = false
+            }) { Text("Save") } },
+            dismissButton = { TextButton(onClick = { showNameDialog = false }) { Text("Cancel") } }
+        )
+    }
+}
+
+@Composable
+private fun ProfileSettingsSection(title: String, subtitle: String, content: @Composable () -> Unit) {
+    Card {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            content()
+        }
+    }
+}
+
+@Composable
+private fun ChoiceRow(options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { (value, label) ->
+            FilterChip(selected = selected == value, onClick = { onSelect(value) }, label = { Text(label) })
+        }
     }
 }
