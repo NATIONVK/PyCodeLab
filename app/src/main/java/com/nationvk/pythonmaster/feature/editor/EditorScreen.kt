@@ -75,6 +75,8 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
     var fileMessage by remember { mutableStateOf<String?>(null) }
     var traceIndex by remember { mutableStateOf(0) }
     var breakpoints by remember { mutableStateOf(setOf<Int>()) }
+    var watchInput by remember { mutableStateOf("") }
+    var watchedVariables by remember { mutableStateOf(setOf<String>()) }
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
@@ -299,44 +301,85 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                         val trace = state.result?.trace.orEmpty()
                         val currentIndex = traceIndex.coerceIn(0, (trace.size - 1).coerceAtLeast(0))
                         val currentEvent = trace.getOrNull(currentIndex)
+                        val callStack = buildList {
+                            trace.take(currentIndex + 1).forEach { event ->
+                                when (event.type) {
+                                    "call" -> add(event.function)
+                                    "return" -> if (isNotEmpty()) removeAt(lastIndex)
+                                }
+                            }
+                        }
                         Column(Modifier.fillMaxSize().padding(8.dp)) {
                             Text("TRACE REPLAY  •  ${trace.size} events  •  ${breakpoints.size} breakpoints",
                                 color = Color(0xFFA78BFA), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                             if (trace.isEmpty()) {
-                                Text(if (state.isRunning) "Tracing Python execution…" else "Tap Trace to record execution. Then use Step, Continue and breakpoint controls to inspect the recorded run.",
+                                Text(if (state.isRunning) "Tracing Python execution…" else "Tap Trace to record execution. Step controls inspect the recorded run, not a live paused process.",
                                     color = Color(0xFFCBD5E1), fontSize = 11.sp, modifier = Modifier.padding(top = 10.dp))
                             } else {
-                                Row(Modifier.fillMaxWidth().padding(top = 7.dp), horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
                                     verticalAlignment = Alignment.CenterVertically) {
-                                    IdeButton("◀ Step", { traceIndex = (currentIndex - 1).coerceAtLeast(0) }, enabled = currentIndex > 0, compact = true)
-                                    IdeButton("Step ▶", { traceIndex = (currentIndex + 1).coerceAtMost(trace.lastIndex) }, enabled = currentIndex < trace.lastIndex, compact = true, accent = true)
+                                    IdeButton("Into", { traceIndex = (currentIndex + 1).coerceAtMost(trace.lastIndex) }, enabled = currentIndex < trace.lastIndex, compact = true, accent = true)
+                                    IdeButton("Over", {
+                                        val function = currentEvent?.function
+                                        val next = (currentIndex + 1 until trace.size).firstOrNull { trace[it].function == function && trace[it].type == "line" }
+                                        traceIndex = next ?: trace.lastIndex
+                                    }, enabled = currentIndex < trace.lastIndex, compact = true)
+                                    IdeButton("Out", {
+                                        val function = currentEvent?.function
+                                        val next = (currentIndex + 1 until trace.size).firstOrNull { trace[it].function != function && trace[it].type in listOf("line", "return") }
+                                        traceIndex = next ?: trace.lastIndex
+                                    }, enabled = currentIndex < trace.lastIndex, compact = true)
                                     IdeButton("Continue", {
                                         val next = (currentIndex + 1 until trace.size).firstOrNull { trace[it].line in breakpoints }
                                         traceIndex = next ?: trace.lastIndex
                                     }, enabled = currentIndex < trace.lastIndex, compact = true)
-                                    IdeButton("Breakpoint", {
-                                        currentEvent?.let { event ->
+                                }
+                                Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    IdeButton("◀ Back", { traceIndex = (currentIndex - 1).coerceAtLeast(0) }, enabled = currentIndex > 0, compact = true)
+                                    IdeButton("Next ▶", { traceIndex = (currentIndex + 1).coerceAtMost(trace.lastIndex) }, enabled = currentIndex < trace.lastIndex, compact = true)
+                                    currentEvent?.let { event ->
+                                        IdeButton(if (event.line in breakpoints) "Remove BP" else "Set BP", {
                                             breakpoints = if (event.line in breakpoints) breakpoints - event.line else breakpoints + event.line
-                                        }
-                                    }, enabled = currentEvent != null, compact = true)
+                                        }, compact = true)
+                                    }
                                 }
                                 currentEvent?.let { event ->
                                     Text("Event ${currentIndex + 1}/${trace.size}  •  ${event.type.uppercase()}  •  ${event.function}()  •  Line ${event.line}",
-                                        color = Color(0xFFFBBF24), fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
-                                    Text(if (event.line in breakpoints) "● Breakpoint set on line ${event.line}" else "No breakpoint on this line",
-                                        color = Color(0xFF9CA3AF), fontSize = 10.sp)
-                                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 5.dp)) {
-                                        if (event.variables.isEmpty()) Text("No local variables at this event.", color = Color(0xFF9CA3AF), fontSize = 11.sp)
-                                        event.variables.forEach { (name, value) ->
-                                            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                                                Text(name, color = Color(0xFF93C5FD), fontFamily = FontFamily.Monospace, fontSize = 11.sp)
-                                                Text(value, color = IdeText, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
+                                        color = Color(0xFFFBBF24), fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+                                    Row(Modifier.fillMaxWidth().weight(1f).padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                                            Text("CALL STACK", color = Color(0xFFA78BFA), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                                            if (callStack.isEmpty()) Text("Global scope", color = Color(0xFF9CA3AF), fontSize = 10.sp)
+                                            callStack.forEachIndexed { index, function ->
+                                                Text((if (index == callStack.lastIndex) "▸ " else "  ") + function + "()",
+                                                    color = if (index == callStack.lastIndex) Color(0xFFFBBF24) else IdeText,
+                                                    fontFamily = FontFamily.Monospace, fontSize = 10.sp)
+                                            }
+                                            Text("WATCH", color = Color(0xFFA78BFA), fontSize = 9.sp, fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(top = 10.dp))
+                                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                                                OutlinedTextField(value = watchInput, onValueChange = { watchInput = it },
+                                                    modifier = Modifier.weight(1f), singleLine = true, placeholder = { Text("variable name") })
+                                                IdeButton("+", {
+                                                    val name = watchInput.trim()
+                                                    if (name.matches(Regex("[A-Za-z_][A-Za-z0-9_]*"))) watchedVariables = watchedVariables + name
+                                                    watchInput = ""
+                                                }, enabled = watchInput.isNotBlank(), compact = true)
+                                            }
+                                            watchedVariables.forEach { name ->
+                                                Text("$name = ${event.variables[name] ?: "<not in this frame>"}",
+                                                    color = Color(0xFF93C5FD), fontFamily = FontFamily.Monospace, fontSize = 10.sp)
                                             }
                                         }
-                                        event.exception?.let { Text("Exception: " + it, color = Color(0xFFFCA5A5), fontSize = 11.sp) }
-                                        Text("Recorded output: " + state.result?.output.orEmpty(), color = Color(0xFF9CA3AF), fontSize = 10.sp, modifier = Modifier.padding(top = 8.dp))
-                                        state.result?.error?.let { Text(it, color = Color(0xFFFCA5A5), fontSize = 10.sp) }
-                                        if (state.result?.traceTruncated == true) Text("Trace capped at 500 events.", color = Color(0xFFFBBF24), fontSize = 10.sp)
+                                        Column(Modifier.weight(1.15f).verticalScroll(rememberScrollState())) {
+                                            Text("LOCAL VARIABLES", color = Color(0xFFA78BFA), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                                            if (event.variables.isEmpty()) Text("No local variables.", color = Color(0xFF9CA3AF), fontSize = 10.sp)
+                                            event.variables.forEach { (name, value) ->
+                                                Text("$name = $value", color = IdeText, fontFamily = FontFamily.Monospace, fontSize = 10.sp)
+                                            }
+                                            event.exception?.let { Text("Exception: $it", color = Color(0xFFFCA5A5), fontSize = 10.sp) }
+                                            if (state.result?.traceTruncated == true) Text("Trace capped at 500 events.", color = Color(0xFFFBBF24), fontSize = 10.sp)
+                                        }
                                     }
                                 }
                             }
