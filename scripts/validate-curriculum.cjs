@@ -62,8 +62,8 @@ for (const level of curriculum.levels ?? []) {
     }
 
     if (level.number === 1) {
-      if (!Array.isArray(lesson.codeExamples) || lesson.codeExamples.length < 3) {
-        errors.push(`${label}: Level 1 lesson needs at least three additional code examples`);
+      if (!Array.isArray(lesson.codeExamples) || lesson.codeExamples.length < 5 || lesson.codeExamples.length > 10) {
+        errors.push(`${label}: Level 1 lesson must contain between 5 and 10 progressive code examples`);
       } else if (lesson.codeExamples.some(sample =>
         !sample?.title?.en?.trim() || !sample?.title?.bn?.trim() ||
         !sample?.code?.trim() || !sample?.expectedOutput?.trim() ||
