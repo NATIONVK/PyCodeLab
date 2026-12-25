@@ -134,6 +134,40 @@ class EditorViewModel @Inject constructor(
         }
     }
 
+    fun duplicateActiveFile(newPath: String) {
+        val before = _uiState.value
+        val name = before.projectName ?: run {
+            _uiState.value = before.copy(projectMessage = "Create or open a project first.")
+            return
+        }
+        if (before.isProjectBusy) return
+        viewModelScope.launch {
+            _uiState.value = before.copy(isProjectBusy = true, projectMessage = null)
+            runCatching {
+                saveActiveIfDirty(before)
+                val project = LocalProject(name)
+                val duplicate = projectRepository.createFile(project, newPath)
+                projectRepository.saveFile(project, duplicate.relativePath, before.sourceCode)
+                duplicate to projectRepository.listFiles(project)
+            }.onSuccess { (duplicate, files) ->
+                _uiState.value = _uiState.value.copy(
+                    activeFilePath = duplicate.relativePath,
+                    sourceCode = before.sourceCode,
+                    savedSourceCode = before.sourceCode,
+                    projectFiles = files,
+                    isProjectBusy = false,
+                    result = null,
+                    projectMessage = "Duplicated to " + duplicate.relativePath + "."
+                )
+            }.onFailure {
+                _uiState.value = _uiState.value.copy(
+                    isProjectBusy = false,
+                    projectMessage = it.message ?: "Could not duplicate file."
+                )
+            }
+        }
+    }
+
     fun openProjectFile(file: LocalProjectFile) {
         val before = _uiState.value
         val name = before.projectName ?: return
