@@ -110,7 +110,8 @@ class BackupRepository @Inject constructor(
         }
 
         val profileObject = root.optJSONObject("profile")
-        val profile = profileObject?.let(::profileFromJson)
+            ?: error("Backup is missing its learner profile.")
+        val profile = profileFromJson(profileObject)
         val preferences = preferencesFromJson(root.getJSONObject("preferences"))
 
         // All content is parsed and validated before existing user data is touched.
