@@ -44,6 +44,7 @@ class BackupRepository @Inject constructor(
 
     suspend fun exportTo(uri: Uri): BackupSummary {
         val profile = database.userProfileDao().observeProfile().first()
+            ?: UserProfileEntity().also { database.userProfileDao().upsert(it) }
         val lessons = database.lessonProgressDao().getAllForBackup()
         val quizzes = database.quizAttemptDao().getAllForBackup()
         val preferences = preferencesStore.preferences.first()
