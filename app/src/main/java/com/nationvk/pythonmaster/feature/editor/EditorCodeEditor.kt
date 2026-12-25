@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import org.json.JSONObject
 
-private class EditorBridge(context: Context, private val onCodeChanged: (String) -> Unit) {\n    private val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager\n\n    @JavascriptInterface\n    fun copyToClipboard(text: String) {\n        clipboard.setPrimaryClip(ClipData.newPlainText("Python code", text))\n    }\n\n    @JavascriptInterface\n    fun readClipboard(): String = clipboard.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+private class EditorBridge(context: Context, private val onCodeChanged: (String) -> Unit) {\n    private val appContext = context.applicationContext\n    private val clipboard = appContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager\n\n    @JavascriptInterface\n    fun copyToClipboard(text: String) {\n        clipboard.setPrimaryClip(ClipData.newPlainText("Python code", text))\n    }\n\n    @JavascriptInterface\n    fun readClipboard(): String = clipboard.primaryClip?.getItemAt(0)?.coerceToText(appContext)?.toString().orEmpty()
     @JavascriptInterface
     fun onCodeChanged(code: String) {
         onCodeChanged.invoke(code)
