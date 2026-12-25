@@ -9,9 +9,6 @@ import com.nationvk.pythonmaster.data.local.UserProfileEntity
 import com.nationvk.pythonmaster.data.preferences.AppPreferences
 import com.nationvk.pythonmaster.data.preferences.PreferencesStore
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
@@ -46,7 +43,7 @@ class ProfileViewModel @Inject constructor(
     val completedCount = progressDao.observeCompletedCount().stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5_000), 0
     )
-    val insights = completedLessons.map(::calculateInsights).stateIn(
+    val insights = completedLessons.map(LearningInsightsCalculator::calculate).stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5_000), LearningInsights()
     )
 
@@ -96,35 +93,4 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    private fun calculateInsights(items: List<LessonProgressEntity>): LearningInsights {
-        val zone = ZoneId.systemDefault()
-        val today = LocalDate.now(zone)
-        fun dateOf(item: LessonProgressEntity): LocalDate =
-            Instant.ofEpochMilli(item.completedAtEpochMillis).atZone(zone).toLocalDate()
-
-        val dates = items.map(::dateOf).toSet()
-        var streak = 0
-        var cursor = today
-        if (cursor !in dates) cursor = cursor.minusDays(1)
-        while (cursor in dates) {
-            streak++
-            cursor = cursor.minusDays(1)
-        }
-
-        val weekStart = today.minusDays(6)
-        val monthStart = today.withDayOfMonth(1)
-        val weekly = items.filter { !dateOf(it).isBefore(weekStart) && !dateOf(it).isAfter(today) }
-        val counts = (0..6).map { offset ->
-            val day = weekStart.plusDays(offset.toLong())
-            weekly.count { dateOf(it) == day }
-        }
-        return LearningInsights(
-            currentStreakDays = streak,
-            activeDaysThisWeek = dates.count { !it.isBefore(weekStart) && !it.isAfter(today) },
-            lessonsThisWeek = weekly.size,
-            lessonsThisMonth = items.count { !dateOf(it).isBefore(monthStart) && !dateOf(it).isAfter(today) },
-            lessonsToday = items.count { dateOf(it) == today },
-            weeklyLessonCounts = counts
-        )
-    }
 }
