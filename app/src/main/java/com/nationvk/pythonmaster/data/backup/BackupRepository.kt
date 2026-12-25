@@ -140,11 +140,11 @@ class BackupRepository @Inject constructor(
             database.lessonProgressDao().insertAllForRestore(lessons)
             database.quizAttemptDao().deleteAllForRestore()
             if (quizzes.isNotEmpty()) database.quizAttemptDao().insertAllForRestore(quizzes)
-            if (profile != null) database.userProfileDao().upsert(profile)
+            database.userProfileDao().upsert(profile)
         }
         projectRepository.replaceAllProjects(projects)
         preferencesStore.restorePreferences(preferences)
-        return BackupSummary(lessons.size, quizzes.size, profile != null)
+        return BackupSummary(lessons.size, quizzes.size, projects.size, true)
     }
 
     private fun profileToJson(value: UserProfileEntity) = JSONObject()
