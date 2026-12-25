@@ -270,6 +270,9 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                         }
                     }
                 }
+                if (activePanel == "DEBUG") IdeButton("Trace", {
+                    viewModel.runDebugCode()
+                }, enabled = !state.isRunning, compact = true, accent = true)
                 IdeButton("Clear", {
                     if (activePanel == "HISTORY") viewModel.clearExecutionHistory() else viewModel.clearResult()
                 }, compact = true)
@@ -283,7 +286,31 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                             color = Color(0xFF9CA3AF), fontSize = 10.sp, modifier = Modifier.padding(top = 4.dp))
                     }
                     "ERRORS" -> TerminalText(state.result?.error ?: state.result?.stderr ?: "No errors.", state.result?.success == false)
-                    "DEBUG" -> TerminalText("Execution tracing is available in the runtime. Interactive breakpoints and stepping are part of a later upgrade.")
+                    "DEBUG" -> {
+                        val trace = state.result?.trace.orEmpty()
+                        val debugText = buildString {
+                            if (state.isRunning) append("Tracing Python execution…")
+                            else if (trace.isEmpty()) append("Tap Trace to execute this file line by line and inspect variables.")
+                            else {
+                                append("Execution trace • ").append(trace.size).append(" events\\n\\n")
+                                trace.forEachIndexed { index, event ->
+                                    append("#").append(index + 1).append("  ")
+                                        .append(event.type.uppercase()).append("  ")
+                                        .append(event.function).append("()  •  line ").append(event.line).append("\\n")
+                                    if (event.variables.isNotEmpty()) {
+                                        event.variables.forEach { (name, value) ->
+                                            append("    ").append(name).append(" = ").append(value).append("\\n")
+                                        }
+                                    } else append("    No local variables\\n")
+                                    event.exception?.let { append("    Exception: ").append(it).append("\\n") }
+                                    append("\\n")
+                                }
+                                if (state.result?.traceTruncated == true) append("Trace limit reached. Only the first 500 events are shown.\\n")
+                                state.result?.error?.let { append("\\nTraceback\\n").append(it) }
+                            }
+                        }
+                        TerminalText(debugText, state.result?.success == false)
+                    }
                     "HISTORY" -> TerminalText(
                         state.executionHistory.mapIndexed { index, entry ->
                             val result = entry.result
