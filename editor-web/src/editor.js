@@ -10,13 +10,20 @@ import { openSearchPanel, searchKeymap } from "@codemirror/search";
 let view;
 const themeSlot = new Compartment();
 const fontSlot = new Compartment();
-const pythonWords = [
+const pythonKeywords = [
   "False","None","True","and","as","assert","async","await","break","class","continue",
   "def","del","elif","else","except","finally","for","from","global","if","import","in",
-  "is","lambda","nonlocal","not","or","pass","raise","return","try","while","with","yield",
-  "print","input","len","range","list","dict","tuple","set","str","int","float","bool",
-  "sum","min","max","enumerate","zip","open","self"
+  "is","lambda","nonlocal","not","or","pass","raise","return","try","while","with","yield"
 ];
+const pythonBuiltins = [
+  "abs","all","any","bin","bool","breakpoint","bytearray","bytes","callable","chr","classmethod",
+  "compile","complex","dict","dir","divmod","enumerate","eval","filter","float","format","frozenset",
+  "getattr","hasattr","hash","help","hex","id","input","int","isinstance","issubclass","iter","len",
+  "list","map","max","min","next","object","oct","open","ord","pow","print","property"," range ",
+  "repr","reversed","round","set","setattr","slice","sorted","staticmethod","str","sum","super",
+  "tuple","type","vars","zip"
+].map(word => word.trim()).filter(Boolean);
+const pythonCommon = ["self","__name__","__main__","__init__","Exception","ValueError","TypeError","IndexError","KeyError","FileNotFoundError"];
 const preferenceStore = {
   get(key, fallback) { try { const value = localStorage.getItem("pm.editor." + key); return value == null ? fallback : value; } catch (_) { return fallback; } },
   set(key, value) { try { localStorage.setItem("pm.editor." + key, String(value)); } catch (_) {} }
@@ -52,7 +59,11 @@ function updateCursor() {
   const head = view.state.selection.main.head;
   const line = view.state.doc.lineAt(head);
   const status = document.getElementById("status");
-  if (status) status.textContent = `Ln ${line.number}, Col ${head - line.from + 1}`;
+  if (status) {
+    const selection = view.state.selection.main;
+    const selected = selection.to - selection.from;
+    status.textContent = `Ln ${line.number}, Col ${head - line.from + 1}${selected ? ` · ${selected} selected` : ""} · Python`;
+  }
 }
 function setEditorValue(value) {
   if (!view) return;
@@ -82,7 +93,13 @@ function createEditor(initialValue) {
         override: [context => {
           const word = context.matchBefore(/[\w$]+/);
           if (!word || (word.from === word.to && !context.explicit)) return null;
-          return { from: word.from, options: pythonWords.map(label => ({ label, type: "keyword" })) };
+          const query = word.text.toLowerCase();
+          const options = [
+            ...pythonKeywords.map(label => ({ label, type: "keyword", boost: 2 })),
+            ...pythonBuiltins.map(label => ({ label, type: "function" })),
+            ...pythonCommon.map(label => ({ label, type: "variable" }))
+          ];
+          return { from: word.from, options: options.filter(item => item.label.toLowerCase().startsWith(query)) };
         }]
       }),
       themeSlot.of(themeExtension(currentTheme)),
@@ -133,7 +150,7 @@ function installToolbar() {
   if (!toolbar || toolbar.dataset.enhanced === "true") return;
   toolbar.dataset.enhanced = "true";
   toolbar.append(
-    toolbarButton("Find / Replace", () => view && openSearchPanel(view)),
+    toolbarButton("Find / Replace", () => { if (view) { openSearchPanel(view); view.focus(); } }, "Find text and replace matches (Ctrl+F)"),
     toolbarButton("Fold / Unfold", () => { if (view && !foldCode(view)) unfoldCode(view); }),
     toolbarButton("Indent +", () => view && indentMore(view)),
     toolbarButton("Indent −", () => view && indentLess(view)),
@@ -143,7 +160,7 @@ function installToolbar() {
     toolbarButton("Paste", async () => { if (!view) return; try { const text = window.EditorBridge ? window.EditorBridge.readClipboard() : await navigator.clipboard.readText(); const range = view.state.selection.main; view.dispatch({ changes: { from: range.from, to: range.to, insert: text }, selection: { anchor: range.from + text.length } }); view.focus(); } catch (_) { view.focus(); } }),
     toolbarButton("A−", () => changeFont(-1), "Decrease editor font size"),
     toolbarButton("A+", () => changeFont(1), "Increase editor font size"),
-    toolbarButton("Theme", () => changeTheme(currentTheme === "cosmic" ? "light" : currentTheme === "light" ? "amoled" : "cosmic")),
+    toolbarButton("Theme", () => changeTheme(currentTheme === "cosmic" ? "light" : currentTheme === "light" ? "amoled" : "cosmic"), "Cycle Cosmic, Light and AMOLED themes"),
     toolbarButton("Fullscreen", () => {
       const workspace = document.querySelector(".workspace");
       if (workspace) workspace.classList.toggle("editor-fullscreen");
