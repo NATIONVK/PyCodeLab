@@ -5712,6 +5712,92 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "ভুল হলে Program থেমে না গিয়ে সামলানো",
+                "bn": "ভুল হলে Program থেমে না গিয়ে সামলানো"
+              },
+              "code": "try:\n    number = int(\"hello\")\n    print(number)\nexcept ValueError:\n    print(\"এটা সংখ্যা নয়\")",
+              "expectedOutput": "এটা সংখ্যা নয়",
+              "explanation": {
+                "en": "int() দিয়ে hello-কে সংখ্যায় বদলানো যায় না, তাই ValueError হয়। except সেই ভুলটা ধরে নিজের বার্তা দেখায়। Program হঠাৎ বন্ধ হয়ে যায় না।",
+                "bn": "int() দিয়ে hello-কে সংখ্যায় বদলানো যায় না, তাই ValueError হয়। except সেই ভুলটা ধরে নিজের বার্তা দেখায়। Program হঠাৎ বন্ধ হয়ে যায় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "একাধিক ধরনের ভুল সামলানো",
+                "bn": "একাধিক ধরনের ভুল সামলানো"
+              },
+              "code": "try:\n    numbers = [10, 20, 30]\n    index = int(\"5\")\n    print(numbers[index])\nexcept ValueError:\n    print(\"Index অবশ্যই সংখ্যা হতে হবে\")\nexcept IndexError:\n    print(\"এই Index-এ কোনো item নেই\")",
+              "expectedOutput": "এই Index-এ কোনো item নেই",
+              "explanation": {
+                "en": "এখানে index সংখ্যায় বদলেছে, কিন্তু list-এ 5 নম্বর index নেই। তাই ValueError নয়, IndexError block চলে। কোন ভুল হয়েছে তার ওপর কোন except চলবে তা নির্ভর করে।",
+                "bn": "এখানে index সংখ্যায় বদলেছে, কিন্তু list-এ 5 নম্বর index নেই। তাই ValueError নয়, IndexError block চলে। কোন ভুল হয়েছে তার ওপর কোন except চলবে তা নির্ভর করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "try, except ও else",
+                "bn": "try, except ও else"
+              },
+              "code": "try:\n    age = int(\"21\")\nexcept ValueError:\n    print(\"ভুল বয়স\")\nelse:\n    print(\"তোমার বয়স:\", age)",
+              "expectedOutput": "তোমার বয়স: 21",
+              "explanation": {
+                "en": "কোনো exception না ঘটলে else block চলে। তাই সফলভাবে বয়স integer হওয়ার পরেই আমরা সেটি দেখাচ্ছি।",
+                "bn": "কোনো exception না ঘটলে else block চলে। তাই সফলভাবে বয়স integer হওয়ার পরেই আমরা সেটি দেখাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "finally দিয়ে কাজ গুছিয়ে শেষ করা",
+                "bn": "finally দিয়ে কাজ গুছিয়ে শেষ করা"
+              },
+              "code": "try:\n    result = 10 / 2\n    print(result)\nexcept ZeroDivisionError:\n    print(\"শূন্য দিয়ে ভাগ করা যায় না\")\nfinally:\n    print(\"হিসাব শেষ\")",
+              "expectedOutput": "5.0\nহিসাব শেষ",
+              "explanation": {
+                "en": "ভাগ ঠিক হোক বা ভুল হোক, finally block চলবে। কোনো কাজ শেষে cleanup বা শেষের বার্তা দেখাতে এটি কাজে লাগে।",
+                "bn": "ভাগ ঠিক হোক বা ভুল হোক, finally block চলবে। কোনো কাজ শেষে cleanup বা শেষের বার্তা দেখাতে এটি কাজে লাগে।"
+              }
+            },
+            {
+              "title": {
+                "en": "নিজে থেকে Exception তৈরি করা",
+                "bn": "নিজে থেকে Exception তৈরি করা"
+              },
+              "code": "def check_age(age):\n    if age < 0:\n        raise ValueError(\"বয়স ঋণাত্মক হতে পারে না\")\n    return \"ঠিক আছে\"\n\ntry:\n    print(check_age(-2))\nexcept ValueError as error:\n    print(error)",
+              "expectedOutput": "বয়স ঋণাত্মক হতে পারে না",
+              "explanation": {
+                "en": "সব ভুল Python নিজে থেকে ধরতে পারে না। আমাদের নিয়ম ভাঙলে raise দিয়ে নিজেরাই ValueError তুলতে পারি, আর except as error দিয়ে তার বার্তা পড়তে পারি।",
+                "bn": "সব ভুল Python নিজে থেকে ধরতে পারে না। আমাদের নিয়ম ভাঙলে raise দিয়ে নিজেরাই ValueError তুলতে পারি, আর except as error দিয়ে তার বার্তা পড়তে পারি।"
+              }
+            },
+            {
+              "title": {
+                "en": "নিজের Exception Class বানানো",
+                "bn": "নিজের Exception Class বানানো"
+              },
+              "code": "class LowBalanceError(Exception):\n    pass\n\ndef withdraw(balance, amount):\n    if amount > balance:\n        raise LowBalanceError(\"Balance যথেষ্ট নয়\")\n    return balance - amount\n\ntry:\n    print(withdraw(500, 700))\nexcept LowBalanceError as error:\n    print(error)",
+              "expectedOutput": "Balance যথেষ্ট নয়",
+              "explanation": {
+                "en": "এখানে LowBalanceError নামে নিজের exception বানিয়েছি। টাকা তোলার পরিমাণ balance-এর চেয়ে বেশি হলে সেই নির্দিষ্ট exception তুলছি। বড় project-এ নিজের নিয়মের ভুল আলাদা করে বোঝাতে এটি কাজে লাগে।",
+                "bn": "এখানে LowBalanceError নামে নিজের exception বানিয়েছি। টাকা তোলার পরিমাণ balance-এর চেয়ে বেশি হলে সেই নির্দিষ্ট exception তুলছি। বড় project-এ নিজের নিয়মের ভুল আলাদা করে বোঝাতে এটি কাজে লাগে।"
+              }
+            },
+            {
+              "title": {
+                "en": "একটি Function-এ নিরাপদ হিসাব",
+                "bn": "একটি Function-এ নিরাপদ হিসাব"
+              },
+              "code": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"শূন্য দিয়ে ভাগ করা যাবে না\"\n\nprint(safe_divide(12, 3))\nprint(safe_divide(12, 0))",
+              "expectedOutput": "4.0\nশূন্য দিয়ে ভাগ করা যাবে না",
+              "explanation": {
+                "en": "একই function দুই অবস্থাই সামলাচ্ছে। স্বাভাবিক ভাগ হলে ফল return করছে, আর divisor শূন্য হলে বুঝতে সুবিধা হয় এমন বার্তা দিচ্ছে।",
+                "bn": "একই function দুই অবস্থাই সামলাচ্ছে। স্বাভাবিক ভাগ হলে ফল return করছে, আর divisor শূন্য হলে বুঝতে সুবিধা হয় এমন বার্তা দিচ্ছে।"
+              }
+            }
           ]
         },
         {
@@ -5861,6 +5947,92 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "File-এ লেখা",
+                "bn": "File-এ লেখা"
+              },
+              "code": "with open(\"hello.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"আমি Python শিখছি\")\nprint(\"লেখা শেষ\")",
+              "expectedOutput": "লেখা শেষ",
+              "explanation": {
+                "en": "w mode-এ file খুললে নতুন লেখা যায়। file.write() দিয়ে text রেখেছি। with block শেষ হলে file নিজে থেকেই close হয়ে যায়।",
+                "bn": "w mode-এ file খুললে নতুন লেখা যায়। file.write() দিয়ে text রেখেছি। with block শেষ হলে file নিজে থেকেই close হয়ে যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "File থেকে পুরো লেখা পড়া",
+                "bn": "File থেকে পুরো লেখা পড়া"
+              },
+              "code": "with open(\"hello.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Python Master\")\n\nwith open(\"hello.txt\", \"r\", encoding=\"utf-8\") as file:\n    content = file.read()\n\nprint(content)",
+              "expectedOutput": "Python Master",
+              "explanation": {
+                "en": "প্রথমে file-এ text লিখেছি, পরে r mode-এ খুলে read() দিয়ে সব লেখা পড়েছি। read() পুরো content একসঙ্গে দেয়।",
+                "bn": "প্রথমে file-এ text লিখেছি, পরে r mode-এ খুলে read() দিয়ে সব লেখা পড়েছি। read() পুরো content একসঙ্গে দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "আগের লেখার সঙ্গে নতুন লেখা যোগ",
+                "bn": "আগের লেখার সঙ্গে নতুন লেখা যোগ"
+              },
+              "code": "with open(\"diary.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"আজ Python শিখলাম।\\n\")\n\nwith open(\"diary.txt\", \"a\", encoding=\"utf-8\") as file:\n    file.write(\"আজ file handling শিখলাম।\\n\")\n\nwith open(\"diary.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read(), end=\"\")",
+              "expectedOutput": "আজ Python শিখলাম।\nআজ file handling শিখলাম।",
+              "explanation": {
+                "en": "a mode মানে append। এতে আগের লেখা মুছে যায় না, একদম শেষে নতুন লেখা যোগ হয়। Diary বা log রাখার সময় এটি কাজে লাগে।",
+                "bn": "a mode মানে append। এতে আগের লেখা মুছে যায় না, একদম শেষে নতুন লেখা যোগ হয়। Diary বা log রাখার সময় এটি কাজে লাগে।"
+              }
+            },
+            {
+              "title": {
+                "en": "একবারে একটি করে Line পড়া",
+                "bn": "একবারে একটি করে Line পড়া"
+              },
+              "code": "with open(\"names.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Asha\\nRafi\\nMina\\n\")\n\nwith open(\"names.txt\", \"r\", encoding=\"utf-8\") as file:\n    for line in file:\n        print(line.strip())",
+              "expectedOutput": "Asha\nRafi\nMina",
+              "explanation": {
+                "en": "File object-এর ওপর loop চালালে একবারে একটি line পাওয়া যায়। strip() line-এর শেষে থাকা newline সরিয়ে দেয়। বড় file পড়ার সময় সব লেখা একসঙ্গে memory-তে না তুলেও কাজ করা যায়।",
+                "bn": "File object-এর ওপর loop চালালে একবারে একটি line পাওয়া যায়। strip() line-এর শেষে থাকা newline সরিয়ে দেয়। বড় file পড়ার সময় সব লেখা একসঙ্গে memory-তে না তুলেও কাজ করা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "File-এর মধ্যে নির্দিষ্ট শব্দ খোঁজা",
+                "bn": "File-এর মধ্যে নির্দিষ্ট শব্দ খোঁজা"
+              },
+              "code": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Python is easy.\\nI practice every day.\\n\")\n\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    for line_number, line in enumerate(file, start=1):\n        if \"practice\" in line:\n            print(line_number, line.strip())",
+              "expectedOutput": "2 I practice every day.",
+              "explanation": {
+                "en": "enumerate() line-এর সঙ্গে তার নম্বরও দেয়। প্রতিটি line-এ practice আছে কি না দেখে মিল পাওয়া line-এর নম্বর ও লেখা দেখিয়েছি।",
+                "bn": "enumerate() line-এর সঙ্গে তার নম্বরও দেয়। প্রতিটি line-এ practice আছে কি না দেখে মিল পাওয়া line-এর নম্বর ও লেখা দেখিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "File না থাকলে সামলানো",
+                "bn": "File না থাকলে সামলানো"
+              },
+              "code": "try:\n    with open(\"missing_note.txt\", \"r\", encoding=\"utf-8\") as file:\n        print(file.read())\nexcept FileNotFoundError:\n    print(\"File পাওয়া যায়নি\")",
+              "expectedOutput": "File পাওয়া যায়নি",
+              "explanation": {
+                "en": "যে file নেই সেটি পড়তে গেলে FileNotFoundError হয়। try-except দিয়ে এই অবস্থাটা সামলালে app বন্ধ না হয়ে ব্যবহারকারীকে পরিষ্কার বার্তা দিতে পারে।",
+                "bn": "যে file নেই সেটি পড়তে গেলে FileNotFoundError হয়। try-except দিয়ে এই অবস্থাটা সামলালে app বন্ধ না হয়ে ব্যবহারকারীকে পরিষ্কার বার্তা দিতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "JSON File-এ Structured Data রাখা",
+                "bn": "JSON File-এ Structured Data রাখা"
+              },
+              "code": "import json\n\nstudent = {\"name\": \"Asha\", \"score\": 85}\nwith open(\"student.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(student, file, ensure_ascii=False)\n\nwith open(\"student.json\", \"r\", encoding=\"utf-8\") as file:\n    loaded = json.load(file)\n\nprint(loaded[\"name\"])\nprint(loaded[\"score\"])",
+              "expectedOutput": "Asha\n85",
+              "explanation": {
+                "en": "JSON দিয়ে dictionary বা list-এর মতো data file-এ রাখা যায়। dump() data file-এ লেখে, আর load() file থেকে আবার Python data বানায়। ছোট app-এর settings বা record সংরক্ষণে এটি কাজে লাগে।",
+                "bn": "JSON দিয়ে dictionary বা list-এর মতো data file-এ রাখা যায়। dump() data file-এ লেখে, আর load() file থেকে আবার Python data বানায়। ছোট app-এর settings বা record সংরক্ষণে এটি কাজে লাগে।"
+              }
+            }
           ]
         },
         {
@@ -6009,6 +6181,92 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি Module Import করা",
+                "bn": "একটি Module Import করা"
+              },
+              "code": "import math\n\nprint(math.sqrt(64))\nprint(math.pi)",
+              "expectedOutput": "8.0\n3.141592653589793",
+              "explanation": {
+                "en": "Python-এর math module-এ গণিতের দরকারি function ও constant আছে। import করার পর math.sqrt() বা math.pi দিয়ে ব্যবহার করতে পারি।",
+                "bn": "Python-এর math module-এ গণিতের দরকারি function ও constant আছে। import করার পর math.sqrt() বা math.pi দিয়ে ব্যবহার করতে পারি।"
+              }
+            },
+            {
+              "title": {
+                "en": "শুধু দরকারি Function আনা",
+                "bn": "শুধু দরকারি Function আনা"
+              },
+              "code": "from statistics import mean, median\n\nscores = [70, 80, 90, 100]\nprint(mean(scores))\nprint(median(scores))",
+              "expectedOutput": "85\n85.0",
+              "explanation": {
+                "en": "পুরো module-এর নাম বারবার না লিখে from ... import দিয়ে নির্দিষ্ট function আনা যায়। এখানে গড় ও মাঝের মান বের করেছি।",
+                "bn": "পুরো module-এর নাম বারবার না লিখে from ... import দিয়ে নির্দিষ্ট function আনা যায়। এখানে গড় ও মাঝের মান বের করেছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Module-কে ছোট নামে ব্যবহার",
+                "bn": "Module-কে ছোট নামে ব্যবহার"
+              },
+              "code": "import datetime as dt\n\nexam_day = dt.date(2027, 1, 15)\nprint(exam_day.year)\nprint(exam_day.month)\nprint(exam_day.day)",
+              "expectedOutput": "2027\n1\n15",
+              "explanation": {
+                "en": "as dt দিয়ে datetime module-কে ছোট নামে ডেকেছি। Date তৈরি করে তার year, month, day আলাদা করে পাওয়া যায়।",
+                "bn": "as dt দিয়ে datetime module-কে ছোট নামে ডেকেছি। Date তৈরি করে তার year, month, day আলাদা করে পাওয়া যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "নিজের Module বানানোর ধারণা",
+                "bn": "নিজের Module বানানোর ধারণা"
+              },
+              "code": "def greet(name):\n    return f\"Hello, {name}!\"\n\nmessage = greet(\"Joy\")\nprint(message)",
+              "expectedOutput": "Hello, Joy!",
+              "explanation": {
+                "en": "একটি Python file-এ এমন function লিখে রাখলে অন্য file থেকে সেটি import করা যায়। এই উদাহরণে module-এর ভেতরে রাখা যায় এমন reusable function দেখানো হয়েছে।",
+                "bn": "একটি Python file-এ এমন function লিখে রাখলে অন্য file থেকে সেটি import করা যায়। এই উদাহরণে module-এর ভেতরে রাখা যায় এমন reusable function দেখানো হয়েছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Module সরাসরি চালানো হয়েছে কি না বোঝা",
+                "bn": "Module সরাসরি চালানো হয়েছে কি না বোঝা"
+              },
+              "code": "def add(a, b):\n    return a + b\n\nif __name__ == \"__main__\":\n    print(add(5, 7))",
+              "expectedOutput": "12",
+              "explanation": {
+                "en": "কোনো file সরাসরি run করলে __name__ হয় __main__। অন্য file থেকে import করলে এই অংশ চলে না। তাই test বা demo code আলাদা রাখতে এটি খুব কাজে লাগে।",
+                "bn": "কোনো file সরাসরি run করলে __name__ হয় __main__। অন্য file থেকে import করলে এই অংশ চলে না। তাই test বা demo code আলাদা রাখতে এটি খুব কাজে লাগে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Module কোথা থেকে এসেছে দেখা",
+                "bn": "Module কোথা থেকে এসেছে দেখা"
+              },
+              "code": "import math\n\nprint(math.__name__)\nprint(math.__file__ is None)",
+              "expectedOutput": "math\nTrue",
+              "explanation": {
+                "en": "__name__ দিয়ে module-এর নাম জানা যায়। Built-in module-এর ক্ষেত্রে __file__ নাও থাকতে পারে, তাই এখানে None কি না পরীক্ষা করেছি।",
+                "bn": "__name__ দিয়ে module-এর নাম জানা যায়। Built-in module-এর ক্ষেত্রে __file__ নাও থাকতে পারে, তাই এখানে None কি না পরীক্ষা করেছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Pathlib দিয়ে File Path সামলানো",
+                "bn": "Pathlib দিয়ে File Path সামলানো"
+              },
+              "code": "from pathlib import Path\n\npath = Path(\"notes\") / \"lesson.txt\"\nprint(path.name)\nprint(path.suffix)\nprint(path.parent)",
+              "expectedOutput": "lesson.txt\n.txt\nnotes",
+              "explanation": {
+                "en": "Pathlib দিয়ে file path তৈরি ও বিশ্লেষণ করা যায়। / operator দিয়ে path-এর অংশ জোড়া লাগানো যায়, যা Windows ও Linux-এ path separator নিজে সামলায়।",
+                "bn": "Pathlib দিয়ে file path তৈরি ও বিশ্লেষণ করা যায়। / operator দিয়ে path-এর অংশ জোড়া লাগানো যায়, যা Windows ও Linux-এ path separator নিজে সামলায়।"
+              }
             }
           ]
         },
@@ -6172,6 +6430,104 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Iterable থেকে Iterator বানানো",
+                "bn": "Iterable থেকে Iterator বানানো"
+              },
+              "code": "names = [\"Asha\", \"Rafi\", \"Mina\"]\nname_iterator = iter(names)\n\nprint(next(name_iterator))\nprint(next(name_iterator))",
+              "expectedOutput": "Asha\nRafi",
+              "explanation": {
+                "en": "List হলো iterable। iter() দিয়ে এর iterator বানালে next() প্রতিবার পরের একটি item দেয়।",
+                "bn": "List হলো iterable। iter() দিয়ে এর iterator বানালে next() প্রতিবার পরের একটি item দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Iterator শেষ হলে কী হয়",
+                "bn": "Iterator শেষ হলে কী হয়"
+              },
+              "code": "numbers = iter([10, 20])\n\nprint(next(numbers))\nprint(next(numbers))\n\ntry:\n    print(next(numbers))\nexcept StopIteration:\n    print(\"আর কোনো item নেই\")",
+              "expectedOutput": "10\n20\nআর কোনো item নেই",
+              "explanation": {
+                "en": "Iterator-এর সব item শেষ হলে next() StopIteration তোলে। সাধারণত for loop এই বিষয়টি নিজে সামলায়, তাই আমাদের আলাদা করে ধরতে হয় না।",
+                "bn": "Iterator-এর সব item শেষ হলে next() StopIteration তোলে। সাধারণত for loop এই বিষয়টি নিজে সামলায়, তাই আমাদের আলাদা করে ধরতে হয় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "নিজের Generator Function",
+                "bn": "নিজের Generator Function"
+              },
+              "code": "def count_up_to(limit):\n    number = 1\n    while number <= limit:\n        yield number\n        number += 1\n\nfor value in count_up_to(3):\n    print(value)",
+              "expectedOutput": "1\n2\n3",
+              "explanation": {
+                "en": "yield ব্যবহার করায় function একবারে সব সংখ্যা return করছে না। প্রতিবার একটি সংখ্যা দিচ্ছে, তারপর পরের request-এর জন্য থেমে থাকছে।",
+                "bn": "yield ব্যবহার করায় function একবারে সব সংখ্যা return করছে না। প্রতিবার একটি সংখ্যা দিচ্ছে, তারপর পরের request-এর জন্য থেমে থাকছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Generator Expression",
+                "bn": "Generator Expression"
+              },
+              "code": "squares = (number ** 2 for number in range(1, 5))\n\nprint(next(squares))\nprint(next(squares))\nprint(list(squares))",
+              "expectedOutput": "1\n4\n[9, 16]",
+              "explanation": {
+                "en": "List comprehension-এর মতো দেখালেও parentheses দিয়ে generator expression বানিয়েছি। এটি প্রয়োজন অনুযায়ী value তৈরি করে, তাই বড় data-তে memory বাঁচাতে পারে।",
+                "bn": "List comprehension-এর মতো দেখালেও parentheses দিয়ে generator expression বানিয়েছি। এটি প্রয়োজন অনুযায়ী value তৈরি করে, তাই বড় data-তে memory বাঁচাতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Generator দিয়ে বড় List ছাড়াই যোগ",
+                "bn": "Generator দিয়ে বড় List ছাড়াই যোগ"
+              },
+              "code": "def total_numbers(limit):\n    for number in range(1, limit + 1):\n        yield number\n\ntotal = sum(total_numbers(5))\nprint(total)",
+              "expectedOutput": "15",
+              "explanation": {
+                "en": "এখানে ১ থেকে ৫ পর্যন্ত সব সংখ্যা একসঙ্গে list বানাইনি। Generator একে একে সংখ্যা দিয়েছে, sum() সেগুলো যোগ করেছে।",
+                "bn": "এখানে ১ থেকে ৫ পর্যন্ত সব সংখ্যা একসঙ্গে list বানাইনি। Generator একে একে সংখ্যা দিয়েছে, sum() সেগুলো যোগ করেছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Generator একবারই শেষ হয়",
+                "bn": "Generator একবারই শেষ হয়"
+              },
+              "code": "def colors():\n    yield \"Red\"\n    yield \"Green\"\n\nitems = colors()\nprint(list(items))\nprint(list(items))",
+              "expectedOutput": "['Red', 'Green']\n[]",
+              "explanation": {
+                "en": "Generator-এর value একবার consume হয়ে গেলে সেটি শেষ। তাই একই generator দ্বিতীয়বার list করলে আর item পাওয়া যায় না। আবার দরকার হলে function-টি নতুন করে call করতে হবে।",
+                "bn": "Generator-এর value একবার consume হয়ে গেলে সেটি শেষ। তাই একই generator দ্বিতীয়বার list করলে আর item পাওয়া যায় না। আবার দরকার হলে function-টি নতুন করে call করতে হবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Custom Iterator Class",
+                "bn": "Custom Iterator Class"
+              },
+              "code": "class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current <= 0:\n            raise StopIteration\n        value = self.current\n        self.current -= 1\n        return value\n\nfor number in Countdown(3):\n    print(number)",
+              "expectedOutput": "3\n2\n1",
+              "explanation": {
+                "en": "নিজের class-কে iterator করতে __iter__() ও __next__() লিখতে হয়। __next__() পরের value দেয়, আর value শেষ হলে StopIteration তোলে।",
+                "bn": "নিজের class-কে iterator করতে __iter__() ও __next__() লিখতে হয়। __next__() পরের value দেয়, আর value শেষ হলে StopIteration তোলে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Generator দিয়ে File-এর Line পড়া",
+                "bn": "Generator দিয়ে File-এর Line পড়া"
+              },
+              "code": "def read_non_empty_lines(path):\n    with open(path, \"w\", encoding=\"utf-8\") as file:\n        file.write(\"First\\n\\nSecond\\n\")\n    with open(path, \"r\", encoding=\"utf-8\") as file:\n        for line in file:\n            text = line.strip()\n            if text:\n                yield text\n\nfor line in read_non_empty_lines(\"sample.txt\"):\n    print(line)",
+              "expectedOutput": "First\nSecond",
+              "explanation": {
+                "en": "Generator file থেকে line একে একে পড়ে, ফাঁকা line বাদ দিয়ে দেয়। বড় file process করার সময় পুরো file memory-তে না তুলে এমনভাবে কাজ করা সুবিধাজনক।",
+                "bn": "Generator file থেকে line একে একে পড়ে, ফাঁকা line বাদ দিয়ে দেয়। বড় file process করার সময় পুরো file memory-তে না তুলে এমনভাবে কাজ করা সুবিধাজনক।"
+              }
             }
           ]
         },
@@ -6363,6 +6719,92 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Function-এর আগে ও পরে কাজ করা",
+                "bn": "Function-এর আগে ও পরে কাজ করা"
+              },
+              "code": "def announce(func):\n    def wrapper():\n        print(\"শুরু\")\n        func()\n        print(\"শেষ\")\n    return wrapper\n\n@announce\ndef study():\n    print(\"Python পড়ছি\")\n\nstudy()",
+              "expectedOutput": "শুরু\nPython পড়ছি\nশেষ",
+              "explanation": {
+                "en": "@announce লেখার কারণে study() call করলে সরাসরি study নয়, wrapper চলে। wrapper আগে ও পরে বার্তা দেখিয়ে মাঝখানে আসল function-টি চালায়।",
+                "bn": "@announce লেখার কারণে study() call করলে সরাসরি study নয়, wrapper চলে। wrapper আগে ও পরে বার্তা দেখিয়ে মাঝখানে আসল function-টি চালায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Argument গ্রহণ করে এমন Decorator",
+                "bn": "Argument গ্রহণ করে এমন Decorator"
+              },
+              "code": "def show_name(func):\n    def wrapper(name):\n        print(\"নাম দেখাচ্ছি:\")\n        return func(name)\n    return wrapper\n\n@show_name\ndef greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Asha\")",
+              "expectedOutput": "নাম দেখাচ্ছি:\nHello Asha",
+              "explanation": {
+                "en": "এবার wrapper-ও name argument নিচ্ছে এবং আসল function-এ পাঠাচ্ছে। তবে এভাবে নির্দিষ্ট argument-এর জন্য লেখা; সব ধরনের function-এর জন্য আরও নমনীয় পদ্ধতি আছে।",
+                "bn": "এবার wrapper-ও name argument নিচ্ছে এবং আসল function-এ পাঠাচ্ছে। তবে এভাবে নির্দিষ্ট argument-এর জন্য লেখা; সব ধরনের function-এর জন্য আরও নমনীয় পদ্ধতি আছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "যেকোনো Argument নেওয়া Decorator",
+                "bn": "যেকোনো Argument নেওয়া Decorator"
+              },
+              "code": "def log_call(func):\n    def wrapper(*args, **kwargs):\n        print(\"Function চলছে\")\n        return func(*args, **kwargs)\n    return wrapper\n\n@log_call\ndef add(a, b):\n    return a + b\n\nprint(add(4, 6))",
+              "expectedOutput": "Function চলছে\n10",
+              "explanation": {
+                "en": "*args দিয়ে যেকোনো positional argument আর **kwargs দিয়ে named argument ধরা যায়। তারপর দুটোই আসল function-এ পাঠানো হয়েছে, তাই decorator অনেক ধরনের function-এ কাজ করতে পারে।",
+                "bn": "*args দিয়ে যেকোনো positional argument আর **kwargs দিয়ে named argument ধরা যায়। তারপর দুটোই আসল function-এ পাঠানো হয়েছে, তাই decorator অনেক ধরনের function-এ কাজ করতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Function-এর Return Value বদলানো",
+                "bn": "Function-এর Return Value বদলানো"
+              },
+              "code": "def double_result(func):\n    def wrapper(*args, **kwargs):\n        result = func(*args, **kwargs)\n        return result * 2\n    return wrapper\n\n@double_result\ndef get_score():\n    return 40\n\nprint(get_score())",
+              "expectedOutput": "80",
+              "explanation": {
+                "en": "Decorator আসল function-এর ফল আগে নিয়েছে, তারপর সেটিকে দ্বিগুণ করে return করেছে। অর্থাৎ function-এর মূল code না বদলিয়েও তার result-এর ব্যবহার বদলানো যায়।",
+                "bn": "Decorator আসল function-এর ফল আগে নিয়েছে, তারপর সেটিকে দ্বিগুণ করে return করেছে। অর্থাৎ function-এর মূল code না বদলিয়েও তার result-এর ব্যবহার বদলানো যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "functools.wraps দিয়ে পরিচয় ঠিক রাখা",
+                "bn": "functools.wraps দিয়ে পরিচয় ঠিক রাখা"
+              },
+              "code": "from functools import wraps\n\ndef simple_decorator(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper\n\n@simple_decorator\ndef greet():\n    \"\"\"Say hello.\"\"\"\n    print(\"Hello\")\n\nprint(greet.__name__)\nprint(greet.__doc__)",
+              "expectedOutput": "greet\nSay hello.",
+              "explanation": {
+                "en": "Decorator ব্যবহার করলে অনেক সময় wrapper-এর পরিচয় দেখা যায়। @wraps(func) আসল function-এর নাম ও docstring-এর মতো পরিচিতি ধরে রাখতে সাহায্য করে।",
+                "bn": "Decorator ব্যবহার করলে অনেক সময় wrapper-এর পরিচয় দেখা যায়। @wraps(func) আসল function-এর নাম ও docstring-এর মতো পরিচিতি ধরে রাখতে সাহায্য করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Decorator তৈরি করার Function",
+                "bn": "Decorator তৈরি করার Function"
+              },
+              "code": "def repeat(times):\n    def decorator(func):\n        def wrapper():\n            for _ in range(times):\n                func()\n        return wrapper\n    return decorator\n\n@repeat(3)\ndef wave():\n    print(\"Hello!\")\n\nwave()",
+              "expectedOutput": "Hello!\nHello!\nHello!",
+              "explanation": {
+                "en": "এখানে repeat(3) আগে কয়বার চালাতে হবে সেই সংখ্যা নেয়, তারপর decorator তৈরি করে। এভাবে decorator-কে নিজের configuration দেওয়া যায়।",
+                "bn": "এখানে repeat(3) আগে কয়বার চালাতে হবে সেই সংখ্যা নেয়, তারপর decorator তৈরি করে। এভাবে decorator-কে নিজের configuration দেওয়া যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "একসঙ্গে দুইটি Decorator",
+                "bn": "একসঙ্গে দুইটি Decorator"
+              },
+              "code": "def star(func):\n    def wrapper():\n        print(\"***\")\n        func()\n        print(\"***\")\n    return wrapper\n\ndef upper(func):\n    def wrapper():\n        func()\n    return wrapper\n\n@star\n@upper\ndef message():\n    print(\"Python Master\")\n\nmessage()",
+              "expectedOutput": "***\nPython Master\n***",
+              "explanation": {
+                "en": "একটি function-এর ওপর একাধিক decorator বসানো যায়। নিচের decorator আগে apply হয়, তারপর তার ফলের ওপর ওপরের decorator কাজ করে। এই উদাহরণে message-এর চারপাশে star দেখানো হয়েছে।",
+                "bn": "একটি function-এর ওপর একাধিক decorator বসানো যায়। নিচের decorator আগে apply হয়, তারপর তার ফলের ওপর ওপরের decorator কাজ করে। এই উদাহরণে message-এর চারপাশে star দেখানো হয়েছে।"
+              }
             }
           ]
         }
