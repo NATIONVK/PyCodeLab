@@ -9411,6 +9411,68 @@
               "en": "Print the result",
               "bn": "Print the result"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "দুটি সংখ্যা যোগ",
+                "bn": "দুটি সংখ্যা যোগ"
+              },
+              "code": "a, b = 12, 8\nprint(a + b)",
+              "expectedOutput": "20",
+              "explanation": {
+                "en": "এখানে দুইটি সংখ্যা variable-এ রেখেছি। + দিয়ে যোগ করে ফল দেখাচ্ছি।",
+                "bn": "এখানে দুইটি সংখ্যা variable-এ রেখেছি। + দিয়ে যোগ করে ফল দেখাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "চারটি হিসাব",
+                "bn": "চারটি হিসাব"
+              },
+              "code": "a, b = 12, 4\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)",
+              "expectedOutput": "16\n8\n48\n3.0",
+              "explanation": {
+                "en": "একই দুইটি সংখ্যা দিয়ে যোগ, বিয়োগ, গুণ আর ভাগ করেছি। operator বদলালেই হিসাবের ধরন বদলে যায়।",
+                "bn": "একই দুইটি সংখ্যা দিয়ে যোগ, বিয়োগ, গুণ আর ভাগ করেছি। operator বদলালেই হিসাবের ধরন বদলে যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Function দিয়ে হিসাব",
+                "bn": "Function দিয়ে হিসাব"
+              },
+              "code": "def calculate(a, b, operator):\n    if operator == \"+\":\n        return a + b\n    if operator == \"-\":\n        return a - b\n    return None\n\nprint(calculate(9, 4, \"+\"))",
+              "expectedOutput": "13",
+              "explanation": {
+                "en": "হিসাবের কাজটা function-এর মধ্যে রাখলে বারবার ব্যবহার করা যায়। এখানে operator দেখে ঠিক করছি কোন হিসাব হবে।",
+                "bn": "হিসাবের কাজটা function-এর মধ্যে রাখলে বারবার ব্যবহার করা যায়। এখানে operator দেখে ঠিক করছি কোন হিসাব হবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "ভুল input সামলানো",
+                "bn": "ভুল input সামলানো"
+              },
+              "code": "try:\n    a = float(\"12.5\")\n    b = float(\"0\")\n    print(a / b)\nexcept ZeroDivisionError:\n    print(\"শূন্য দিয়ে ভাগ করা যায় না\")",
+              "expectedOutput": "শূন্য দিয়ে ভাগ করা যায় না",
+              "explanation": {
+                "en": "ভাগ করার সময় দ্বিতীয় সংখ্যাটি শূন্য হলে Python error দেয়। try/except দিয়ে সেই অবস্থাটা সুন্দরভাবে সামলাচ্ছি।",
+                "bn": "ভাগ করার সময় দ্বিতীয় সংখ্যাটি শূন্য হলে Python error দেয়। try/except দিয়ে সেই অবস্থাটা সুন্দরভাবে সামলাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "সম্পূর্ণ ছোট Calculator",
+                "bn": "সম্পূর্ণ ছোট Calculator"
+              },
+              "code": "def calculate(a, b, op):\n    operations = {\"+\": a + b, \"-\": a - b, \"*\": a * b}\n    if op == \"/\":\n        if b == 0:\n            raise ValueError(\"শূন্য দিয়ে ভাগ করা যাবে না\")\n        return a / b\n    if op not in operations:\n        raise ValueError(\"অচেনা operator\")\n    return operations[op]\n\nprint(calculate(15, 3, \"*\"))",
+              "expectedOutput": "45",
+              "explanation": {
+                "en": "এবার এক জায়গায় কয়েকটি operator রেখেছি। ভাগের আগে শূন্য পরীক্ষা করছি, আর অচেনা operator এলে নিজের error message দেখাচ্ছি।",
+                "bn": "এবার এক জায়গায় কয়েকটি operator রেখেছি। ভাগের আগে শূন্য পরীক্ষা করছি, আর অচেনা operator এলে নিজের error message দেখাচ্ছি।"
+              }
+            }
           ]
         },
         {
@@ -9552,6 +9614,68 @@
             {
               "en": "Stop when the player wins",
               "bn": "Stop when the player wins"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Random সংখ্যা তৈরি",
+                "bn": "Random সংখ্যা তৈরি"
+              },
+              "code": "import random\nsecret = random.randint(1, 10)\nprint(1 <= secret <= 10)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "random.randint() নির্দিষ্ট সীমার মধ্যে একটি পূর্ণসংখ্যা বেছে নেয়। এখানে আসল সংখ্যাটি না দেখিয়ে শুধু যাচাই করছি সেটি সীমার মধ্যে আছে কি না।",
+                "bn": "random.randint() নির্দিষ্ট সীমার মধ্যে একটি পূর্ণসংখ্যা বেছে নেয়। এখানে আসল সংখ্যাটি না দেখিয়ে শুধু যাচাই করছি সেটি সীমার মধ্যে আছে কি না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Guess যাচাই",
+                "bn": "Guess যাচাই"
+              },
+              "code": "guess = 7\nsecret = 5\nif guess == secret:\n    print(\"মিলে গেছে!\")\nelse:\n    print(\"আবার চেষ্টা করো\")",
+              "expectedOutput": "আবার চেষ্টা করো",
+              "explanation": {
+                "en": "guess আর secret তুলনা করছি। দুইটি সমান হলে জিতবে, না হলে আবার চেষ্টা করতে হবে।",
+                "bn": "guess আর secret তুলনা করছি। দুইটি সমান হলে জিতবে, না হলে আবার চেষ্টা করতে হবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "বড় না ছোট hint",
+                "bn": "বড় না ছোট hint"
+              },
+              "code": "guess, secret = 4, 8\nif guess < secret:\n    print(\"আরও বড় সংখ্যা দাও\")\nelif guess > secret:\n    print(\"আরও ছোট সংখ্যা দাও\")\nelse:\n    print(\"সঠিক!\")",
+              "expectedOutput": "আরও বড় সংখ্যা দাও",
+              "explanation": {
+                "en": "শুধু ভুল বললে খেলাটা শেখা যায় না। সংখ্যাটি কম না বেশি, সেই অনুযায়ী hint দিচ্ছি।",
+                "bn": "শুধু ভুল বললে খেলাটা শেখা যায় না। সংখ্যাটি কম না বেশি, সেই অনুযায়ী hint দিচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "চেষ্টা গোনা",
+                "bn": "চেষ্টা গোনা"
+              },
+              "code": "secret = 6\nguesses = [3, 8, 6]\nfor attempt, guess in enumerate(guesses, start=1):\n    print(attempt, guess)\n    if guess == secret:\n        print(\"জিতেছো!\")\n        break",
+              "expectedOutput": "1 3\n2 8\n3 6\nজিতেছো!",
+              "explanation": {
+                "en": "enumerate() দিয়ে প্রতিটি guess-এর সঙ্গে চেষ্টা নম্বরও পাচ্ছি। সঠিক উত্তর পেলে break দিয়ে loop থামাচ্ছি।",
+                "bn": "enumerate() দিয়ে প্রতিটি guess-এর সঙ্গে চেষ্টা নম্বরও পাচ্ছি। সঠিক উত্তর পেলে break দিয়ে loop থামাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Input validation",
+                "bn": "Input validation"
+              },
+              "code": "def read_guess(value):\n    try:\n        guess = int(value)\n    except ValueError:\n        return \"শুধু পূর্ণসংখ্যা দাও\"\n    if not 1 <= guess <= 20:\n        return \"১ থেকে ২০-এর মধ্যে দাও\"\n    return guess\n\nprint(read_guess(\"abc\"))",
+              "expectedOutput": "শুধু পূর্ণসংখ্যা দাও",
+              "explanation": {
+                "en": "খেলোয়াড় ভুল লেখা দিলে বা সীমার বাইরে সংখ্যা দিলে program যেন বন্ধ না হয়ে যায়, তাই input যাচাই করছি।",
+                "bn": "খেলোয়াড় ভুল লেখা দিলে বা সীমার বাইরে সংখ্যা দিলে program যেন বন্ধ না হয়ে যায়, তাই input যাচাই করছি।"
+              }
             }
           ]
         },
@@ -9695,6 +9819,68 @@
               "en": "Add safe deletion",
               "bn": "Add safe deletion"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Task list তৈরি",
+                "bn": "Task list তৈরি"
+              },
+              "code": "tasks = [\"পড়া\", \"অনুশীলন\"]\nprint(tasks)",
+              "expectedOutput": "['পড়া', 'অনুশীলন']",
+              "explanation": {
+                "en": "সব কাজ list-এর মধ্যে রাখছি। list-এ একাধিক task একসঙ্গে রাখা যায়।",
+                "bn": "সব কাজ list-এর মধ্যে রাখছি। list-এ একাধিক task একসঙ্গে রাখা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "নতুন task যোগ",
+                "bn": "নতুন task যোগ"
+              },
+              "code": "tasks = [\"পড়া\"]\ntasks.append(\"কোড লেখা\")\nprint(tasks)",
+              "expectedOutput": "['পড়া', 'কোড লেখা']",
+              "explanation": {
+                "en": "append() list-এর শেষে নতুন কাজ যোগ করে।",
+                "bn": "append() list-এর শেষে নতুন কাজ যোগ করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "কাজের অবস্থা রাখা",
+                "bn": "কাজের অবস্থা রাখা"
+              },
+              "code": "tasks = [{\"title\": \"পড়া\", \"done\": False}]\ntasks[0][\"done\"] = True\nprint(tasks)",
+              "expectedOutput": "[{'title': 'পড়া', 'done': True}]",
+              "explanation": {
+                "en": "প্রতিটি task-কে dictionary হিসেবে রাখছি। done False মানে বাকি, True মানে শেষ।",
+                "bn": "প্রতিটি task-কে dictionary হিসেবে রাখছি। done False মানে বাকি, True মানে শেষ।"
+              }
+            },
+            {
+              "title": {
+                "en": "Task দেখানো",
+                "bn": "Task দেখানো"
+              },
+              "code": "tasks = [\"পড়া\", \"কোড লেখা\"]\nfor number, task in enumerate(tasks, start=1):\n    print(number, task)",
+              "expectedOutput": "1 পড়া\n2 কোড লেখা",
+              "explanation": {
+                "en": "enumerate() দিয়ে কাজগুলোকে ১ থেকে নম্বর দিয়ে দেখাচ্ছি।",
+                "bn": "enumerate() দিয়ে কাজগুলোকে ১ থেকে নম্বর দিয়ে দেখাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "নিরাপদে task মুছা",
+                "bn": "নিরাপদে task মুছা"
+              },
+              "code": "tasks = [\"পড়া\", \"কোড লেখা\"]\nchoice = 2\nif 1 <= choice <= len(tasks):\n    removed = tasks.pop(choice - 1)\n    print(\"মুছে ফেলা হয়েছে:\", removed)\nelse:\n    print(\"এই নম্বরের task নেই\")",
+              "expectedOutput": "মুছে ফেলা হয়েছে: কোড লেখা",
+              "explanation": {
+                "en": "ব্যবহারকারী যে নম্বর দেবে সেটি list-এর মধ্যে আছে কি না আগে যাচাই করছি। তারপর pop() দিয়ে কাজটি সরাচ্ছি।",
+                "bn": "ব্যবহারকারী যে নম্বর দেবে সেটি list-এর মধ্যে আছে কি না আগে যাচাই করছি। তারপর pop() দিয়ে কাজটি সরাচ্ছি।"
+              }
+            }
           ]
         },
         {
@@ -9836,6 +10022,68 @@
             {
               "en": "Avoid exposing the secret",
               "bn": "Avoid exposing the secret"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Character set তৈরি",
+                "bn": "Character set তৈরি"
+              },
+              "code": "import string\nalphabet = string.ascii_letters + string.digits\nprint(\"a\" in alphabet, \"7\" in alphabet)",
+              "expectedOutput": "True True",
+              "explanation": {
+                "en": "বড় হাতের, ছোট হাতের অক্ষর ও সংখ্যা একসঙ্গে নিয়ে password-এর জন্য character set বানাচ্ছি।",
+                "bn": "বড় হাতের, ছোট হাতের অক্ষর ও সংখ্যা একসঙ্গে নিয়ে password-এর জন্য character set বানাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Secure random character",
+                "bn": "Secure random character"
+              },
+              "code": "import secrets, string\nalphabet = string.ascii_letters + string.digits\nprint(secrets.choice(alphabet) in alphabet)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "সাধারণ random-এর বদলে secrets ব্যবহার করছি, কারণ password-এর মতো গোপন জিনিসের জন্য এটি বেশি উপযোগী।",
+                "bn": "সাধারণ random-এর বদলে secrets ব্যবহার করছি, কারণ password-এর মতো গোপন জিনিসের জন্য এটি বেশি উপযোগী।"
+              }
+            },
+            {
+              "title": {
+                "en": "Password length",
+                "bn": "Password length"
+              },
+              "code": "length = 12\nif length < 8:\n    print(\"আরও বড় password বেছে নাও\")\nelse:\n    print(\"Length accepted\")",
+              "expectedOutput": "Length accepted",
+              "explanation": {
+                "en": "Password খুব ছোট হলে সহজে অনুমান করা যেতে পারে। তাই তৈরি করার আগে দৈর্ঘ্য যাচাই করছি।",
+                "bn": "Password খুব ছোট হলে সহজে অনুমান করা যেতে পারে। তাই তৈরি করার আগে দৈর্ঘ্য যাচাই করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Password function",
+                "bn": "Password function"
+              },
+              "code": "import secrets, string\ndef make_password(length):\n    alphabet = string.ascii_letters + string.digits\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\n\nprint(len(make_password(16)))",
+              "expectedOutput": "16",
+              "explanation": {
+                "en": "একটি function বানিয়েছি, যেটি চাওয়া দৈর্ঘ্যের password তৈরি করে। join() বেছে নেওয়া অক্ষরগুলো জুড়ে দেয়।",
+                "bn": "একটি function বানিয়েছি, যেটি চাওয়া দৈর্ঘ্যের password তৈরি করে। join() বেছে নেওয়া অক্ষরগুলো জুড়ে দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Symbols-সহ password",
+                "bn": "Symbols-সহ password"
+              },
+              "code": "import secrets, string\ndef generate(length=14):\n    alphabet = string.ascii_letters + string.digits + \"!@#$%&*?\"\n    if length < 8:\n        raise ValueError(\"কমপক্ষে ৮ অক্ষর লাগবে\")\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\n\nprint(len(generate(18)))",
+              "expectedOutput": "18",
+              "explanation": {
+                "en": "এবার symbol-ও যোগ করেছি এবং খুব ছোট length প্রত্যাখ্যান করছি। আসল password output-এ না দেখিয়ে শুধু দৈর্ঘ্য দেখাচ্ছি।",
+                "bn": "এবার symbol-ও যোগ করেছি এবং খুব ছোট length প্রত্যাখ্যান করছি। আসল password output-এ না দেখিয়ে শুধু দৈর্ঘ্য দেখাচ্ছি।"
+              }
             }
           ]
         },
@@ -9980,6 +10228,68 @@
               "en": "Calculate and display the score",
               "bn": "Calculate and display the score"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Question bank",
+                "bn": "Question bank"
+              },
+              "code": "questions = [{\"q\": \"2 + 3 = ?\", \"options\": [4, 5, 6], \"answer\": 1}]\nprint(questions[0][\"q\"])",
+              "expectedOutput": "2 + 3 = ?",
+              "explanation": {
+                "en": "প্রতিটি প্রশ্ন, option এবং সঠিক উত্তর dictionary-তে রাখছি। এতে প্রশ্নগুলো গুছিয়ে রাখা যায়।",
+                "bn": "প্রতিটি প্রশ্ন, option এবং সঠিক উত্তর dictionary-তে রাখছি। এতে প্রশ্নগুলো গুছিয়ে রাখা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Option দেখানো",
+                "bn": "Option দেখানো"
+              },
+              "code": "options = [\"ঢাকা\", \"চট্টগ্রাম\", \"খুলনা\"]\nfor number, option in enumerate(options, start=1):\n    print(number, option)",
+              "expectedOutput": "1 ঢাকা\n2 চট্টগ্রাম\n3 খুলনা",
+              "explanation": {
+                "en": "enumerate() দিয়ে প্রতিটি option-এর পাশে সহজে বেছে নেওয়ার নম্বর দেখাচ্ছি।",
+                "bn": "enumerate() দিয়ে প্রতিটি option-এর পাশে সহজে বেছে নেওয়ার নম্বর দেখাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Answer যাচাই",
+                "bn": "Answer যাচাই"
+              },
+              "code": "correct_index = 1\nuser_choice = 2\nif user_choice - 1 == correct_index:\n    print(\"সঠিক উত্তর\")\nelse:\n    print(\"আবার চেষ্টা করো\")",
+              "expectedOutput": "সঠিক উত্তর",
+              "explanation": {
+                "en": "মানুষ সাধারণত ১ থেকে option বেছে নেয়, কিন্তু list-এর index শুরু হয় ০ থেকে। তাই তুলনার আগে ১ বিয়োগ করছি।",
+                "bn": "মানুষ সাধারণত ১ থেকে option বেছে নেয়, কিন্তু list-এর index শুরু হয় ০ থেকে। তাই তুলনার আগে ১ বিয়োগ করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Score হিসাব",
+                "bn": "Score হিসাব"
+              },
+              "code": "answers = [1, 0, 2]\ncorrect = [1, 2, 2]\nscore = sum(a == b for a, b in zip(answers, correct))\nprint(score)",
+              "expectedOutput": "2",
+              "explanation": {
+                "en": "zip() একই অবস্থানের উত্তর জোড়া লাগায়। প্রতিটি সঠিক উত্তরের জন্য True পাওয়া যায়, আর sum() সেগুলো গুনে দেয়।",
+                "bn": "zip() একই অবস্থানের উত্তর জোড়া লাগায়। প্রতিটি সঠিক উত্তরের জন্য True পাওয়া যায়, আর sum() সেগুলো গুনে দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Result summary",
+                "bn": "Result summary"
+              },
+              "code": "score, total = 8, 10\npercent = score / total * 100\nprint(f\"Score: {score}/{total}\")\nprint(f\"Result: {percent:.0f}%\")",
+              "expectedOutput": "Score: 8/10\nResult: 80%",
+              "explanation": {
+                "en": "শেষে মোট নম্বরের সঙ্গে পাওয়া নম্বর এবং শতকরা ফল দেখাচ্ছি।",
+                "bn": "শেষে মোট নম্বরের সঙ্গে পাওয়া নম্বর এবং শতকরা ফল দেখাচ্ছি।"
+              }
+            }
           ]
         },
         {
@@ -10121,6 +10431,68 @@
             {
               "en": "Keep the console demonstration bounded",
               "bn": "Keep the console demonstration bounded"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "বর্তমান সময়",
+                "bn": "বর্তমান সময়"
+              },
+              "code": "from datetime import datetime\nnow = datetime.now()\nprint(now.strftime(\"%H:%M:%S\"))",
+              "expectedOutput": "17:30:00",
+              "explanation": {
+                "en": "datetime.now() ডিভাইসের বর্তমান সময় নেয়। strftime() দিয়ে সময়কে ঘড়ির মতো করে সাজাচ্ছি।",
+                "bn": "datetime.now() ডিভাইসের বর্তমান সময় নেয়। strftime() দিয়ে সময়কে ঘড়ির মতো করে সাজাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "সময় format",
+                "bn": "সময় format"
+              },
+              "code": "from datetime import datetime\nsample = datetime(2026, 12, 25, 17, 30)\nprint(sample.strftime(\"%d-%m-%Y %I:%M %p\"))",
+              "expectedOutput": "25-12-2026 05:30 PM",
+              "explanation": {
+                "en": "এখানে নির্দিষ্ট একটি সময়কে দিন-মাস-বছর এবং ১২ ঘণ্টার format-এ দেখাচ্ছি।",
+                "bn": "এখানে নির্দিষ্ট একটি সময়কে দিন-মাস-বছর এবং ১২ ঘণ্টার format-এ দেখাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "সময় refresh ধারণা",
+                "bn": "সময় refresh ধারণা"
+              },
+              "code": "from datetime import datetime\nfor _ in range(3):\n    print(datetime.now().strftime(\"%H:%M:%S\"))",
+              "expectedOutput": "প্রতি লাইনে বর্তমান সময়",
+              "explanation": {
+                "en": "loop দিয়ে সময় কয়েকবার পড়ছি। আসল live clock-এ নির্দিষ্ট বিরতিতে সময় আবার পড়তে হয়।",
+                "bn": "loop দিয়ে সময় কয়েকবার পড়ছি। আসল live clock-এ নির্দিষ্ট বিরতিতে সময় আবার পড়তে হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Stopwatch হিসাব",
+                "bn": "Stopwatch হিসাব"
+              },
+              "code": "import time\nstart = time.perf_counter()\ntime.sleep(0.1)\nelapsed = time.perf_counter() - start\nprint(elapsed >= 0.1)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "কোনো কাজ কতক্ষণ চলল তা মাপতে perf_counter() ভালো। এখানে ছোট বিরতির পর কেটেছে কি না যাচাই করছি।",
+                "bn": "কোনো কাজ কতক্ষণ চলল তা মাপতে perf_counter() ভালো। এখানে ছোট বিরতির পর কেটেছে কি না যাচাই করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Bounded clock demo",
+                "bn": "Bounded clock demo"
+              },
+              "code": "from datetime import datetime\nimport time\nfor _ in range(3):\n    print(datetime.now().strftime(\"%H:%M:%S\"))\n    time.sleep(1)",
+              "expectedOutput": "তিনটি সময়ের মান",
+              "explanation": {
+                "en": "এই উদাহরণটি মাত্র তিনবার সময় দেখাবে, তাই practice terminal-এ অনন্ত loop চলবে না। প্রতি বার এক সেকেন্ড অপেক্ষা করছে।",
+                "bn": "এই উদাহরণটি মাত্র তিনবার সময় দেখাবে, তাই practice terminal-এ অনন্ত loop চলবে না। প্রতি বার এক সেকেন্ড অপেক্ষা করছে।"
+              }
             }
           ]
         },
@@ -10265,6 +10637,68 @@
               "en": "Display the grand total",
               "bn": "Display the grand total"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Expense record",
+                "bn": "Expense record"
+              },
+              "code": "expense = {\"title\": \"Lunch\", \"amount\": 120, \"category\": \"Food\"}\nprint(expense[\"title\"], expense[\"amount\"])",
+              "expectedOutput": "Lunch 120",
+              "explanation": {
+                "en": "একটি খরচের নাম, পরিমাণ ও category dictionary-তে রাখছি।",
+                "bn": "একটি খরচের নাম, পরিমাণ ও category dictionary-তে রাখছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "একাধিক খরচ",
+                "bn": "একাধিক খরচ"
+              },
+              "code": "expenses = [{\"amount\": 120}, {\"amount\": 80}, {\"amount\": 50}]\ntotal = sum(item[\"amount\"] for item in expenses)\nprint(total)",
+              "expectedOutput": "250",
+              "explanation": {
+                "en": "অনেকগুলো খরচ list-এ রেখে sum() দিয়ে মোট খরচ বের করছি।",
+                "bn": "অনেকগুলো খরচ list-এ রেখে sum() দিয়ে মোট খরচ বের করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Amount যাচাই",
+                "bn": "Amount যাচাই"
+              },
+              "code": "def add_expense(amount):\n    if amount <= 0:\n        raise ValueError(\"খরচ শূন্যের বেশি হতে হবে\")\n    return amount\n\nprint(add_expense(150))",
+              "expectedOutput": "150",
+              "explanation": {
+                "en": "খরচের পরিমাণ শূন্য বা ঋণাত্মক হলে গ্রহণ করছি না। এতে ভুল data জমা হওয়ার ঝুঁকি কমে।",
+                "bn": "খরচের পরিমাণ শূন্য বা ঋণাত্মক হলে গ্রহণ করছি না। এতে ভুল data জমা হওয়ার ঝুঁকি কমে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Category total",
+                "bn": "Category total"
+              },
+              "code": "expenses = [{\"category\": \"Food\", \"amount\": 120}, {\"category\": \"Travel\", \"amount\": 60}, {\"category\": \"Food\", \"amount\": 80}]\ntotals = {}\nfor item in expenses:\n    category = item[\"category\"]\n    totals[category] = totals.get(category, 0) + item[\"amount\"]\nprint(totals)",
+              "expectedOutput": "{'Food': 200, 'Travel': 60}",
+              "explanation": {
+                "en": "প্রতিটি category-র খরচ আলাদা করে যোগ করছি। get() দিয়ে আগে থেকে total না থাকলে শূন্য ধরে নিচ্ছি।",
+                "bn": "প্রতিটি category-র খরচ আলাদা করে যোগ করছি। get() দিয়ে আগে থেকে total না থাকলে শূন্য ধরে নিচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Budget report",
+                "bn": "Budget report"
+              },
+              "code": "expenses = [120, 80, 50]\nbudget = 500\ntotal = sum(expenses)\nprint(\"Spent:\", total)\nprint(\"Remaining:\", budget - total)",
+              "expectedOutput": "Spent: 250\nRemaining: 250",
+              "explanation": {
+                "en": "মোট খরচ বের করে নির্ধারিত budget থেকে বাদ দিচ্ছি। এতে কত টাকা বাকি আছে বোঝা যায়।",
+                "bn": "মোট খরচ বের করে নির্ধারিত budget থেকে বাদ দিচ্ছি। এতে কত টাকা বাকি আছে বোঝা যায়।"
+              }
+            }
           ]
         },
         {
@@ -10406,6 +10840,68 @@
             {
               "en": "Extend with update and delete",
               "bn": "Extend with update and delete"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Contact dictionary",
+                "bn": "Contact dictionary"
+              },
+              "code": "contacts = {\"rahim\": \"01700000000\"}\nprint(contacts[\"rahim\"])",
+              "expectedOutput": "01700000000",
+              "explanation": {
+                "en": "নামকে key এবং phone number-কে value হিসেবে রাখছি। নাম দিয়ে দ্রুত নম্বর খুঁজে পাওয়া যায়।",
+                "bn": "নামকে key এবং phone number-কে value হিসেবে রাখছি। নাম দিয়ে দ্রুত নম্বর খুঁজে পাওয়া যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "নাম normalize",
+                "bn": "নাম normalize"
+              },
+              "code": "name = \"  Rahim  \"\nkey = name.strip().casefold()\nprint(key)",
+              "expectedOutput": "rahim",
+              "explanation": {
+                "en": "নামের আগে-পরে ফাঁকা জায়গা সরাচ্ছি এবং casefold() দিয়ে বড়-ছোট হাতের পার্থক্য কমাচ্ছি।",
+                "bn": "নামের আগে-পরে ফাঁকা জায়গা সরাচ্ছি এবং casefold() দিয়ে বড়-ছোট হাতের পার্থক্য কমাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Contact যোগ",
+                "bn": "Contact যোগ"
+              },
+              "code": "contacts = {}\nname, phone = \"Karim\", \"01800000000\"\ncontacts[name.casefold()] = phone\nprint(len(contacts))",
+              "expectedOutput": "1",
+              "explanation": {
+                "en": "নতুন contact dictionary-তে যোগ করছি। casefold করা key ব্যবহার করলে একই নামের বড়-ছোট হাতের সমস্যা কমে।",
+                "bn": "নতুন contact dictionary-তে যোগ করছি। casefold করা key ব্যবহার করলে একই নামের বড়-ছোট হাতের সমস্যা কমে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Contact search",
+                "bn": "Contact search"
+              },
+              "code": "contacts = {\"rahim\": \"01700000000\"}\nquery = \"Rahim\".casefold()\nprint(contacts.get(query, \"Contact পাওয়া যায়নি\"))",
+              "expectedOutput": "01700000000",
+              "explanation": {
+                "en": "get() দিয়ে নাম খুঁজছি। নাম না থাকলে error না দিয়ে নিজের message দেখাবে।",
+                "bn": "get() দিয়ে নাম খুঁজছি। নাম না থাকলে error না দিয়ে নিজের message দেখাবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Update ও delete",
+                "bn": "Update ও delete"
+              },
+              "code": "contacts = {\"rahim\": \"01700000000\"}\ncontacts[\"rahim\"] = \"01900000000\"\nremoved = contacts.pop(\"rahim\", None)\nprint(removed, len(contacts))",
+              "expectedOutput": "01900000000 0",
+              "explanation": {
+                "en": "একই key-তে নতুন নম্বর দিলে পুরোনো নম্বর update হয়। pop() দিয়ে contact মুছছি, আর না থাকলেও program থামবে না।",
+                "bn": "একই key-তে নতুন নম্বর দিলে পুরোনো নম্বর update হয়। pop() দিয়ে contact মুছছি, আর না থাকলেও program থামবে না।"
+              }
             }
           ]
         },
@@ -10549,6 +11045,68 @@
               "en": "Evaluate draw, win or loss",
               "bn": "Evaluate draw, win or loss"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Allowed moves",
+                "bn": "Allowed moves"
+              },
+              "code": "moves = (\"rock\", \"paper\", \"scissors\")\nprint(\"rock\" in moves)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "Tuple-এ খেলায় অনুমোদিত তিনটি চাল রাখছি। in দিয়ে কোনো চাল বৈধ কি না যাচাই করা যায়।",
+                "bn": "Tuple-এ খেলায় অনুমোদিত তিনটি চাল রাখছি। in দিয়ে কোনো চাল বৈধ কি না যাচাই করা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Player choice normalize",
+                "bn": "Player choice normalize"
+              },
+              "code": "choice = \" ROCK \".strip().casefold()\nprint(choice)",
+              "expectedOutput": "rock",
+              "explanation": {
+                "en": "ব্যবহারকারী বড় হাতের অক্ষর বা বাড়তি space দিলেও সেটিকে একই format-এ আনছি।",
+                "bn": "ব্যবহারকারী বড় হাতের অক্ষর বা বাড়তি space দিলেও সেটিকে একই format-এ আনছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Computer choice",
+                "bn": "Computer choice"
+              },
+              "code": "import random\nmoves = (\"rock\", \"paper\", \"scissors\")\ncomputer = random.choice(moves)\nprint(computer in moves)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "random.choice() তালিকা থেকে কম্পিউটারের চাল বেছে নেয়। এখানে শুধু চালটি বৈধ কি না দেখাচ্ছি।",
+                "bn": "random.choice() তালিকা থেকে কম্পিউটারের চাল বেছে নেয়। এখানে শুধু চালটি বৈধ কি না দেখাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Winner logic",
+                "bn": "Winner logic"
+              },
+              "code": "player, computer = \"rock\", \"scissors\"\nif player == computer:\n    result = \"Draw\"\nelif (player, computer) in ((\"rock\", \"scissors\"), (\"paper\", \"rock\"), (\"scissors\", \"paper\")):\n    result = \"You win\"\nelse:\n    result = \"Computer wins\"\nprint(result)",
+              "expectedOutput": "You win",
+              "explanation": {
+                "en": "তিনটি winning combination আলাদা করে রেখেছি। একই চাল হলে draw, player-এর জেতার জুটি হলে win, অন্যথায় computer জিতবে।",
+                "bn": "তিনটি winning combination আলাদা করে রেখেছি। একই চাল হলে draw, player-এর জেতার জুটি হলে win, অন্যথায় computer জিতবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Round score",
+                "bn": "Round score"
+              },
+              "code": "rounds = [(\"rock\", \"scissors\"), (\"paper\", \"scissors\"), (\"rock\", \"rock\")]\nscore = {\"player\": 0, \"computer\": 0, \"draw\": 0}\nfor player, computer in rounds:\n    if player == computer:\n        score[\"draw\"] += 1\n    elif (player, computer) in ((\"rock\", \"scissors\"), (\"paper\", \"rock\"), (\"scissors\", \"paper\")):\n        score[\"player\"] += 1\n    else:\n        score[\"computer\"] += 1\nprint(score)",
+              "expectedOutput": "{'player': 1, 'computer': 1, 'draw': 1}",
+              "explanation": {
+                "en": "একাধিক round-এর ফল গুনে রাখছি। প্রতিবার player, computer অথবা draw-এর score বাড়ছে।",
+                "bn": "একাধিক round-এর ফল গুনে রাখছি। প্রতিবার player, computer অথবা draw-এর score বাড়ছে।"
+              }
+            }
           ]
         },
         {
@@ -10691,6 +11249,68 @@
             {
               "en": "Calculate class statistics",
               "bn": "Calculate class statistics"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Student record",
+                "bn": "Student record"
+              },
+              "code": "students = {\"S101\": {\"name\": \"Asha\", \"score\": 85}}\nprint(students[\"S101\"][\"name\"])",
+              "expectedOutput": "Asha",
+              "explanation": {
+                "en": "Student ID-কে key করে তার তথ্য dictionary-তে রাখছি। ID জানা থাকলে নির্দিষ্ট শিক্ষার্থীর record পাওয়া যায়।",
+                "bn": "Student ID-কে key করে তার তথ্য dictionary-তে রাখছি। ID জানা থাকলে নির্দিষ্ট শিক্ষার্থীর record পাওয়া যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Unique ID check",
+                "bn": "Unique ID check"
+              },
+              "code": "students = {\"S101\": {\"name\": \"Asha\", \"score\": 85}}\nnew_id = \"S102\"\nif new_id not in students:\n    students[new_id] = {\"name\": \"Rafi\", \"score\": 78}\nprint(len(students))",
+              "expectedOutput": "2",
+              "explanation": {
+                "en": "নতুন record যোগ করার আগে ID আগে থেকেই আছে কি না দেখি। এতে একই ID দিয়ে দুইজনের তথ্য overwrite হবে না।",
+                "bn": "নতুন record যোগ করার আগে ID আগে থেকেই আছে কি না দেখি। এতে একই ID দিয়ে দুইজনের তথ্য overwrite হবে না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Score validation",
+                "bn": "Score validation"
+              },
+              "code": "def validate_score(score):\n    if not 0 <= score <= 100:\n        raise ValueError(\"নম্বর ০ থেকে ১০০-এর মধ্যে হতে হবে\")\n    return score\n\nprint(validate_score(92))",
+              "expectedOutput": "92",
+              "explanation": {
+                "en": "নম্বর ০ থেকে ১০০-এর মধ্যে না হলে গ্রহণ করছি না। ভুল নম্বর শুরুতেই আটকে দেওয়া ভালো।",
+                "bn": "নম্বর ০ থেকে ১০০-এর মধ্যে না হলে গ্রহণ করছি না। ভুল নম্বর শুরুতেই আটকে দেওয়া ভালো।"
+              }
+            },
+            {
+              "title": {
+                "en": "Search student",
+                "bn": "Search student"
+              },
+              "code": "students = {\"S101\": {\"name\": \"Asha\", \"score\": 85}}\nrecord = students.get(\"S101\")\nif record:\n    print(record[\"name\"], record[\"score\"])\nelse:\n    print(\"Student পাওয়া যায়নি\")",
+              "expectedOutput": "Asha 85",
+              "explanation": {
+                "en": "get() দিয়ে ID খুঁজছি। record থাকলে নাম ও নম্বর দেখাচ্ছি, না থাকলে পরিষ্কার message দিচ্ছি।",
+                "bn": "get() দিয়ে ID খুঁজছি। record থাকলে নাম ও নম্বর দেখাচ্ছি, না থাকলে পরিষ্কার message দিচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Class statistics",
+                "bn": "Class statistics"
+              },
+              "code": "scores = [85, 78, 92, 65]\nprint(\"Total:\", sum(scores))\nprint(\"Average:\", sum(scores) / len(scores))\nprint(\"Highest:\", max(scores))\nprint(\"Lowest:\", min(scores))",
+              "expectedOutput": "Total: 320\nAverage: 80.0\nHighest: 92\nLowest: 65",
+              "explanation": {
+                "en": "সব শিক্ষার্থীর নম্বর থেকে মোট, গড়, সর্বোচ্চ ও সর্বনিম্ন নম্বর বের করছি। এগুলো দিয়ে class-এর সামগ্রিক অবস্থা বোঝা যায়।",
+                "bn": "সব শিক্ষার্থীর নম্বর থেকে মোট, গড়, সর্বোচ্চ ও সর্বনিম্ন নম্বর বের করছি। এগুলো দিয়ে class-এর সামগ্রিক অবস্থা বোঝা যায়।"
+              }
             }
           ]
         }
