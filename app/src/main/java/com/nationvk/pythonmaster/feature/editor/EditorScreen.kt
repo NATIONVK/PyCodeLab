@@ -2,47 +2,70 @@ package com.nationvk.pythonmaster.feature.editor
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+private val IdeBackground = Color(0xFF101116)
+private val IdeSurface = Color(0xFF202330)
+private val IdePanel = Color(0xFF111318)
+private val IdeAccent = Color(0xFF8B5CF6)
+private val IdeText = Color(0xFFE6E8EF)
+
 @Composable
-fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
+fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var fileMessage by remember { mutableStateOf<String?>(null) }
+    var activePanel by remember { mutableStateOf("OUTPUT") }
+    var showProjects by remember { mutableStateOf(false) }
+    var showMore by remember { mutableStateOf(false) }
+    var showCreateProject by remember { mutableStateOf(false) }
+    var showCreateFile by remember { mutableStateOf(false) }
+    var showRename by remember { mutableStateOf(false) }
+    var showDelete by remember { mutableStateOf(false) }
     var newProjectName by remember { mutableStateOf("") }
     var newFilePath by remember { mutableStateOf("utils.py") }
-    var renameFilePath by remember { mutableStateOf("") }
-    var showDeleteConfirmation by remember { mutableStateOf(false) }
+    var renamePath by remember { mutableStateOf("") }
+    var fileMessage by remember { mutableStateOf<String?>(null) }
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
@@ -51,15 +74,10 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
                     context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
                         ?: error("Unable to open the selected file.")
                 }
-            }.onSuccess {
-                viewModel.updateCode(it)
-                fileMessage = "File imported into the active editor."
-            }.onFailure {
-                fileMessage = "Import failed: " + (it.message ?: "unknown error")
-            }
+            }.onSuccess { viewModel.updateCode(it); fileMessage = "Imported into the active editor." }
+                .onFailure { fileMessage = "Import failed: " + (it.message ?: "unknown error") }
         }
     }
-
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/x-python")) { uri ->
         if (uri != null) scope.launch {
             val code = state.sourceCode
@@ -68,164 +86,181 @@ fun EditorScreen(viewModel: EditorViewModel = hiltViewModel()) {
                     context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(code) }
                         ?: error("Unable to write to the selected location.")
                 }
-            }.onSuccess {
-                fileMessage = "Python file exported successfully."
-            }.onFailure {
-                fileMessage = "Export failed: " + (it.message ?: "unknown error")
-            }
+            }.onSuccess { fileMessage = "Python file exported." }
+                .onFailure { fileMessage = "Export failed: " + (it.message ?: "unknown error") }
         }
     }
 
-    if (showDeleteConfirmation) {
-        AlertDialog(
-            onDismissRequest = { showDeleteConfirmation = false },
-            title = { Text("Delete project file?") },
-            text = { Text("This permanently deletes " + state.activeFilePath + " from this project. This action cannot be undone.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    showDeleteConfirmation = false
-                    viewModel.deleteActiveFile()
-                }) { Text("Delete") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDeleteConfirmation = false }) { Text("Cancel") }
+    if (showCreateProject) AlertDialog(
+        onDismissRequest = { showCreateProject = false },
+        title = { Text("Create project") },
+        text = { OutlinedTextField(value = newProjectName, onValueChange = { newProjectName = it }, label = { Text("Project name") }, singleLine = true) },
+        confirmButton = {
+            TextButton(enabled = newProjectName.isNotBlank() && !state.isProjectBusy, onClick = {
+                viewModel.createProject(newProjectName); newProjectName = ""; showCreateProject = false
+            }) { Text("Create") }
+        },
+        dismissButton = { TextButton(onClick = { showCreateProject = false }) { Text("Cancel") } }
+    )
+    if (showCreateFile) AlertDialog(
+        onDismissRequest = { showCreateFile = false },
+        title = { Text("New Python file") },
+        text = { OutlinedTextField(value = newFilePath, onValueChange = { newFilePath = it }, label = { Text("File path") }, placeholder = { Text("helpers/math_tools.py") }, singleLine = true) },
+        confirmButton = {
+            TextButton(enabled = newFilePath.isNotBlank() && !state.isProjectBusy, onClick = {
+                viewModel.createProjectFile(newFilePath); newFilePath = "utils.py"; showCreateFile = false
+            }) { Text("Create") }
+        },
+        dismissButton = { TextButton(onClick = { showCreateFile = false }) { Text("Cancel") } }
+    )
+    if (showRename) AlertDialog(
+        onDismissRequest = { showRename = false },
+        title = { Text("Rename file") },
+        text = { OutlinedTextField(value = renamePath, onValueChange = { renamePath = it }, label = { Text("New path") }, singleLine = true) },
+        confirmButton = {
+            TextButton(enabled = renamePath.isNotBlank() && !state.isProjectBusy, onClick = {
+                viewModel.renameActiveFile(renamePath); renamePath = ""; showRename = false
+            }) { Text("Rename") }
+        },
+        dismissButton = { TextButton(onClick = { showRename = false }) { Text("Cancel") } }
+    )
+    if (showDelete) AlertDialog(
+        onDismissRequest = { showDelete = false },
+        title = { Text("Delete ${state.activeFilePath}?") },
+        text = { Text("This permanently removes this project file.") },
+        confirmButton = { TextButton(onClick = { viewModel.deleteActiveFile(); showDelete = false }) { Text("Delete") } },
+        dismissButton = { TextButton(onClick = { showDelete = false }) { Text("Cancel") } }
+    )
+
+    Column(Modifier.fillMaxSize().background(IdeBackground)) {
+        Row(
+            Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 8.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            IdeButton("‹", onBack, compact = true)
+            Column(Modifier.weight(1f)) {
+                Text(state.projectName ?: "Python Workspace", color = IdeText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(state.activeFilePath + if (state.isDirty) "  • Unsaved" else "  • Saved",
+                    color = if (state.isDirty) Color(0xFFFBBF24) else Color(0xFF9CA3AF), fontSize = 10.sp, maxLines = 1)
             }
-        )
-    }
-
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text("Python Workspace", style = MaterialTheme.typography.headlineMedium)
-        Text("Embedded Python 3.12 • Offline execution", color = MaterialTheme.colorScheme.secondary)
-        Text("CodeMirror 6 • Python syntax • Autocomplete • Multiple open tabs", color = MaterialTheme.colorScheme.secondary)
-
-        Text("Local Projects", style = MaterialTheme.typography.titleMedium)
-        OutlinedTextField(
-            value = newProjectName,
-            onValueChange = { newProjectName = it },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text("New project name") },
-            singleLine = true
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(
-                onClick = { viewModel.createProject(newProjectName); newProjectName = "" },
-                enabled = newProjectName.isNotBlank() && !state.isProjectBusy
-            ) { Text("Create") }
-            Button(
-                onClick = viewModel::saveProject,
-                enabled = state.projectName != null && !state.isProjectBusy
-            ) { Text(if (state.isProjectBusy) "Working…" else "Save project") }
-        }
-        Text(
-            state.projectName?.let { "Active project: " + it + "/main.py" } ?: "No project opened",
-            color = MaterialTheme.colorScheme.secondary
-        )
-        if (state.projects.isNotEmpty()) {
-            Text("Open project", style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                state.projects.forEach { project ->
-                    Button(onClick = { viewModel.openProject(project) }, enabled = !state.isProjectBusy) {
-                        Text(project.name)
-                    }
+            IdeButton("Save", viewModel::saveProject, enabled = state.projectName != null && !state.isProjectBusy)
+            IdeButton(if (state.isRunning) "Running…" else "▶ Run", {
+                activePanel = "OUTPUT"; viewModel.runCode()
+            }, enabled = !state.isRunning, accent = true)
+            Column {
+                IdeButton("⋮", { showMore = true }, compact = true)
+                DropdownMenu(expanded = showMore, onDismissRequest = { showMore = false }) {
+                    DropdownMenuItem(text = { Text("New project") }, onClick = { showMore = false; showCreateProject = true })
+                    DropdownMenuItem(text = { Text("New Python file") }, enabled = state.projectName != null, onClick = { showMore = false; showCreateFile = true })
+                    DropdownMenuItem(text = { Text("Import .py") }, onClick = { showMore = false; importLauncher.launch(arrayOf("text/*", "application/octet-stream")) })
+                    DropdownMenuItem(text = { Text("Export .py") }, onClick = { showMore = false; exportLauncher.launch(state.activeFilePath.substringAfterLast("/")) })
+                    DropdownMenuItem(text = { Text("Rename active file") }, enabled = state.projectName != null && state.activeFilePath != "main.py", onClick = { showMore = false; renamePath = state.activeFilePath; showRename = true })
+                    DropdownMenuItem(text = { Text("Delete active file") }, enabled = state.projectName != null && state.activeFilePath != "main.py", onClick = { showMore = false; showDelete = true })
                 }
             }
         }
-        if (state.projectName != null) {
-            Text("Project files", style = MaterialTheme.typography.titleMedium)
-            OutlinedTextField(
-                value = newFilePath,
-                onValueChange = { newFilePath = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("New file path, e.g. utils.py or tools/helper.py") },
-                singleLine = true
-            )
-            Button(onClick = { viewModel.createProjectFile(newFilePath) }, enabled = !state.isProjectBusy) {
-                Text("Create Python file")
+
+        Row(Modifier.fillMaxWidth().background(Color(0xFF181B25)).padding(horizontal = 8.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            IdeButton(state.projectName ?: "Projects", { showProjects = true }, compact = true)
+            Text("›", color = Color.Gray)
+            Text(state.activeFilePath, color = IdeText, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
+            if (state.projectName != null) IdeButton("+ File", { showCreateFile = true }, compact = true)
+        }
+        DropdownMenu(expanded = showProjects, onDismissRequest = { showProjects = false }) {
+            if (state.projects.isEmpty()) DropdownMenuItem(text = { Text("No saved projects") }, onClick = { showProjects = false })
+            state.projects.forEach { project ->
+                DropdownMenuItem(text = { Text(project.name) }, onClick = { viewModel.openProject(project); showProjects = false })
             }
+            DropdownMenuItem(text = { Text("+ Create project") }, onClick = { showProjects = false; showCreateProject = true })
+        }
+
+        if (state.projectFiles.isNotEmpty()) Row(
+            Modifier.fillMaxWidth().background(Color(0xFF171923)).horizontalScroll(rememberScrollState()).padding(horizontal = 6.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
             state.projectFiles.forEach { file ->
-                Button(
-                    onClick = { viewModel.openProjectFile(file) },
-                    enabled = !state.isProjectBusy,
-                    modifier = Modifier.fillMaxWidth()
-                ) { Text(if (file.relativePath == state.activeFilePath) "● " + file.relativePath else file.relativePath) }
-            }
-            Text(
-                "Active file: " + state.activeFilePath + if (state.isDirty) " • Unsaved changes" else " • Saved",
-                color = if (state.isDirty) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary
-            )
-            if (state.activeFilePath != "main.py") {
-                OutlinedTextField(
-                    value = renameFilePath,
-                    onValueChange = { renameFilePath = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Rename active file to") },
-                    placeholder = { Text("modules/helper.py") },
-                    singleLine = true
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(
-                        onClick = { viewModel.renameActiveFile(renameFilePath); renameFilePath = "" },
-                        enabled = renameFilePath.isNotBlank() && !state.isProjectBusy
-                    ) { Text("Rename file") }
-                    Button(
-                        onClick = { showDeleteConfirmation = true },
-                        enabled = !state.isProjectBusy
-                    ) { Text("Delete active file") }
+                Surface(
+                    color = if (file.relativePath == state.activeFilePath) Color(0xFF343044) else Color(0xFF202330),
+                    shape = RoundedCornerShape(6.dp),
+                    onClick = { viewModel.openProjectFile(file) }
+                ) {
+                    Text(file.relativePath.substringAfterLast("/"),
+                        color = if (file.relativePath == state.activeFilePath) Color(0xFFC4B5FD) else IdeText,
+                        fontSize = 11.sp, modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp))
                 }
             }
         }
-        state.projectMessage?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { importLauncher.launch(arrayOf("text/*", "application/octet-stream")) }) {
-                Text("Import .py")
-            }
-            Button(onClick = { exportLauncher.launch(state.activeFilePath.substringAfterLast("/")) }) {
-                Text("Export .py")
-            }
-        }
-        fileMessage?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
+        BoxEditorArea(state.sourceCode, viewModel::updateCode, Modifier.weight(1f))
 
-        EditorCodeEditor(sourceCode = state.sourceCode, onCodeChange = viewModel::updateCode)
-
-        OutlinedTextField(
-            value = state.standardInput,
-            onValueChange = viewModel::updateInput,
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text("Standard input (one line per input() call)") },
-            minLines = 2
-        )
-
-        Button(onClick = viewModel::runCode, enabled = !state.isRunning) {
-            if (state.isRunning) CircularProgressIndicator() else Text("Run Python")
-        }
-
-        state.result?.let { result ->
-            Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium) {
-                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        if (result.success) "Execution completed" else "Execution failed",
-                        color = if (result.success) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Text("Execution time: " + result.executionTimeMs + " ms")
-                    if (result.output.isNotEmpty()) {
-                        Text("OUTPUT", style = MaterialTheme.typography.labelLarge)
-                        Text(result.output, style = MaterialTheme.typography.bodyMedium)
+        Column(Modifier.fillMaxWidth().background(IdePanel)) {
+            Row(Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 8.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                listOf("OUTPUT", "TERMINAL", "ERRORS", "DEBUG", "INPUT").forEach { tab ->
+                    Surface(color = if (activePanel == tab) Color(0xFF343044) else Color.Transparent,
+                        shape = RoundedCornerShape(5.dp), onClick = { activePanel = tab }) {
+                        Text(tab, color = if (activePanel == tab) Color(0xFFC4B5FD) else Color(0xFF9CA3AF),
+                            fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 7.dp))
                     }
-                    if (result.stderr.isNotEmpty()) {
-                        Text("STDERR", style = MaterialTheme.typography.labelLarge)
-                        Text(result.stderr, color = MaterialTheme.colorScheme.error)
-                    }
-                    result.error?.let { error ->
-                        Text("TRACEBACK", style = MaterialTheme.typography.labelLarge)
-                        Text(error, color = MaterialTheme.colorScheme.error)
+                }
+                Spacer(Modifier.weight(1f))
+                IdeButton("Clear", viewModel::clearResult, compact = true)
+            }
+            Surface(Modifier.fillMaxWidth().height(148.dp), color = IdePanel) {
+                when (activePanel) {
+                    "INPUT" -> OutlinedTextField(value = state.standardInput, onValueChange = viewModel::updateInput,
+                        modifier = Modifier.fillMaxSize().padding(8.dp), label = { Text("Standard input • one line per input() call") }, minLines = 2)
+                    "ERRORS" -> TerminalText(state.result?.error ?: state.result?.stderr ?: "No errors.", state.result?.success == false)
+                    "DEBUG" -> TerminalText("Execution tracing is available in the runtime. Interactive breakpoints and stepping are part of a later upgrade.")
+                    "TERMINAL" -> TerminalText(
+                        (state.result?.output.orEmpty() + if (state.result?.stderr?.isNotBlank() == true) "\n" + state.result.stderr else "")
+                            .ifBlank { "Python 3.12 • Local offline runtime\nRun a program to see its output here." })
+                    else -> {
+                        val result = state.result
+                        TerminalText(when {
+                            state.isRunning -> "Executing Python code…"
+                            result == null -> "Python 3.12 • Offline execution\nPress Run to execute the current file."
+                            result.output.isNotBlank() -> result.output + "\n\n" + if (result.success) "✓ Completed in ${result.executionTimeMs} ms" else "✕ Execution failed"
+                            result.success -> "✓ Completed in ${result.executionTimeMs} ms\nProgram finished without printed output."
+                            else -> "Execution failed. Open the Errors tab for traceback."
+                        }, result?.success == false)
                     }
                 }
             }
         }
+        (fileMessage ?: state.projectMessage)?.let {
+            Text(it, color = Color(0xFFB8A6F6), fontSize = 10.sp,
+                modifier = Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 10.dp, vertical = 4.dp), maxLines = 2)
+        }
+    }
+}
+
+@Composable
+private fun BoxEditorArea(sourceCode: String, onCodeChange: (String) -> Unit, modifier: Modifier = Modifier) {
+    Surface(modifier = modifier.fillMaxWidth(), color = Color(0xFF171923)) {
+        EditorCodeEditor(sourceCode, onCodeChange, Modifier.fillMaxSize(), editorHeight = null)
+    }
+}
+
+@Composable
+private fun TerminalText(text: String, error: Boolean = false) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 9.dp)) {
+        Text(text, color = if (error) Color(0xFFFCA5A5) else Color(0xFFD1D5DB),
+            fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp)
+    }
+}
+
+@Composable
+private fun IdeButton(label: String, onClick: () -> Unit, enabled: Boolean = true, compact: Boolean = false, accent: Boolean = false) {
+    Button(onClick = onClick, enabled = enabled,
+        contentPadding = if (compact) androidx.compose.foundation.layout.PaddingValues(horizontal = 9.dp, vertical = 5.dp)
+            else androidx.compose.foundation.layout.PaddingValues(horizontal = 11.dp, vertical = 7.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = if (accent) IdeAccent else Color(0xFF303442),
+            contentColor = Color.White, disabledContainerColor = Color(0xFF292D38), disabledContentColor = Color(0xFF858A98)),
+        shape = RoundedCornerShape(7.dp)) {
+        Text(label, fontSize = if (compact) 11.sp else 12.sp, maxLines = 1)
     }
 }
