@@ -14,7 +14,7 @@ class PythonRuntimeTests(unittest.TestCase):
         return json.loads(raw)
 
     def test_execute_captures_stdout_and_input(self):
-        result = self.payload(runtime.execute('name = input("Name: ")\\nprint("Hello", name)', "Joy"))
+        result = self.payload(runtime.execute('name = input("Name: ")\nprint("Hello", name)', "Joy"))
         self.assertTrue(result["success"])
         self.assertIn("Hello Joy", result["output"])
 
@@ -31,8 +31,8 @@ class PythonRuntimeTests(unittest.TestCase):
 
     def test_project_imports_nested_module(self):
         files = {
-            "main.py": "from helpers.math_tools import double\\nprint(double(21))",
-            "helpers/math_tools.py": "def double(value):\\n    return value * 2",
+            "main.py": "from helpers.math_tools import double\nprint(double(21))",
+            "helpers/math_tools.py": "def double(value):\n    return value * 2",
         }
         result = self.payload(runtime.execute_project(files["main.py"], project_files_json=json.dumps(files)))
         self.assertTrue(result["success"], result["error"])
@@ -45,7 +45,7 @@ class PythonRuntimeTests(unittest.TestCase):
         self.assertIn("Invalid Python project path", result["error"])
 
     def test_trace_is_bounded(self):
-        result = self.payload(runtime.trace_execute("for item in range(10):\\n    print(item)", max_steps=5))
+        result = self.payload(runtime.trace_execute("for item in range(10):\n    print(item)", max_steps=5))
         self.assertGreater(len(result["trace"]), 0)
         self.assertLessEqual(len(result["trace"]), 5)
         self.assertTrue(result["trace_truncated"])
