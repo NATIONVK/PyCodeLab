@@ -110,29 +110,22 @@ fun LearnScreen() {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(if (bangla) "আরও Code Examples" else "More code examples",
                             style = MaterialTheme.typography.titleLarge)
-                        Text(if (bangla) "প্রতিটি উদাহরণ পড়ুন, output অনুমান করুন, তারপর editor-এ load করে Run করুন।"
-                            else "Read each example, predict its output, then load it into the editor and run it.",
-                            color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            if (bangla) "প্রথমে ছোট উদাহরণ, তারপর ধীরে ধীরে বড়। আগে নিজে code-টা বোঝার চেষ্টা কর, দরকার হলে ব্যাখ্যা খুলে দেখ।"
+                            else "Start small and gradually move to longer examples. Try to understand the code first, then open the explanation.",
+                            color = MaterialTheme.colorScheme.secondary,
+                            style = MaterialTheme.typography.bodySmall
+                        )
                         lesson.codeExamples.forEachIndexed { index, sample ->
-                            Surface(
-                                color = MaterialTheme.colorScheme.surfaceVariant,
-                                shape = MaterialTheme.shapes.medium
-                            ) {
-                                Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                                    Text("${index + 1}. ${sample.title.text(bangla)}", style = MaterialTheme.typography.titleSmall)
-                                    Text(sample.explanation.text(bangla), style = MaterialTheme.typography.bodySmall)
-                                    Text(sample.code, style = MaterialTheme.typography.bodyMedium)
-                                    Text(if (bangla) "Expected output" else "Expected output",
-                                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
-                                    Text(sample.expectedOutput, style = MaterialTheme.typography.bodySmall)
-                                    OutlinedButton(
-                                        onClick = {
-                                            editorViewModel.updateCode(sample.code)
-                                            editorViewModel.updateInput("")
-                                        }
-                                    ) { Text(if (bangla) "Editor-এ Load করুন" else "Load in editor") }
+                            CodeExampleCard(
+                                index = index,
+                                sample = sample,
+                                bangla = bangla,
+                                onLoad = {
+                                    editorViewModel.updateCode(sample.code)
+                                    editorViewModel.updateInput("")
                                 }
-                            }
+                            )
                         }
                     }
                 }
@@ -278,6 +271,90 @@ private fun LessonSection(title: String, body: String, code: Boolean = false) {
             }
             AnimatedVisibility(visible = expanded, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                 Text(body, style = if (code) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun CodeExampleCard(
+    index: Int,
+    sample: LessonCodeExample,
+    bangla: Boolean,
+    onLoad: () -> Unit
+) {
+    var explanationVisible by remember(sample.code) { mutableStateOf(false) }
+    Card(
+        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(9.dp)
+        ) {
+            Text(
+                text = "${index + 1}. ${sample.title.text(bangla)}",
+                style = MaterialTheme.typography.titleMedium
+            )
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shape = MaterialTheme.shapes.small
+            ) {
+                Text(
+                    text = sample.code,
+                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+            ) {
+                OutlinedButton(onClick = { explanationVisible = !explanationVisible }) {
+                    Text(
+                        if (explanationVisible) {
+                            if (bangla) "ব্যাখ্যা বন্ধ কর" else "Hide explanation"
+                        } else {
+                            if (bangla) "ব্যাখ্যা বুঝিয়ে দে" else "Explain this code"
+                        }
+                    )
+                }
+                Text(
+                    if (explanationVisible) "⌃" else "⌄",
+                    color = MaterialTheme.colorScheme.secondary
+                )
+            }
+            AnimatedVisibility(
+                visible = explanationVisible,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.surface,
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                if (bangla) "সহজ করে বুঝি" else "Let's understand",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(sample.explanation.text(bangla), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                    Text(
+                        if (bangla) "চালালে যা দেখাবে" else "Expected output",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                    Text(sample.expectedOutput, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            OutlinedButton(onClick = onLoad, modifier = Modifier.fillMaxWidth()) {
+                Text(if (bangla) "এই Code-টা Editor-এ নে" else "Load this code in editor")
             }
         }
     }
