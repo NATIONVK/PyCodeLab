@@ -1151,6 +1151,68 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি শর্ত পরীক্ষা",
+                "bn": "একটি শর্ত পরীক্ষা"
+              },
+              "code": "age = 20\nif age >= 18:\n    print(\"Adult\")",
+              "expectedOutput": "Adult",
+              "explanation": {
+                "en": "এখানে age-এর মান ২০। Python দেখে বয়স ১৮ বা তার বেশি কি না। শর্ত সত্যি, তাই Adult দেখায়।",
+                "bn": "এখানে age-এর মান ২০। Python দেখে বয়স ১৮ বা তার বেশি কি না। শর্ত সত্যি, তাই Adult দেখায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুই রকম ফল",
+                "bn": "দুই রকম ফল"
+              },
+              "code": "temperature = 32\nif temperature > 30:\n    print(\"Hot\")\nelse:\n    print(\"Comfortable\")",
+              "expectedOutput": "Hot",
+              "explanation": {
+                "en": "temperature ৩০-এর বেশি হলে Hot দেখাবে। তা না হলে else-এর ভেতরের Comfortable দেখাবে।",
+                "bn": "temperature ৩০-এর বেশি হলে Hot দেখাবে। তা না হলে else-এর ভেতরের Comfortable দেখাবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "তিনটি সম্ভাবনা",
+                "bn": "তিনটি সম্ভাবনা"
+              },
+              "code": "number = -4\nif number > 0:\n    print(\"Positive\")\nelif number < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")",
+              "expectedOutput": "Negative",
+              "explanation": {
+                "en": "প্রথমে ধনাত্মক কি না দেখে। না হলে ঋণাত্মক কি না দেখে। কোনোটাই না হলে সংখ্যাটি শূন্য।",
+                "bn": "প্রথমে ধনাত্মক কি না দেখে। না হলে ঋণাত্মক কি না দেখে। কোনোটাই না হলে সংখ্যাটি শূন্য।"
+              }
+            },
+            {
+              "title": {
+                "en": "নম্বর থেকে Grade",
+                "bn": "নম্বর থেকে Grade"
+              },
+              "code": "score = 86\nif score >= 80:\n    print(\"A+\")\nelif score >= 70:\n    print(\"A\")\nelif score >= 60:\n    print(\"A-\")\nelse:\n    print(\"Needs practice\")",
+              "expectedOutput": "A+",
+              "explanation": {
+                "en": "উপর থেকে একের পর এক শর্ত পরীক্ষা হয়। যে শর্ত প্রথম সত্যি হয়, শুধু সেই অংশের কাজ চলে।",
+                "bn": "উপর থেকে একের পর এক শর্ত পরীক্ষা হয়। যে শর্ত প্রথম সত্যি হয়, শুধু সেই অংশের কাজ চলে।"
+              }
+            },
+            {
+              "title": {
+                "en": "ছাড়ের হিসাব",
+                "bn": "ছাড়ের হিসাব"
+              },
+              "code": "total = 1250\nif total >= 1000:\n    discount = total * 0.10\nelse:\n    discount = 0\nfinal_price = total - discount\nprint(\"Discount:\", discount)\nprint(\"Pay:\", final_price)",
+              "expectedOutput": "Discount: 125.0\nPay: 1125.0",
+              "explanation": {
+                "en": "মোট দাম ১০০০ বা বেশি হলে ১০% ছাড়। ছাড় বাদ দিয়ে শেষের দাম বের করে দেখানো হয়েছে।",
+                "bn": "মোট দাম ১০০০ বা বেশি হলে ১০% ছাড়। ছাড় বাদ দিয়ে শেষের দাম বের করে দেখানো হয়েছে।"
+              }
+            }
           ]
         },
         {
@@ -1337,6 +1399,68 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "সমান কি না",
+                "bn": "সমান কি না"
+              },
+              "code": "password = \"python123\"\nprint(password == \"python123\")",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "== দিয়ে দুই পাশের মান একই কি না দেখা হয়। এখানে দুই লেখাই এক, তাই ফল True।",
+                "bn": "== দিয়ে দুই পাশের মান একই কি না দেখা হয়। এখানে দুই লেখাই এক, তাই ফল True।"
+              }
+            },
+            {
+              "title": {
+                "en": "বড় না ছোট",
+                "bn": "বড় না ছোট"
+              },
+              "code": "price = 450\nprint(price < 500)\nprint(price >= 400)",
+              "expectedOutput": "True\nTrue",
+              "explanation": {
+                "en": "প্রথম তুলনায় ৪৫০ কি ৫০০-এর কম, দ্বিতীয়টিতে ৪০০ বা তার বেশি কি না দেখা হচ্ছে। দুটোই সত্যি।",
+                "bn": "প্রথম তুলনায় ৪৫০ কি ৫০০-এর কম, দ্বিতীয়টিতে ৪০০ বা তার বেশি কি না দেখা হচ্ছে। দুটোই সত্যি।"
+              }
+            },
+            {
+              "title": {
+                "en": "and দিয়ে দুই শর্ত",
+                "bn": "and দিয়ে দুই শর্ত"
+              },
+              "code": "age = 22\nhas_id = True\nprint(age >= 18 and has_id)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "and তখনই True হয়, যখন দুই পাশের শর্তই সত্যি। বয়সও ঠিক, পরিচয়পত্রও আছে।",
+                "bn": "and তখনই True হয়, যখন দুই পাশের শর্তই সত্যি। বয়সও ঠিক, পরিচয়পত্রও আছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "or দিয়ে বিকল্প",
+                "bn": "or দিয়ে বিকল্প"
+              },
+              "code": "is_weekend = False\nis_holiday = True\nprint(is_weekend or is_holiday)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "or-এর ক্ষেত্রে অন্তত একটি শর্ত সত্যি হলেই ফল True। এখানে ছুটির দিন হওয়ায় ফল True।",
+                "bn": "or-এর ক্ষেত্রে অন্তত একটি শর্ত সত্যি হলেই ফল True। এখানে ছুটির দিন হওয়ায় ফল True।"
+              }
+            },
+            {
+              "title": {
+                "en": "একাধিক শর্ত মিলিয়ে সিদ্ধান্ত",
+                "bn": "একাধিক শর্ত মিলিয়ে সিদ্ধান্ত"
+              },
+              "code": "age = 19\nscore = 72\nblocked = False\neligible = age >= 18 and score >= 60 and not blocked\nprint(\"Eligible:\", eligible)",
+              "expectedOutput": "Eligible: True",
+              "explanation": {
+                "en": "এখানে বয়স, নম্বর এবং blocked কি না, তিনটি বিষয় দেখা হচ্ছে। not blocked মানে blocked False হলে সেটি True হবে।",
+                "bn": "এখানে বয়স, নম্বর এবং blocked কি না, তিনটি বিষয় দেখা হচ্ছে। not blocked মানে blocked False হলে সেটি True হবে।"
+              }
+            }
           ]
         },
         {
@@ -1487,6 +1611,68 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "প্রথম পাঁচটি সংখ্যা",
+                "bn": "প্রথম পাঁচটি সংখ্যা"
+              },
+              "code": "for number in range(1, 6):\n    print(number)",
+              "expectedOutput": "1\n2\n3\n4\n5",
+              "explanation": {
+                "en": "range(1, 6) এক থেকে শুরু করে ছয়ের আগ পর্যন্ত যায়। তাই ১ থেকে ৫ পর্যন্ত দেখায়।",
+                "bn": "range(1, 6) এক থেকে শুরু করে ছয়ের আগ পর্যন্ত যায়। তাই ১ থেকে ৫ পর্যন্ত দেখায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "একই কথা তিনবার",
+                "bn": "একই কথা তিনবার"
+              },
+              "code": "for _ in range(3):\n    print(\"Keep learning\")",
+              "expectedOutput": "Keep learning\nKeep learning\nKeep learning",
+              "explanation": {
+                "en": "এখানে নির্দিষ্ট কাজটি তিনবার করানো হয়েছে। সংখ্যা দরকার নেই, তাই _ ব্যবহার করেছি।",
+                "bn": "এখানে নির্দিষ্ট কাজটি তিনবার করানো হয়েছে। সংখ্যা দরকার নেই, তাই _ ব্যবহার করেছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "জোড় সংখ্যা",
+                "bn": "জোড় সংখ্যা"
+              },
+              "code": "for number in range(2, 11, 2):\n    print(number)",
+              "expectedOutput": "2\n4\n6\n8\n10",
+              "explanation": {
+                "en": "range-এর শেষের ২ হলো ধাপ। তাই প্রতি বার ২ করে বাড়ছে। ১১-তে পৌঁছানোর আগেই থেমে যায়।",
+                "bn": "range-এর শেষের ২ হলো ধাপ। তাই প্রতি বার ২ করে বাড়ছে। ১১-তে পৌঁছানোর আগেই থেমে যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "নামগুলোর তালিকা",
+                "bn": "নামগুলোর তালিকা"
+              },
+              "code": "names = [\"Joy\", \"Ritu\", \"Mina\"]\nfor name in names:\n    print(\"Hello\", name)",
+              "expectedOutput": "Hello Joy\nHello Ritu\nHello Mina",
+              "explanation": {
+                "en": "তালিকার প্রতিটি নাম একবার করে name variable-এ আসে। loop-এর ভেতরের print তখন সেই নামটি দেখায়।",
+                "bn": "তালিকার প্রতিটি নাম একবার করে name variable-এ আসে। loop-এর ভেতরের print তখন সেই নামটি দেখায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "গুণের নামতা",
+                "bn": "গুণের নামতা"
+              },
+              "code": "number = 5\nfor i in range(1, 11):\n    print(number, \"x\", i, \"=\", number * i)",
+              "expectedOutput": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
+              "explanation": {
+                "en": "এক থেকে দশ পর্যন্ত i-এর মান বদলায়। প্রতিবার ৫-এর সঙ্গে i গুণ করে নামতার একটি লাইন দেখায়।",
+                "bn": "এক থেকে দশ পর্যন্ত i-এর মান বদলায়। প্রতিবার ৫-এর সঙ্গে i গুণ করে নামতার একটি লাইন দেখায়।"
+              }
             }
           ]
         },
@@ -1648,6 +1834,68 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "তিনবার গণনা",
+                "bn": "তিনবার গণনা"
+              },
+              "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count += 1",
+              "expectedOutput": "1\n2\n3",
+              "explanation": {
+                "en": "count এক থেকে শুরু। প্রতিবার দেখানোর পর এক বাড়ে। তিনের বেশি হলে loop থেমে যায়।",
+                "bn": "count এক থেকে শুরু। প্রতিবার দেখানোর পর এক বাড়ে। তিনের বেশি হলে loop থেমে যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "উল্টো গণনা",
+                "bn": "উল্টো গণনা"
+              },
+              "code": "count = 5\nwhile count >= 1:\n    print(count)\n    count -= 1",
+              "expectedOutput": "5\n4\n3\n2\n1",
+              "explanation": {
+                "en": "এবার count প্রতি ধাপে এক করে কমছে। একের নিচে নামলে শর্ত False হয়, তাই loop শেষ।",
+                "bn": "এবার count প্রতি ধাপে এক করে কমছে। একের নিচে নামলে শর্ত False হয়, তাই loop শেষ।"
+              }
+            },
+            {
+              "title": {
+                "en": "মোট যোগফল",
+                "bn": "মোট যোগফল"
+              },
+              "code": "number = 1\ntotal = 0\nwhile number <= 5:\n    total += number\n    number += 1\nprint(\"Total:\", total)",
+              "expectedOutput": "Total: 15",
+              "explanation": {
+                "en": "প্রতিবার number-এর মান total-এর সঙ্গে যোগ হয়। শেষে ১+২+৩+৪+৫-এর ফল ১৫ দেখায়।",
+                "bn": "প্রতিবার number-এর মান total-এর সঙ্গে যোগ হয়। শেষে ১+২+৩+৪+৫-এর ফল ১৫ দেখায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুইয়ের ঘর",
+                "bn": "দুইয়ের ঘর"
+              },
+              "code": "power = 1\nwhile power <= 32:\n    print(power)\n    power *= 2",
+              "expectedOutput": "1\n2\n4\n8\n16\n32",
+              "explanation": {
+                "en": "প্রতিবার power দ্বিগুণ হচ্ছে। ৩২ পর্যন্ত দেখানোর পরের মান ৬৪, যা শর্ত পূরণ করে না।",
+                "bn": "প্রতিবার power দ্বিগুণ হচ্ছে। ৩২ পর্যন্ত দেখানোর পরের মান ৬৪, যা শর্ত পূরণ করে না।"
+              }
+            },
+            {
+              "title": {
+                "en": "শর্ত পূরণ না হওয়া পর্যন্ত",
+                "bn": "শর্ত পূরণ না হওয়া পর্যন্ত"
+              },
+              "code": "balance = 100\nmonth = 0\nwhile balance < 150:\n    balance += 10\n    month += 1\nprint(\"Months:\", month)\nprint(\"Balance:\", balance)",
+              "expectedOutput": "Months: 5\nBalance: 150",
+              "explanation": {
+                "en": "প্রতি মাসে ১০ করে balance বাড়ছে। ১৫০ হলে আর loop চলে না। তাই পাঁচ মাস লাগে।",
+                "bn": "প্রতি মাসে ১০ করে balance বাড়ছে। ১৫০ হলে আর loop চলে না। তাই পাঁচ মাস লাগে।"
+              }
             }
           ]
         },
@@ -1823,6 +2071,68 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "break দিয়ে থামানো",
+                "bn": "break দিয়ে থামানো"
+              },
+              "code": "for number in range(1, 6):\n    if number == 4:\n        break\n    print(number)",
+              "expectedOutput": "1\n2\n3",
+              "explanation": {
+                "en": "number চার হলেই break loop বন্ধ করে দেয়। তাই চার বা পাঁচ আর print হয় না।",
+                "bn": "number চার হলেই break loop বন্ধ করে দেয়। তাই চার বা পাঁচ আর print হয় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "continue দিয়ে বাদ দেওয়া",
+                "bn": "continue দিয়ে বাদ দেওয়া"
+              },
+              "code": "for number in range(1, 6):\n    if number == 3:\n        continue\n    print(number)",
+              "expectedOutput": "1\n2\n4\n5",
+              "explanation": {
+                "en": "number তিন হলে continue ওইবারের print বাদ দিয়ে পরের সংখ্যায় চলে যায়। loop বন্ধ হয় না।",
+                "bn": "number তিন হলে continue ওইবারের print বাদ দিয়ে পরের সংখ্যায় চলে যায়। loop বন্ধ হয় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "জোড় সংখ্যা বাদ",
+                "bn": "জোড় সংখ্যা বাদ"
+              },
+              "code": "for number in range(1, 7):\n    if number % 2 == 0:\n        continue\n    print(number)",
+              "expectedOutput": "1\n3\n5",
+              "explanation": {
+                "en": "কোনো সংখ্যা ২ দিয়ে ভাগ করলে ভাগশেষ শূন্য হলে সেটি জোড়। continue দিয়ে জোড়গুলো বাদ দিয়েছি।",
+                "bn": "কোনো সংখ্যা ২ দিয়ে ভাগ করলে ভাগশেষ শূন্য হলে সেটি জোড়। continue দিয়ে জোড়গুলো বাদ দিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Nested loop দিয়ে জোড়া",
+                "bn": "Nested loop দিয়ে জোড়া"
+              },
+              "code": "for row in range(1, 3):\n    for column in range(1, 4):\n        print(row, column)",
+              "expectedOutput": "1 1\n1 2\n1 3\n2 1\n2 2\n2 3",
+              "explanation": {
+                "en": "বাইরের loop প্রতিটি row নেয়। প্রতিটি row-এর জন্য ভেতরের loop তিনটি column-ই ঘুরে দেখে।",
+                "bn": "বাইরের loop প্রতিটি row নেয়। প্রতিটি row-এর জন্য ভেতরের loop তিনটি column-ই ঘুরে দেখে।"
+              }
+            },
+            {
+              "title": {
+                "en": "তারার ছোট প্যাটার্ন",
+                "bn": "তারার ছোট প্যাটার্ন"
+              },
+              "code": "for row in range(1, 5):\n    for column in range(row):\n        print(\"*\", end=\"\")\n    print()",
+              "expectedOutput": "*\n**\n***\n****",
+              "explanation": {
+                "en": "বাইরের loop ঠিক করে কয়টি সারি হবে। ভেতরের loop সেই সারিতে row সংখ্যক তারা ছাপে। শেষে print() নতুন লাইনে নেয়।",
+                "bn": "বাইরের loop ঠিক করে কয়টি সারি হবে। ভেতরের loop সেই সারিতে row সংখ্যক তারা ছাপে। শেষে print() নতুন লাইনে নেয়।"
+              }
             }
           ]
         }
