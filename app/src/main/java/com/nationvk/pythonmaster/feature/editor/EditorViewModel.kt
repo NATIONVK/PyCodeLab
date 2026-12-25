@@ -296,6 +296,20 @@ class EditorViewModel @Inject constructor(
         }
     }
 
+    fun runDebugCode() {
+        val current = _uiState.value
+        if (current.isRunning) return
+        _uiState.value = current.copy(isRunning = true, result = null)
+        viewModelScope.launch {
+            val result = runCatching {
+                pythonExecutor.trace(current.sourceCode, current.standardInput)
+            }.getOrElse { failure ->
+                ExecutionResult("", failure.message ?: "Could not trace Python code.", "", 0, false)
+            }
+            publishExecution(current.sourceCode, result)
+        }
+    }
+
     fun runCode() {
         val current = _uiState.value
         if (current.isRunning) return
