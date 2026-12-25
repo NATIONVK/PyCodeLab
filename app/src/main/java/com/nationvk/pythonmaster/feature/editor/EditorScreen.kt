@@ -3,6 +3,7 @@ package com.nationvk.pythonmaster.feature.editor
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -32,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -55,6 +58,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var activePanel by remember { mutableStateOf("OUTPUT") }
+    var terminalHeight by remember { mutableStateOf(176f) }
     var showProjects by remember { mutableStateOf(false) }
     var showMore by remember { mutableStateOf(false) }
     var showCreateProject by remember { mutableStateOf(false) }
@@ -195,9 +199,20 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         BoxEditorArea(state.sourceCode, viewModel::updateCode, Modifier.weight(1f))
 
         Column(Modifier.fillMaxWidth().background(IdePanel)) {
+            Surface(
+                modifier = Modifier.fillMaxWidth().height(12.dp).pointerInput(Unit) {
+                    detectVerticalDragGestures { change, dragAmount ->
+                        change.consume()
+                        terminalHeight = (terminalHeight - dragAmount).coerceIn(112f, 420f)
+                    }
+                },
+                color = IdePanel
+            ) {
+                Text("━━━━", color = Color(0xFF625D70), fontSize = 9.sp)
+            }
             Row(Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 8.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                listOf("OUTPUT", "TERMINAL", "ERRORS", "DEBUG", "INPUT").forEach { tab ->
+                listOf("OUTPUT", "TERMINAL", "ERRORS", "DEBUG", "INPUT", "HISTORY").forEach { tab ->
                     Surface(color = if (activePanel == tab) Color(0xFF343044) else Color.Transparent,
                         shape = RoundedCornerShape(5.dp), onClick = { activePanel = tab }) {
                         Text(tab, color = if (activePanel == tab) Color(0xFFC4B5FD) else Color(0xFF9CA3AF),
@@ -206,14 +221,28 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                IdeButton("Clear", viewModel::clearResult, compact = true)
+                IdeButton("Clear", {
+                    if (activePanel == "HISTORY") viewModel.clearExecutionHistory() else viewModel.clearResult()
+                }, compact = true)
             }
-            Surface(Modifier.fillMaxWidth().height(148.dp), color = IdePanel) {
+            Surface(Modifier.fillMaxWidth().height(terminalHeight.dp), color = IdePanel) {
                 when (activePanel) {
                     "INPUT" -> OutlinedTextField(value = state.standardInput, onValueChange = viewModel::updateInput,
                         modifier = Modifier.fillMaxSize().padding(8.dp), label = { Text("Standard input • one line per input() call") }, minLines = 2)
                     "ERRORS" -> TerminalText(state.result?.error ?: state.result?.stderr ?: "No errors.", state.result?.success == false)
                     "DEBUG" -> TerminalText("Execution tracing is available in the runtime. Interactive breakpoints and stepping are part of a later upgrade.")
+                    "HISTORY" -> TerminalText(
+                        state.executionHistory.mapIndexed { index, entry ->
+                            val result = entry.result
+                            buildString {
+                                append("#").append(index + 1).append(if (result.success) "  ✓ " else "  ✕ ")
+                                append(result.executionTimeMs).append(" ms\n")
+                                if (result.output.isNotBlank()) append(result.output).append("\n")
+                                if (result.stderr.isNotBlank()) append("[stderr]\n").append(result.stderr).append("\n")
+                                if (!result.error.isNullOrBlank()) append("[traceback]\n").append(result.error).append("\n")
+                                append("[code]\n").append(entry.sourceCode.take(500))
+                            }
+                        }.joinToString("\n\n").ifBlank { "No execution history yet. Run a Python program to create the first entry." })
                     "TERMINAL" -> TerminalText(
                         (state.result?.output.orEmpty() + if (state.result?.stderr.orEmpty().isNotBlank()) "\n" + state.result?.stderr.orEmpty() else "")
                             .ifBlank { "Python 3.12 • Local offline runtime\nRun a program to see its output here." })
@@ -246,7 +275,7 @@ private fun BoxEditorArea(sourceCode: String, onCodeChange: (String) -> Unit, mo
 
 @Composable
 private fun TerminalText(text: String, error: Boolean = false) {
-    Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 9.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 9.dp)) {
         Text(text, color = if (error) Color(0xFFFCA5A5) else Color(0xFFD1D5DB),
             fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp)
     }
