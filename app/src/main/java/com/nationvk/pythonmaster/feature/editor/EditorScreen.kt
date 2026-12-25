@@ -191,6 +191,38 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             DropdownMenuItem(text = { Text("+ Create project") }, onClick = { showProjects = false; showCreateProject = true })
         }
 
+        if (state.projectName != null) {
+            Row(Modifier.fillMaxWidth().background(Color(0xFF171923)).padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                IdeButton(if (showExplorer) "Hide Explorer" else "Explorer", { showExplorer = !showExplorer }, compact = true)
+                Text(state.projectFiles.size.toString() + " Python files", color = Color(0xFF9CA3AF), fontSize = 10.sp)
+                Spacer(Modifier.weight(1f))
+                IdeButton("+ File", { showCreateFile = true }, compact = true)
+            }
+            if (showExplorer) {
+                Column(Modifier.fillMaxWidth().height(150.dp).background(Color(0xFF151821)).verticalScroll(rememberScrollState()).padding(7.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    OutlinedTextField(value = fileSearch, onValueChange = { fileSearch = it },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Search project files") })
+                    val visibleFiles = state.projectFiles.filter { it.relativePath.contains(fileSearch.trim(), ignoreCase = true) }
+                    if (visibleFiles.isEmpty()) Text("No matching Python files.", color = Color(0xFF9CA3AF), fontSize = 11.sp)
+                    visibleFiles.forEach { file ->
+                        val depth = file.relativePath.count { character -> character == '/' }
+                        Surface(modifier = Modifier.fillMaxWidth(),
+                            color = if (file.relativePath == state.activeFilePath) Color(0xFF343044) else Color.Transparent,
+                            shape = RoundedCornerShape(5.dp), onClick = { viewModel.openProjectFile(file) }) {
+                            Row(Modifier.fillMaxWidth().padding(start = (8 + depth * 14).dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
+                                verticalAlignment = Alignment.CenterVertically) {
+                                Text("PY", color = Color(0xFFA78BFA), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                                Text("  " + file.relativePath.substringAfterLast("/"), color = IdeText, fontSize = 11.sp)
+                                Spacer(Modifier.weight(1f))
+                                Text(file.relativePath, color = Color(0xFF777D8E), fontSize = 9.sp, maxLines = 1)
+                            }
+                        }
+                    }
+                }
+            }
+        }
         if (state.projectFiles.isNotEmpty()) Row(
             Modifier.fillMaxWidth().background(Color(0xFF171923)).horizontalScroll(rememberScrollState()).padding(horizontal = 6.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(5.dp)
