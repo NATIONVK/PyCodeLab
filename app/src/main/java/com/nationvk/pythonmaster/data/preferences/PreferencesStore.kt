@@ -16,7 +16,8 @@ private val Context.pythonMasterDataStore by preferencesDataStore(name = "python
 data class AppPreferences(
     val language: String = "en",
     val theme: String = "system",
-    val dailyGoalMinutes: Int = 30
+    val dailyGoalMinutes: Int = 30,
+    val avatarEmoji: String = "🐍"
 )
 
 @Singleton
@@ -27,13 +28,15 @@ class PreferencesStore @Inject constructor(
         val LANGUAGE = stringPreferencesKey("language")
         val THEME = stringPreferencesKey("theme")
         val DAILY_GOAL = intPreferencesKey("daily_goal_minutes")
+        val AVATAR_EMOJI = stringPreferencesKey("avatar_emoji")
     }
 
     val preferences: Flow<AppPreferences> = context.pythonMasterDataStore.data.map { values ->
         AppPreferences(
             language = values[Keys.LANGUAGE] ?: "en",
             theme = values[Keys.THEME] ?: "system",
-            dailyGoalMinutes = values[Keys.DAILY_GOAL] ?: 30
+            dailyGoalMinutes = values[Keys.DAILY_GOAL] ?: 30,
+            avatarEmoji = values[Keys.AVATAR_EMOJI] ?: "🐍"
         )
     }
 
@@ -43,6 +46,11 @@ class PreferencesStore @Inject constructor(
 
     suspend fun setTheme(theme: String) {
         context.pythonMasterDataStore.edit { it[Keys.THEME] = theme }
+    }
+
+    suspend fun setAvatarEmoji(emoji: String) {
+        require(emoji in setOf("🐍", "🚀", "🧠", "💻", "🦉", "⚡", "🌟", "🎯"))
+        context.pythonMasterDataStore.edit { it[Keys.AVATAR_EMOJI] = emoji }
     }
 
     suspend fun setDailyGoal(minutes: Int) {
