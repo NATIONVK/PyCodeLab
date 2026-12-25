@@ -11,12 +11,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+data class ExecutionHistoryEntry(
+    val sourceCode: String,
+    val result: ExecutionResult,
+    val executedAt: Long
+)
+
 data class EditorUiState(
     val sourceCode: String = "name = input(\"What is your name? \")\nprint(f\"Hello, {name}!\")",
     val savedSourceCode: String = "name = input(\"What is your name? \")\nprint(f\"Hello, {name}!\")",
     val standardInput: String = "Python Master",
     val isRunning: Boolean = false,
     val result: ExecutionResult? = null,
+    val executionHistory: List<ExecutionHistoryEntry> = emptyList(),
     val projectName: String? = null,
     val projects: List<LocalProject> = emptyList(),
     val projectFiles: List<LocalProjectFile> = emptyList(),
@@ -227,6 +234,20 @@ class EditorViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(result = null)
     }
 
+    fun clearExecutionHistory() {
+        _uiState.value = _uiState.value.copy(executionHistory = emptyList())
+    }
+
+    private fun publishExecution(sourceCode: String, result: ExecutionResult) {
+        val current = _uiState.value
+        val entry = ExecutionHistoryEntry(sourceCode, result, System.currentTimeMillis())
+        _uiState.value = current.copy(
+            isRunning = false,
+            result = result,
+            executionHistory = (listOf(entry) + current.executionHistory).take(MAX_HISTORY_ENTRIES)
+        )
+    }
+
     fun runLessonCode(sourceCode: String, standardInput: String) {
         val current = _uiState.value
         if (current.isRunning) return
@@ -237,7 +258,7 @@ class EditorViewModel @Inject constructor(
             }.getOrElse { failure ->
                 ExecutionResult("", failure.message ?: "Could not execute lesson code.", "", 0, false)
             }
-            _uiState.value = _uiState.value.copy(isRunning = false, result = result)
+            publishExecution(sourceCode, result)
         }
     }
 
@@ -264,7 +285,10 @@ class EditorViewModel @Inject constructor(
             }.getOrElse { failure ->
                 ExecutionResult("", failure.message ?: "Could not prepare project execution.", "", 0, false)
             }
-            _uiState.value = _uiState.value.copy(isRunning = false, result = result)
+            publishExecution(current.sourceCode, result)
         }
+    }
+    private companion object {
+        const val MAX_HISTORY_ENTRIES = 30
     }
 }
