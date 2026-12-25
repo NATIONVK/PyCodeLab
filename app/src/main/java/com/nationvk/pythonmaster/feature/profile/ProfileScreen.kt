@@ -18,6 +18,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
     val completedCount by viewModel.completedCount.collectAsStateWithLifecycle()
     val insights by viewModel.insights.collectAsStateWithLifecycle()
+    val achievements by viewModel.achievements.collectAsStateWithLifecycle()
     var showNameDialog by remember { mutableStateOf(false) }
     var draftName by remember(profile?.displayName) { mutableStateOf(profile?.displayName.orEmpty()) }
 
@@ -85,6 +86,33 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                             modifier = Modifier.weight(1f).height(8.dp)
                         )
                         Text(count.toString(), style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            }
+        }
+
+        Card {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Achievements", style = MaterialTheme.typography.titleLarge)
+                    Text("${achievements.count { it.unlocked }}/${achievements.size} unlocked",
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                }
+                achievements.forEach { achievement ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(achievement.emoji, style = MaterialTheme.typography.headlineSmall)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(achievement.title, style = MaterialTheme.typography.titleSmall)
+                            Text(achievement.description, style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            LinearProgressIndicator(
+                                progress = { achievement.progress.toFloat() / achievement.target.toFloat() },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Text(if (achievement.unlocked) "Unlocked" else "${achievement.progress}/${achievement.target}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (achievement.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }
