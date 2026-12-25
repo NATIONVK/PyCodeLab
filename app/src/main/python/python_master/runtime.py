@@ -110,3 +110,77 @@ def execute_project(source, input_text="", project_files_json="{}", output_limit
             "error": traceback.format_exc(),
             "success": False,
         }, ensure_ascii=False)
+
+
+def trace_execute(source, input_text="", output_limit=100000, max_steps=500):
+    """Execute code and return a bounded, JSON-safe line-by-line teaching trace."""
+    stdout = LimitedTextWriter(output_limit)
+    stderr = LimitedTextWriter(output_limit)
+    stdin = io.StringIO(input_text)
+    old_stdin, old_stdout, old_stderr = sys.stdin, sys.stdout, sys.stderr
+    old_trace = sys.gettrace()
+    events = []
+    success = True
+    error = None
+    source_name = "<python-master-trace>"
+
+    def snapshot(value, depth=0):
+        if value is None or isinstance(value, (bool, int, float, str)):
+            text = repr(value)
+            return text if len(text) <= 160 else text[:157] + "..."
+        if depth >= 2:
+            return type(value).__name__
+        if isinstance(value, (list, tuple)):
+            items = [snapshot(item, depth + 1) for item in value[:12]]
+            suffix = ["…"] if len(value) > 12 else []
+            return ("list" if isinstance(value, list) else "tuple") + "(" + ", ".join(items + suffix) + ")"
+        if isinstance(value, dict):
+            pairs = []
+            for index, (key, item) in enumerate(value.items()):
+                if index >= 12:
+                    pairs.append("…")
+                    break
+                pairs.append(str(key)[:40] + ": " + snapshot(item, depth + 1))
+            return "{" + ", ".join(pairs) + "}"
+        return "<" + type(value).__name__ + ">"
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename != source_name:
+            return tracer
+        if event in ("line", "call", "return", "exception") and len(events) < max_steps:
+            local_values = {}
+            for key, value in list(frame.f_locals.items())[:24]:
+                if not key.startswith("__"):
+                    local_values[str(key)] = snapshot(value)
+            item = {
+                "type": event,
+                "line": frame.f_lineno,
+                "function": frame.f_code.co_name,
+                "variables": local_values,
+            }
+            if event == "exception":
+                item["exception"] = type(arg[1]).__name__ + ": " + str(arg[1])[:160]
+            events.append(item)
+        return tracer
+
+    try:
+        sys.stdin, sys.stdout, sys.stderr = stdin, stdout, stderr
+        namespace = {"__name__": "__main__", "__file__": source_name}
+        compiled = compile(source, source_name, "exec")
+        sys.settrace(tracer)
+        exec(compiled, namespace, namespace)
+    except BaseException:
+        success = False
+        error = traceback.format_exc()
+    finally:
+        sys.settrace(old_trace)
+        sys.stdin, sys.stdout, sys.stderr = old_stdin, old_stdout, old_stderr
+
+    return json.dumps({
+        "output": stdout.getvalue(),
+        "stderr": stderr.getvalue(),
+        "error": error,
+        "success": success,
+        "trace": events,
+        "trace_truncated": len(events) >= max_steps,
+    }, ensure_ascii=False)
