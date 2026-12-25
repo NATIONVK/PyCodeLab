@@ -282,6 +282,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     }
                 }
                 if (activePanel == "DEBUG") IdeButton("Trace", {
+                    traceIndex = 0
                     viewModel.runDebugCode()
                 }, enabled = !state.isRunning, compact = true, accent = true)
                 IdeButton("Clear", {
@@ -325,10 +326,12 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                                         traceIndex = next ?: trace.lastIndex
                                     }, enabled = currentIndex < trace.lastIndex, compact = true)
                                     IdeButton("Out", {
-                                        val function = currentEvent?.function
-                                        val next = (currentIndex + 1 until trace.size).firstOrNull { trace[it].function != function && trace[it].type in listOf("line", "return") }
+                                        val parentFunction = callStack.getOrNull(callStack.lastIndex - 1) ?: "<module>"
+                                        val next = (currentIndex + 1 until trace.size).firstOrNull {
+                                            trace[it].type == "line" && trace[it].function == parentFunction
+                                        }
                                         traceIndex = next ?: trace.lastIndex
-                                    }, enabled = currentIndex < trace.lastIndex, compact = true)
+                                    }, enabled = currentIndex < trace.lastIndex && callStack.isNotEmpty(), compact = true)
                                     IdeButton("Next BP", {
                                         val next = (currentIndex + 1 until trace.size).firstOrNull {
                                             trace[it].type == "line" && trace[it].line in breakpoints
