@@ -30,6 +30,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         if (uri != null) viewModel.restoreBackup(uri)
     }
     var showNameDialog by remember { mutableStateOf(false) }
+    var showRestoreWarning by remember { mutableStateOf(false) }
     var draftName by remember(profile?.displayName) { mutableStateOf(profile?.displayName.orEmpty()) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -162,7 +163,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Create backup") }
                 OutlinedButton(
-                    onClick = { restoreBackupLauncher.launch(arrayOf("application/json", "text/*")) },
+                    onClick = { showRestoreWarning = true },
                     enabled = !backupBusy,
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Restore from backup") }
@@ -203,6 +204,23 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                 showNameDialog = false
             }) { Text("Save") } },
             dismissButton = { TextButton(onClick = { showNameDialog = false }) { Text("Cancel") } }
+        )
+    }
+
+    if (showRestoreWarning) {
+        AlertDialog(
+            onDismissRequest = { showRestoreWarning = false },
+            title = { Text("Restore backup?") },
+            text = { Text("বর্তমান lesson progress ও quiz history মুছে backup-এর data বসানো হবে। আগে বর্তমান data backup করে রেখেছ তো?") },
+            confirmButton = {
+                TextButton(onClick = {
+                    showRestoreWarning = false
+                    restoreBackupLauncher.launch(arrayOf("application/json", "text/*"))
+                }) { Text("Continue") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRestoreWarning = false }) { Text("Cancel") }
+            }
         )
     }
 }
