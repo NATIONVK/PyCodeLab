@@ -26,6 +26,8 @@ jobs:
           node-version: '20'
       - name: Validate learning curriculum
         run: node scripts/validate-curriculum.cjs
+      - name: Test embedded Python runtime
+        run: python -m unittest discover -s tests -v
       - name: Build offline CodeMirror assets
         run: |
           npm install --no-audit --no-fund
