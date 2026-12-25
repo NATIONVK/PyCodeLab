@@ -150,6 +150,44 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Print multiple lines",
+                "bn": "একাধিক Line Print"
+              },
+              "code": "print(\"My name is Joy.\")\nprint(\"I am learning Python.\")\nprint(\"This is my first program!\")",
+              "expectedOutput": "My name is Joy.\nI am learning Python.\nThis is my first program!",
+              "explanation": {
+                "en": "Each print() call displays its value and moves the cursor to a new line.",
+                "bn": "প্রতিটি print() call তার value দেখায় এবং পরের output নতুন line-এ শুরু করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Print numbers and calculations",
+                "bn": "সংখ্যা ও হিসাব Print"
+              },
+              "code": "print(10)\nprint(7 + 5)\nprint(20 - 8)\nprint(4 * 3)",
+              "expectedOutput": "10\n12\n12\n12",
+              "explanation": {
+                "en": "Python evaluates arithmetic expressions before print() displays the result.",
+                "bn": "print() result দেখানোর আগে Python arithmetic expression হিসাব করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Combine text and numbers",
+                "bn": "Text ও Number একসাথে দেখানো"
+              },
+              "code": "print(\"Age:\", 21)\nprint(\"Score:\", 95)\nprint(\"Total:\", 40 + 35)",
+              "expectedOutput": "Age: 21\nScore: 95\nTotal: 75",
+              "explanation": {
+                "en": "A comma lets print() display multiple values with a space between them.",
+                "bn": "Comma দিয়ে print() একাধিক value দেখাতে পারে এবং value-গুলোর মাঝে space দেয়।"
+              }
+            }
           ]
         },
         {
@@ -331,6 +369,44 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Inspect values with type()",
+                "bn": "type() দিয়ে Value-এর ধরন দেখা"
+              },
+              "code": "print(type(25))\nprint(type(3.5))\nprint(type(\"Python\"))\nprint(type(False))",
+              "expectedOutput": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
+              "explanation": {
+                "en": "type() reports the data type of each value.",
+                "bn": "type() প্রতিটি value-এর data type জানায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Convert between basic types",
+                "bn": "Basic Type Convert করা"
+              },
+              "code": "age_text = \"20\"\nage_number = int(age_text)\nprice = float(\"49.5\")\nprint(age_number + 5)\nprint(price)",
+              "expectedOutput": "25\n49.5",
+              "explanation": {
+                "en": "int() and float() convert suitable text values into numbers.",
+                "bn": "int() এবং float() উপযুক্ত text value-কে সংখ্যায় convert করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Boolean values",
+                "bn": "Boolean Value"
+              },
+              "code": "is_logged_in = True\nhas_paid = False\nprint(is_logged_in)\nprint(has_paid)\nprint(type(is_logged_in))",
+              "expectedOutput": "True\nFalse\n<class 'bool'>",
+              "explanation": {
+                "en": "A bool value represents one of two states: True or False.",
+                "bn": "bool value দুটি অবস্থার একটি প্রকাশ করে: True অথবা False।"
+              }
+            }
           ]
         },
         {
@@ -480,6 +556,44 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Update a variable",
+                "bn": "Variable-এর Value পরিবর্তন"
+              },
+              "code": "score = 10\nprint(\"Before:\", score)\nscore = 15\nprint(\"After:\", score)",
+              "expectedOutput": "Before: 10\nAfter: 15",
+              "explanation": {
+                "en": "Assigning a new value to the same variable name replaces the previous reference.",
+                "bn": "একই variable name-এ নতুন value assign করলে আগের value-এর reference পরিবর্তিত হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Use variables in calculations",
+                "bn": "হিসাবে Variable ব্যবহার"
+              },
+              "code": "price = 120\nquantity = 3\ntotal = price * quantity\nprint(\"Total price:\", total)",
+              "expectedOutput": "Total price: 360",
+              "explanation": {
+                "en": "Variables make values reusable and make calculations easier to read.",
+                "bn": "Variable value পুনরায় ব্যবহার করতে সাহায্য করে এবং হিসাবকে সহজে পড়ার উপযোগী করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Swap two variables",
+                "bn": "দুটি Variable-এর Value অদলবদল"
+              },
+              "code": "first = \"Python\"\nsecond = \"Master\"\nfirst, second = second, first\nprint(first)\nprint(second)",
+              "expectedOutput": "Master\nPython",
+              "explanation": {
+                "en": "Python supports multiple assignment, which can swap values in one statement.",
+                "bn": "Python multiple assignment সমর্থন করে, তাই এক statement-এ দুটি value অদলবদল করা যায়।"
+              }
+            }
           ]
         },
         {
@@ -618,6 +732,44 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Ask for a name",
+                "bn": "নাম Input নেওয়া"
+              },
+              "code": "name = input(\"What is your name? \")\nprint(\"Welcome,\", name)",
+              "expectedOutput": "What is your name? Joy\nWelcome, Joy",
+              "explanation": {
+                "en": "input() pauses for text; the typed value is returned as a string.",
+                "bn": "input() text নেওয়ার জন্য অপেক্ষা করে; দেওয়া value string হিসেবে return হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Take two numbers and add them",
+                "bn": "দুটি Number নিয়ে যোগ করা"
+              },
+              "code": "first = int(input(\"First number: \"))\nsecond = int(input(\"Second number: \"))\nprint(\"Sum:\", first + second)",
+              "expectedOutput": "First number: 12\nSecond number: 8\nSum: 20",
+              "explanation": {
+                "en": "int() converts the input strings to integers before addition.",
+                "bn": "যোগ করার আগে int() input string-গুলোকে integer-এ convert করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Build a simple profile",
+                "bn": "একটি Simple Profile তৈরি"
+              },
+              "code": "name = input(\"Name: \")\ncity = input(\"City: \")\nprint(\"--- Profile ---\")\nprint(\"Name:\", name)\nprint(\"City:\", city)",
+              "expectedOutput": "Name: Joy\nCity: Dhaka\n--- Profile ---\nName: Joy\nCity: Dhaka",
+              "explanation": {
+                "en": "Multiple input() calls collect separate pieces of information.",
+                "bn": "একাধিক input() call ব্যবহার করে আলাদা আলাদা তথ্য নেওয়া যায়।"
+              }
             }
           ]
         }
