@@ -4,7 +4,7 @@ import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo, inden
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from "@codemirror/autocomplete";
 import { python } from "@codemirror/lang-python";
 import { oneDark } from "@codemirror/theme-one-dark";
-import { bracketMatching, foldGutter, foldKeymap, indentOnInput, indentUnit } from "@codemirror/language";
+import { bracketMatching, foldCode, foldGutter, foldKeymap, indentOnInput, indentUnit, unfoldCode } from "@codemirror/language";
 import { openSearchPanel, searchKeymap } from "@codemirror/search";
 
 let view;
@@ -125,7 +125,12 @@ function installToolbar() {
   toolbar.dataset.enhanced = "true";
   toolbar.append(
     toolbarButton("Find / Replace", () => view && openSearchPanel(view)),
-    toolbarButton("Fold", () => view && view.state.selection.main.empty && view.dispatch({ effects: (window.CodeMirrorFoldEffect || []) })),
+    toolbarButton("Fold / Unfold", () => { if (view && !foldCode(view)) unfoldCode(view); }),
+    toolbarButton("Indent +", () => view && indentMore(view)),
+    toolbarButton("Indent −", () => view && indentLess(view)),
+    toolbarButton("Copy", async () => { if (!view) return; const range = view.state.selection.main; const text = range.empty ? view.state.doc.toString() : view.state.sliceDoc(range.from, range.to); try { await navigator.clipboard.writeText(text); } catch (_) { view.focus(); } }),
+    toolbarButton("Cut", async () => { if (!view) return; const range = view.state.selection.main; if (range.empty) return; try { await navigator.clipboard.writeText(view.state.sliceDoc(range.from, range.to)); } catch (_) {} view.dispatch({ changes: { from: range.from, to: range.to, insert: "" } }); view.focus(); }),
+    toolbarButton("Paste", async () => { if (!view) return; try { const text = await navigator.clipboard.readText(); const range = view.state.selection.main; view.dispatch({ changes: { from: range.from, to: range.to, insert: text }, selection: { anchor: range.from + text.length } }); view.focus(); } catch (_) { view.focus(); } }),
     toolbarButton("A−", () => changeFont(-1), "Decrease editor font size"),
     toolbarButton("A+", () => changeFont(1), "Increase editor font size"),
     toolbarButton("Theme", () => changeTheme(currentTheme === "cosmic" ? "light" : currentTheme === "light" ? "amoled" : "cosmic")),
