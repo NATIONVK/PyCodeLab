@@ -1,5 +1,7 @@
 package com.nationvk.pythonmaster.feature.profile
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,6 +21,14 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
     val completedCount by viewModel.completedCount.collectAsStateWithLifecycle()
     val insights by viewModel.insights.collectAsStateWithLifecycle()
     val achievements by viewModel.achievements.collectAsStateWithLifecycle()
+    val backupMessage by viewModel.backupMessage.collectAsStateWithLifecycle()
+    val backupBusy by viewModel.backupBusy.collectAsStateWithLifecycle()
+    val createBackupLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) viewModel.exportBackup(uri)
+    }
+    val restoreBackupLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) viewModel.restoreBackup(uri)
+    }
     var showNameDialog by remember { mutableStateOf(false) }
     var draftName by remember(profile?.displayName) { mutableStateOf(profile?.displayName.orEmpty()) }
 
@@ -141,6 +151,35 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             Text("লক্ষ্যটি সংরক্ষিত হয়। প্রকৃত study minutes মাপার session timer এখনো যুক্ত হয়নি।",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        Card {
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Backup & Restore", style = MaterialTheme.typography.titleLarge)
+                Text("তোমার profile, lesson progress, quiz history এবং app preferences একটি JSON backup file-এ সংরক্ষণ করতে পারবে।",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(
+                    onClick = { createBackupLauncher.launch("python-master-backup.json") },
+                    enabled = !backupBusy,
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Create backup") }
+                OutlinedButton(
+                    onClick = { restoreBackupLauncher.launch(arrayOf("application/json", "text/*")) },
+                    enabled = !backupBusy,
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Restore from backup") }
+                if (backupBusy) {
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    Text("Processing backup...", style = MaterialTheme.typography.bodySmall)
+                }
+                backupMessage?.let { message ->
+                    Text(message, style = MaterialTheme.typography.bodySmall,
+                        color = if (message.startsWith("Backup operation failed")) MaterialTheme.colorScheme.error
+                        else MaterialTheme.colorScheme.primary)
+                }
+                Text("Restore করলে বর্তমান learning progress ও quiz history backup-এর data দিয়ে replace হবে। আগে backup তৈরি করে রাখো।",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }
+        }
+
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("ডেটা ও প্রাইভেসি", style = MaterialTheme.typography.titleMedium)
