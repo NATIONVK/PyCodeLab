@@ -226,6 +226,10 @@ window.PythonMasterEditor = {
     debuggerBreakpoints = Array.isArray(breakpoints) ? breakpoints.filter(Number.isInteger) : [];
     if (view) {
       view.dispatch({ effects: [] });
+      if (debuggerLine) {
+        const target = view.state.doc.line(Math.min(debuggerLine, view.state.doc.lines));
+        view.dispatch({ selection: { anchor: target.from }, scrollIntoView: true });
+      }
       view.requestMeasure();
     }
   },
