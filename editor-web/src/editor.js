@@ -10,6 +10,7 @@ import { openSearchPanel, searchKeymap } from "@codemirror/search";
 let view;
 let debuggerBreakpoints = [];
 let debuggerLine = null;
+let lastRevealedDebuggerLine = null;
 class BreakpointMarker extends GutterMarker {
   toDOM() {
     const marker = document.createElement("span");
@@ -223,12 +224,17 @@ window.PythonMasterEditor = {
   setFontSize(size) { currentFontSize = Math.max(10, Math.min(28, Number(size) || 14)); changeFont(0); },
   setDebuggerState(line, breakpoints) {
     debuggerLine = Number.isInteger(line) && line > 0 ? line : null;
-    debuggerBreakpoints = Array.isArray(breakpoints) ? breakpoints.filter(Number.isInteger) : [];
+    debuggerBreakpoints = Array.isArray(breakpoints)
+      ? breakpoints.filter(number => Number.isInteger(number) && number > 0)
+      : [];
     if (view) {
       view.dispatch({ effects: [] });
-      if (debuggerLine) {
-        const target = view.state.doc.line(Math.min(debuggerLine, view.state.doc.lines));
-        view.dispatch({ selection: { anchor: target.from }, scrollIntoView: true });
+      if (debuggerLine !== lastRevealedDebuggerLine) {
+        lastRevealedDebuggerLine = debuggerLine;
+        if (debuggerLine && debuggerLine <= view.state.doc.lines) {
+          const target = view.state.doc.line(debuggerLine);
+          view.dispatch({ selection: { anchor: target.from }, scrollIntoView: true });
+        }
       }
       view.requestMeasure();
     }
