@@ -112,11 +112,19 @@ The Profile screen now includes:
 - Persistent System, Dark and Light appearance selection. Dark/Light selection is applied to the app theme.
 - Daily learning goal selection (15, 30, 45 or 60 minutes).
 - A learning progress summary based on completed lessons.
+- Eight selectable learner avatars stored locally in DataStore.
+- Current learning streak, active days, and weekly/monthly lesson-completion analytics derived from saved completion dates.
+- A seven-day activity breakdown and a Home dashboard streak summary.
 - A note explaining that profile and preferences are stored locally and are not backed up automatically.
 
 Profile fields are stored in Room. App preferences are stored with DataStore. Existing lesson progress is read from the current progress DAO and is not reset by this update.
 
 ## Roadmap
+
+- [x] Learner avatar selection and persistence.
+- [x] Learning streak and weekly/monthly completion analytics.
+- [x] Home dashboard learning activity summary.
+- [x] Unit tests for streak boundaries and date-based analytics.
 
 - [x] Android application foundation and local persistence.
 - [x] Embedded Python execution bridge.
