@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import org.json.JSONObject
 
-private class EditorBridge(context: Context, private val onCodeChangeCallback: (String) -> Unit) {
+private class EditorBridge(context: Context, private val onCodeChangeCallback: (String) -> Unit, private val onBreakpointToggle: (Int) -> Unit) {
     private val appContext = context.applicationContext
     private val clipboard = appContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
 
@@ -31,13 +31,16 @@ private class EditorBridge(context: Context, private val onCodeChangeCallback: (
 
     @JavascriptInterface
     fun onCodeChanged(code: String) { onCodeChangeCallback.invoke(code) }
+
+    @JavascriptInterface
+    fun onBreakpointToggle(line: Int) { onBreakpointToggle.invoke(line) }
 }
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun EditorCodeEditor(sourceCode: String, onCodeChange: (String) -> Unit, modifier: Modifier = Modifier, editorHeight: Dp? = 320.dp) {
+fun EditorCodeEditor(sourceCode: String, onCodeChange: (String) -> Unit, modifier: Modifier = Modifier, editorHeight: Dp? = 320.dp, debuggerLine: Int? = null, breakpoints: Set<Int> = emptySet(), onBreakpointToggle: (Int) -> Unit = {}) {
     val context = LocalContext.current
-    val bridge = remember(context, onCodeChange) { EditorBridge(context, onCodeChange) }
+    val bridge = remember(context, onCodeChange, onBreakpointToggle) { EditorBridge(context, onCodeChange, onBreakpointToggle) }
 
     AndroidView(
         modifier = if (editorHeight == null) modifier.fillMaxSize() else modifier.fillMaxWidth().height(editorHeight),
@@ -54,6 +57,7 @@ fun EditorCodeEditor(sourceCode: String, onCodeChange: (String) -> Unit, modifie
                 webViewClient = object : WebViewClient() {
                     override fun onPageFinished(view: WebView, url: String) {
                         view.evaluateJavascript("setEditorValue(${JSONObject.quote(sourceCode)})", null)
+                        view.evaluateJavascript("window.PythonMasterEditor && window.PythonMasterEditor.setDebuggerState(${debuggerLine ?: "null"}, ${JSONObject.quote(breakpoints.sorted().joinToString(prefix = "[", postfix = "]"))})", null)
                     }
                 }
                 loadUrl("file:///android_asset/editor/index.html")
@@ -61,6 +65,7 @@ fun EditorCodeEditor(sourceCode: String, onCodeChange: (String) -> Unit, modifie
         },
         update = { webView ->
             webView.evaluateJavascript("setEditorValue(${JSONObject.quote(sourceCode)})", null)
+            webView.evaluateJavascript("window.PythonMasterEditor && window.PythonMasterEditor.setDebuggerState(${debuggerLine ?: "null"}, ${breakpoints.sorted().joinToString(prefix = "[", postfix = "]")})", null)
         }
     )
 }
