@@ -61,6 +61,21 @@ class PreferencesStore @Inject constructor(
         context.pythonMasterDataStore.edit { it[Keys.ACCENT_COLOR] = color }
     }
 
+    suspend fun restorePreferences(preferences: AppPreferences) {
+        require(preferences.language in setOf("en", "bn"))
+        require(preferences.theme in setOf("system", "dark", "light"))
+        require(preferences.dailyGoalMinutes in setOf(15, 30, 45, 60))
+        require(preferences.avatarEmoji in setOf("🐍", "🚀", "🧠", "💻", "🦉", "⚡", "🌟", "🎯"))
+        require(preferences.accentColor in setOf("purple", "blue", "green", "pink", "amber"))
+        context.pythonMasterDataStore.edit {
+            it[Keys.LANGUAGE] = preferences.language
+            it[Keys.THEME] = preferences.theme
+            it[Keys.DAILY_GOAL] = preferences.dailyGoalMinutes
+            it[Keys.AVATAR_EMOJI] = preferences.avatarEmoji
+            it[Keys.ACCENT_COLOR] = preferences.accentColor
+        }
+    }
+
     suspend fun setDailyGoal(minutes: Int) {
         require(minutes in setOf(15, 30, 45, 60))
         context.pythonMasterDataStore.edit { it[Keys.DAILY_GOAL] = minutes }
