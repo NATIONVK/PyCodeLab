@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -216,7 +215,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     "ERRORS" -> TerminalText(state.result?.error ?: state.result?.stderr ?: "No errors.", state.result?.success == false)
                     "DEBUG" -> TerminalText("Execution tracing is available in the runtime. Interactive breakpoints and stepping are part of a later upgrade.")
                     "TERMINAL" -> TerminalText(
-                        (state.result?.output.orEmpty() + if (state.result?.stderr?.isNotBlank() == true) "\n" + state.result.stderr else "")
+                        (state.result?.output.orEmpty() + if (state.result?.stderr.orEmpty().isNotBlank()) "\n" + state.result?.stderr.orEmpty() else "")
                             .ifBlank { "Python 3.12 • Local offline runtime\nRun a program to see its output here." })
                     else -> {
                         val result = state.result
