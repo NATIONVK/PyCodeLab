@@ -6222,14 +6222,14 @@
             },
             {
               "title": {
-                "en": "নিজের Module বানানোর ধারণা",
-                "bn": "নিজের Module বানানোর ধারণা"
+                "en": "Package-এর Submodule Import করা",
+                "bn": "Package-এর Submodule Import করা"
               },
-              "code": "def greet(name):\n    return f\"Hello, {name}!\"\n\nmessage = greet(\"Joy\")\nprint(message)",
-              "expectedOutput": "Hello, Joy!",
+              "code": "from urllib.parse import urlparse\n\naddress = urlparse(\"https://example.com/learn\")\nprint(address.scheme)\nprint(address.netloc)\nprint(address.path)",
+              "expectedOutput": "https\nexample.com\n/learn",
               "explanation": {
-                "en": "একটি Python file-এ এমন function লিখে রাখলে অন্য file থেকে সেটি import করা যায়। এই উদাহরণে module-এর ভেতরে রাখা যায় এমন reusable function দেখানো হয়েছে।",
-                "bn": "একটি Python file-এ এমন function লিখে রাখলে অন্য file থেকে সেটি import করা যায়। এই উদাহরণে module-এর ভেতরে রাখা যায় এমন reusable function দেখানো হয়েছে।"
+                "en": "urllib একটি package, আর parse তার ভেতরের submodule। urlparse() একটি URL-কে ভাগ করে scheme, domain ও path আলাদা করে দেয়।",
+                "bn": "urllib একটি package, আর parse তার ভেতরের submodule। urlparse() একটি URL-কে ভাগ করে scheme, domain ও path আলাদা করে দেয়।"
               }
             },
             {
@@ -6246,14 +6246,14 @@
             },
             {
               "title": {
-                "en": "Module কোথা থেকে এসেছে দেখা",
-                "bn": "Module কোথা থেকে এসেছে দেখা"
+                "en": "Built-in Module চেনা",
+                "bn": "Built-in Module চেনা"
               },
-              "code": "import math\n\nprint(math.__name__)\nprint(math.__file__ is None)",
-              "expectedOutput": "math\nTrue",
+              "code": "import sys\n\nprint(\"sys\" in sys.builtin_module_names)\nprint(sys.version_info.major)",
+              "expectedOutput": "True\n3",
               "explanation": {
-                "en": "__name__ দিয়ে module-এর নাম জানা যায়। Built-in module-এর ক্ষেত্রে __file__ নাও থাকতে পারে, তাই এখানে None কি না পরীক্ষা করেছি।",
-                "bn": "__name__ দিয়ে module-এর নাম জানা যায়। Built-in module-এর ক্ষেত্রে __file__ নাও থাকতে পারে, তাই এখানে None কি না পরীক্ষা করেছি।"
+                "en": "sys module দিয়ে Python interpreter-এর কিছু তথ্য পাওয়া যায়। builtin_module_names-এ Python-এর built-in module-এর নাম থাকে। এই app-এর Python 3 runtime-এ major version 3।",
+                "bn": "sys module দিয়ে Python interpreter-এর কিছু তথ্য পাওয়া যায়। builtin_module_names-এ Python-এর built-in module-এর নাম থাকে। এই app-এর Python 3 runtime-এ major version 3।"
               }
             },
             {
