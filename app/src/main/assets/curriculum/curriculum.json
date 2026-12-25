@@ -6983,6 +6983,80 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "শব্দ কতবার এসেছে",
+                "bn": "শব্দ কতবার এসেছে"
+              },
+              "code": "from collections import Counter\nwords = [\"apple\", \"banana\", \"apple\", \"mango\"]\ncounts = Counter(words)\nprint(counts[\"apple\"])\nprint(counts.most_common(2))",
+              "expectedOutput": "2\n[('apple', 2), ('banana', 1)]",
+              "explanation": {
+                "en": "একই শব্দ কয়বার আছে, সেটা হাতে গুনতে হবে না। Counter নিজেই সব গুনে dictionary-এর মতো ফল দেয়। most_common(2) সবচেয়ে বেশি থাকা দুইটি item দেখায়।",
+                "bn": "একই শব্দ কয়বার আছে, সেটা হাতে গুনতে হবে না। Counter নিজেই সব গুনে dictionary-এর মতো ফল দেয়। most_common(2) সবচেয়ে বেশি থাকা দুইটি item দেখায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "অক্ষরের হিসাব",
+                "bn": "অক্ষরের হিসাব"
+              },
+              "code": "from collections import Counter\nword = \"banana\"\nfor letter, total in Counter(word).items():\n    print(letter, total)",
+              "expectedOutput": "b 1\na 3\nn 2",
+              "explanation": {
+                "en": "Counter শুধু শব্দ নয়, string-এর প্রতিটি অক্ষরও গুনতে পারে। items() দিয়ে অক্ষর আর তার সংখ্যা একসঙ্গে পাওয়া যায়।",
+                "bn": "Counter শুধু শব্দ নয়, string-এর প্রতিটি অক্ষরও গুনতে পারে। items() দিয়ে অক্ষর আর তার সংখ্যা একসঙ্গে পাওয়া যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "সবচেয়ে বেশি থাকা item",
+                "bn": "সবচেয়ে বেশি থাকা item"
+              },
+              "code": "from collections import Counter\nmarks = [70, 85, 70, 90, 85, 70]\nfrequency = Counter(marks)\nprint(frequency.most_common(1))",
+              "expectedOutput": "[(70, 3)]",
+              "explanation": {
+                "en": "এখানে marks-এর মধ্যে কোন নম্বরটি সবচেয়ে বেশি এসেছে, সেটা বের করছি। most_common(1) একটি item-এর ফল দেয়।",
+                "bn": "এখানে marks-এর মধ্যে কোন নম্বরটি সবচেয়ে বেশি এসেছে, সেটা বের করছি। most_common(1) একটি item-এর ফল দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "defaultdict দিয়ে তালিকা বানানো",
+                "bn": "defaultdict দিয়ে তালিকা বানানো"
+              },
+              "code": "from collections import defaultdict\nstudents = defaultdict(list)\nstudents[\"A\"].append(\"Rafi\")\nstudents[\"A\"].append(\"Mina\")\nstudents[\"B\"].append(\"Nila\")\nprint(dict(students))",
+              "expectedOutput": "{'A': ['Rafi', 'Mina'], 'B': ['Nila']}",
+              "explanation": {
+                "en": "সাধারণ dictionary-তে নতুন key আগে তৈরি করতে হয়। defaultdict(list) ব্যবহার করলে নতুন key-এর জন্য নিজে থেকেই খালি list তৈরি হয়। তাই সরাসরি append করা যাচ্ছে।",
+                "bn": "সাধারণ dictionary-তে নতুন key আগে তৈরি করতে হয়। defaultdict(list) ব্যবহার করলে নতুন key-এর জন্য নিজে থেকেই খালি list তৈরি হয়। তাই সরাসরি append করা যাচ্ছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "deque দিয়ে Queue",
+                "bn": "deque দিয়ে Queue"
+              },
+              "code": "from collections import deque\nqueue = deque([\"Rafi\", \"Mina\"])\nqueue.append(\"Nila\")\nprint(queue.popleft())\nprint(list(queue))",
+              "expectedOutput": "Rafi\n['Mina', 'Nila']",
+              "explanation": {
+                "en": "Queue-তে যে আগে আসে, সে আগে বের হয়। append() শেষে নতুন নাম যোগ করে আর popleft() সামনে থেকে প্রথম নামটি বের করে।",
+                "bn": "Queue-তে যে আগে আসে, সে আগে বের হয়। append() শেষে নতুন নাম যোগ করে আর popleft() সামনে থেকে প্রথম নামটি বের করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "deque দিয়ে দুই পাশ ব্যবহার",
+                "bn": "deque দিয়ে দুই পাশ ব্যবহার"
+              },
+              "code": "from collections import deque\nitems = deque([2, 3])\nitems.appendleft(1)\nitems.append(4)\nitems.pop()\nprint(list(items))",
+              "expectedOutput": "[1, 2, 3]",
+              "explanation": {
+                "en": "deque-এর সুবিধা হলো সামনে ও পেছনে দুই দিকেই সহজে item যোগ বা বাদ দেওয়া যায়। appendleft() সামনে যোগ করে, pop() পেছন থেকে বাদ দেয়।",
+                "bn": "deque-এর সুবিধা হলো সামনে ও পেছনে দুই দিকেই সহজে item যোগ বা বাদ দেওয়া যায়। appendleft() সামনে যোগ করে, pop() পেছন থেকে বাদ দেয়।"
+              }
+            }
           ]
         },
         {
@@ -7125,6 +7199,80 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "আজকের নির্দিষ্ট Date",
+                "bn": "আজকের নির্দিষ্ট Date"
+              },
+              "code": "from datetime import date\ntoday = date(2026, 12, 25)\nprint(today.year)\nprint(today.month)\nprint(today.day)",
+              "expectedOutput": "2026\n12\n25",
+              "explanation": {
+                "en": "date দিয়ে একটি তারিখ তৈরি করা যায়। year, month আর day দিয়ে তারিখের আলাদা অংশ পাওয়া যায়। এখানে নির্দিষ্ট তারিখ দিয়েছি, তাই output সবসময় একই থাকবে।",
+                "bn": "date দিয়ে একটি তারিখ তৈরি করা যায়। year, month আর day দিয়ে তারিখের আলাদা অংশ পাওয়া যায়। এখানে নির্দিষ্ট তারিখ দিয়েছি, তাই output সবসময় একই থাকবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "তারিখকে সুন্দর করে লেখা",
+                "bn": "তারিখকে সুন্দর করে লেখা"
+              },
+              "code": "from datetime import date\nday = date(2026, 4, 12)\nprint(day.strftime(\"%d-%m-%Y\"))\nprint(day.strftime(\"%A\"))",
+              "expectedOutput": "12-04-2026\nSunday",
+              "explanation": {
+                "en": "strftime() তারিখকে নিজের পছন্দমতো text আকারে দেখায়। %d দিন, %m মাস, %Y চার অঙ্কের বছর আর %A সপ্তাহের দিনের নাম বোঝায়।",
+                "bn": "strftime() তারিখকে নিজের পছন্দমতো text আকারে দেখায়। %d দিন, %m মাস, %Y চার অঙ্কের বছর আর %A সপ্তাহের দিনের নাম বোঝায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "কয়েক দিন যোগ করা",
+                "bn": "কয়েক দিন যোগ করা"
+              },
+              "code": "from datetime import date, timedelta\nstart = date(2026, 1, 1)\nnext_week = start + timedelta(days=7)\nprint(next_week.isoformat())",
+              "expectedOutput": "2026-01-08",
+              "explanation": {
+                "en": "timedelta দিয়ে সময়ের ব্যবধান বোঝানো হয়। এখানে ১ জানুয়ারির সঙ্গে ৭ দিন যোগ করে পরের সপ্তাহের তারিখ বের করেছি।",
+                "bn": "timedelta দিয়ে সময়ের ব্যবধান বোঝানো হয়। এখানে ১ জানুয়ারির সঙ্গে ৭ দিন যোগ করে পরের সপ্তাহের তারিখ বের করেছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "দুই তারিখের ব্যবধান",
+                "bn": "দুই তারিখের ব্যবধান"
+              },
+              "code": "from datetime import date\nstart = date(2026, 1, 1)\nend = date(2026, 1, 10)\ndifference = end - start\nprint(difference.days)",
+              "expectedOutput": "9",
+              "explanation": {
+                "en": "দুইটি date বিয়োগ করলে timedelta পাওয়া যায়। তার .days থেকে মোট কত দিনের ব্যবধান, সেটা জানা যায়।",
+                "bn": "দুইটি date বিয়োগ করলে timedelta পাওয়া যায়। তার .days থেকে মোট কত দিনের ব্যবধান, সেটা জানা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Text থেকে Date তৈরি",
+                "bn": "Text থেকে Date তৈরি"
+              },
+              "code": "from datetime import datetime\nraw = \"25-12-2026\"\nparsed = datetime.strptime(raw, \"%d-%m-%Y\")\nprint(parsed.date())",
+              "expectedOutput": "2026-12-25",
+              "explanation": {
+                "en": "ব্যবহারকারী অনেক সময় তারিখ text হিসেবে দেয়। strptime() নির্দিষ্ট format মেনে সেই text-কে datetime-এ বদলে দেয়। format না মিললে error হতে পারে।",
+                "bn": "ব্যবহারকারী অনেক সময় তারিখ text হিসেবে দেয়। strptime() নির্দিষ্ট format মেনে সেই text-কে datetime-এ বদলে দেয়। format না মিললে error হতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "সময়কে ১২ ঘণ্টার format-এ দেখা",
+                "bn": "সময়কে ১২ ঘণ্টার format-এ দেখা"
+              },
+              "code": "from datetime import datetime\nmoment = datetime(2026, 12, 25, 17, 30)\nprint(moment.strftime(\"%I:%M %p\"))",
+              "expectedOutput": "05:30 PM",
+              "explanation": {
+                "en": "datetime-এ তারিখের সঙ্গে সময়ও থাকে। %I ১২ ঘণ্টার format, %M মিনিট আর %p AM বা PM দেখায়।",
+                "bn": "datetime-এ তারিখের সঙ্গে সময়ও থাকে। %I ১২ ঘণ্টার format, %M মিনিট আর %p AM বা PM দেখায়।"
+              }
+            }
           ]
         },
         {
@@ -7266,6 +7414,80 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "File-এর নাম ও Extension",
+                "bn": "File-এর নাম ও Extension"
+              },
+              "code": "from pathlib import Path\nfile = Path(\"reports/marks.csv\")\nprint(file.name)\nprint(file.stem)\nprint(file.suffix)",
+              "expectedOutput": "marks.csv\nmarks\n.csv",
+              "explanation": {
+                "en": "Path দিয়ে file path-কে object হিসেবে ব্যবহার করা যায়। name পুরো file name, stem extension ছাড়া নাম আর suffix extension দেখায়।",
+                "bn": "Path দিয়ে file path-কে object হিসেবে ব্যবহার করা যায়। name পুরো file name, stem extension ছাড়া নাম আর suffix extension দেখায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Folder ও File আলাদা করা",
+                "bn": "Folder ও File আলাদা করা"
+              },
+              "code": "from pathlib import Path\nfile = Path(\"data/marks.csv\")\nprint(file.parent)\nprint(file.name)",
+              "expectedOutput": "data\nmarks.csv",
+              "explanation": {
+                "en": "parent দিয়ে file-টি কোন folder-এ আছে জানা যায়। এতে path string কেটে কেটে folder বের করার দরকার হয় না।",
+                "bn": "parent দিয়ে file-টি কোন folder-এ আছে জানা যায়। এতে path string কেটে কেটে folder বের করার দরকার হয় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "CSV থেকে Row পড়া",
+                "bn": "CSV থেকে Row পড়া"
+              },
+              "code": "import csv\nfrom io import StringIO\nsource = StringIO(\"name,score\\nRafi,85\\nMina,92\\n\")\nfor row in csv.DictReader(source):\n    print(row[\"name\"], row[\"score\"])",
+              "expectedOutput": "Rafi 85\nMina 92",
+              "explanation": {
+                "en": "DictReader CSV-এর প্রথম row-কে column-এর নাম ধরে নেয়। তাই প্রতিটি row থেকে index না জেনেই name বা score দিয়ে value পাওয়া যায়। এখানে StringIO ব্যবহার করেছি, যাতে network বা আলাদা file ছাড়াই উদাহরণটি চলে।",
+                "bn": "DictReader CSV-এর প্রথম row-কে column-এর নাম ধরে নেয়। তাই প্রতিটি row থেকে index না জেনেই name বা score দিয়ে value পাওয়া যায়। এখানে StringIO ব্যবহার করেছি, যাতে network বা আলাদা file ছাড়াই উদাহরণটি চলে।"
+              }
+            },
+            {
+              "title": {
+                "en": "CSV-তে Row লেখা",
+                "bn": "CSV-তে Row লেখা"
+              },
+              "code": "import csv\nfrom io import StringIO\nbuffer = StringIO(newline=\"\")\nwriter = csv.DictWriter(buffer, fieldnames=[\"name\", \"score\"])\nwriter.writeheader()\nwriter.writerow({\"name\": \"Rafi\", \"score\": 85})\nprint(buffer.getvalue(), end=\"\")",
+              "expectedOutput": "name,score\nRafi,85",
+              "explanation": {
+                "en": "DictWriter dictionary থেকে CSV row তৈরি করে। fieldnames-এ column-এর নাম দিই, writeheader() শিরোনাম লেখে আর writerow() একটি row যোগ করে।",
+                "bn": "DictWriter dictionary থেকে CSV row তৈরি করে। fieldnames-এ column-এর নাম দিই, writeheader() শিরোনাম লেখে আর writerow() একটি row যোগ করে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Path দিয়ে Folder তৈরি",
+                "bn": "Path দিয়ে Folder তৈরি"
+              },
+              "code": "from pathlib import Path\nfolder = Path(\"practice_output\")\nfolder.mkdir(exist_ok=True)\nprint(folder.exists())\nprint(folder.is_dir())",
+              "expectedOutput": "True\nTrue",
+              "explanation": {
+                "en": "mkdir() folder তৈরি করে। exist_ok=True থাকলে folder আগে থেকেই থাকলেও error দেয় না। exists() আর is_dir() দিয়ে তৈরি হয়েছে কি না এবং সেটি folder কি না পরীক্ষা করা যায়।",
+                "bn": "mkdir() folder তৈরি করে। exist_ok=True থাকলে folder আগে থেকেই থাকলেও error দেয় না। exists() আর is_dir() দিয়ে তৈরি হয়েছে কি না এবং সেটি folder কি না পরীক্ষা করা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "CSV-এর মোট নম্বর হিসাব",
+                "bn": "CSV-এর মোট নম্বর হিসাব"
+              },
+              "code": "import csv\nfrom io import StringIO\nsource = StringIO(\"name,score\\nRafi,80\\nMina,90\\nNila,85\\n\")\ntotal = 0\nfor row in csv.DictReader(source):\n    total += int(row[\"score\"])\nprint(total)",
+              "expectedOutput": "255",
+              "explanation": {
+                "en": "CSV থেকে পড়া value সাধারণত text হয়। তাই score-কে int-এ বদলে total-এর সঙ্গে যোগ করছি। এইভাবে ছোট grade report-এর হিসাব করা যায়।",
+                "bn": "CSV থেকে পড়া value সাধারণত text হয়। তাই score-কে int-এ বদলে total-এর সঙ্গে যোগ করছি। এইভাবে ছোট grade report-এর হিসাব করা যায়।"
+              }
             }
           ]
         },
@@ -7423,6 +7645,80 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Python Dictionary থেকে JSON",
+                "bn": "Python Dictionary থেকে JSON"
+              },
+              "code": "import json\nstudent = {\"name\": \"Rafi\", \"score\": 88}\ntext = json.dumps(student)\nprint(text)",
+              "expectedOutput": "{\"name\": \"Rafi\", \"score\": 88}",
+              "explanation": {
+                "en": "Python dictionary-কে JSON text বানাতে dumps() ব্যবহার হয়। JSON data অন্য program বা service-এর সঙ্গে আদান-প্রদানে কাজে লাগে।",
+                "bn": "Python dictionary-কে JSON text বানাতে dumps() ব্যবহার হয়। JSON data অন্য program বা service-এর সঙ্গে আদান-প্রদানে কাজে লাগে।"
+              }
+            },
+            {
+              "title": {
+                "en": "JSON Text থেকে Dictionary",
+                "bn": "JSON Text থেকে Dictionary"
+              },
+              "code": "import json\nraw = '{\"city\": \"Dhaka\", \"population\": 10}'\ndata = json.loads(raw)\nprint(data[\"city\"])\nprint(data[\"population\"])",
+              "expectedOutput": "Dhaka\n10",
+              "explanation": {
+                "en": "loads() JSON text পড়ে Python-এর dictionary বা list তৈরি করে। এরপর স্বাভাবিক dictionary-এর মতো key দিয়ে value নেওয়া যায়।",
+                "bn": "loads() JSON text পড়ে Python-এর dictionary বা list তৈরি করে। এরপর স্বাভাবিক dictionary-এর মতো key দিয়ে value নেওয়া যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "List-কে JSON বানানো",
+                "bn": "List-কে JSON বানানো"
+              },
+              "code": "import json\nsubjects = [\"Statistics\", \"Python\", \"Math\"]\ntext = json.dumps(subjects, ensure_ascii=False)\nprint(json.loads(text)[1])",
+              "expectedOutput": "Python",
+              "explanation": {
+                "en": "JSON-এ list-ও রাখা যায়। ensure_ascii=False দিলে বাংলা বা অন্য Unicode text অকারণে escape হয়ে যায় না।",
+                "bn": "JSON-এ list-ও রাখা যায়। ensure_ascii=False দিলে বাংলা বা অন্য Unicode text অকারণে escape হয়ে যায় না।"
+              }
+            },
+            {
+              "title": {
+                "en": "JSON সুন্দর করে সাজানো",
+                "bn": "JSON সুন্দর করে সাজানো"
+              },
+              "code": "import json\ndata = {\"name\": \"Joy\", \"active\": True}\nprint(json.dumps(data, indent=2))",
+              "expectedOutput": "{\n  \"name\": \"Joy\",\n  \"active\": true\n}",
+              "explanation": {
+                "en": "indent=2 দিলে JSON text পড়তে সুবিধা হয়, কারণ প্রতিটি স্তর আলাদা করে সাজানো থাকে। মনে রেখো, Python-এর True JSON-এ true হয়ে যায়।",
+                "bn": "indent=2 দিলে JSON text পড়তে সুবিধা হয়, কারণ প্রতিটি স্তর আলাদা করে সাজানো থাকে। মনে রেখো, Python-এর True JSON-এ true হয়ে যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "JSON Error সামলানো",
+                "bn": "JSON Error সামলানো"
+              },
+              "code": "import json\nraw = '{\"score\": 90}'\ntry:\n    data = json.loads(raw)\n    print(data[\"score\"])\nexcept json.JSONDecodeError:\n    print(\"JSON format ভুল\")",
+              "expectedOutput": "90",
+              "explanation": {
+                "en": "JSON text ভুল হলে loads() JSONDecodeError দিতে পারে। try-except ব্যবহার করলে ভুল data এলেও program বন্ধ না করে নিজের মতো বার্তা দেখানো যায়।",
+                "bn": "JSON text ভুল হলে loads() JSONDecodeError দিতে পারে। try-except ব্যবহার করলে ভুল data এলেও program বন্ধ না করে নিজের মতো বার্তা দেখানো যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "একাধিক Student-এর JSON",
+                "bn": "একাধিক Student-এর JSON"
+              },
+              "code": "import json\nstudents = [\n    {\"name\": \"Rafi\", \"score\": 85},\n    {\"name\": \"Mina\", \"score\": 92}\n]\ntext = json.dumps(students)\nloaded = json.loads(text)\nfor student in loaded:\n    print(student[\"name\"], student[\"score\"])",
+              "expectedOutput": "Rafi 85\nMina 92",
+              "explanation": {
+                "en": "একটি JSON array-তে অনেকগুলো student record রাখা যায়। parse করার পর loop চালিয়ে একে একে প্রত্যেকের নাম ও নম্বর দেখাচ্ছি।",
+                "bn": "একটি JSON array-তে অনেকগুলো student record রাখা যায়। parse করার পর loop চালিয়ে একে একে প্রত্যেকের নাম ও নম্বর দেখাচ্ছি।"
+              }
+            }
           ]
         },
         {
@@ -7564,6 +7860,80 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "URL-এর অংশ আলাদা করা",
+                "bn": "URL-এর অংশ আলাদা করা"
+              },
+              "code": "from urllib.parse import urlparse\nurl = \"https://example.com:8080/products?id=7\"\nparts = urlparse(url)\nprint(parts.scheme)\nprint(parts.netloc)\nprint(parts.path)",
+              "expectedOutput": "https\nexample.com:8080\n/products",
+              "explanation": {
+                "en": "urlparse() একটি URL-কে কয়েকটি অংশে ভাগ করে। scheme হলো https, netloc-এ domain ও port থাকে, আর path বলে দেয় কোন resource চাওয়া হচ্ছে।",
+                "bn": "urlparse() একটি URL-কে কয়েকটি অংশে ভাগ করে। scheme হলো https, netloc-এ domain ও port থাকে, আর path বলে দেয় কোন resource চাওয়া হচ্ছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Query Parameter পড়া",
+                "bn": "Query Parameter পড়া"
+              },
+              "code": "from urllib.parse import urlparse, parse_qs\nurl = \"https://example.com/search?q=python&page=2\"\nquery = parse_qs(urlparse(url).query)\nprint(query[\"q\"][0])\nprint(query[\"page\"][0])",
+              "expectedOutput": "python\n2",
+              "explanation": {
+                "en": "URL-এর ?-এর পরের অংশকে query বলা হয়। parse_qs() সেটাকে dictionary-তে বদলায়। একই key একাধিকবার থাকলে value list হিসেবে আসে, তাই এখানে [0] নিয়েছি।",
+                "bn": "URL-এর ?-এর পরের অংশকে query বলা হয়। parse_qs() সেটাকে dictionary-তে বদলায়। একই key একাধিকবার থাকলে value list হিসেবে আসে, তাই এখানে [0] নিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "নিরাপদভাবে URL encode",
+                "bn": "নিরাপদভাবে URL encode"
+              },
+              "code": "from urllib.parse import urlencode\nparams = {\"q\": \"python basics\", \"page\": 2}\nprint(urlencode(params))",
+              "expectedOutput": "q=python+basics&page=2",
+              "explanation": {
+                "en": "URL-এর মধ্যে space বা বিশেষ চিহ্ন সরাসরি বসালে সমস্যা হতে পারে। urlencode() parameter-গুলোকে URL-এর উপযোগী text-এ বদলে দেয়।",
+                "bn": "URL-এর মধ্যে space বা বিশেষ চিহ্ন সরাসরি বসালে সমস্যা হতে পারে। urlencode() parameter-গুলোকে URL-এর উপযোগী text-এ বদলে দেয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "URL-এর জন্য Text encode",
+                "bn": "URL-এর জন্য Text encode"
+              },
+              "code": "from urllib.parse import quote, unquote\ntext = \"hello world/python\"\nencoded = quote(text)\nprint(encoded)\nprint(unquote(encoded))",
+              "expectedOutput": "hello%20world/python\nhello world/python",
+              "explanation": {
+                "en": "quote() text-এর বিশেষ character encode করে। unquote() আবার আগের text ফিরিয়ে আনে। URL path-এর জন্য quote() ব্যবহার করলে slash-ও encode করতে চাইলে safe=\"\" দিতে হয়।",
+                "bn": "quote() text-এর বিশেষ character encode করে। unquote() আবার আগের text ফিরিয়ে আনে। URL path-এর জন্য quote() ব্যবহার করলে slash-ও encode করতে চাইলে safe=\"\" দিতে হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "HTTP Request তৈরি করা",
+                "bn": "HTTP Request তৈরি করা"
+              },
+              "code": "from urllib.request import Request\nrequest = Request(\n    \"https://example.com/data\",\n    headers={\"Accept\": \"application/json\"}\n)\nprint(request.get_header(\"Accept\"))",
+              "expectedOutput": "application/json",
+              "explanation": {
+                "en": "Request object দিয়ে HTTP request-এর URL ও header আগে থেকে সাজানো যায়। এই উদাহরণে শুধু request তৈরি করছি, ইন্টারনেটে পাঠাচ্ছি না।",
+                "bn": "Request object দিয়ে HTTP request-এর URL ও header আগে থেকে সাজানো যায়। এই উদাহরণে শুধু request তৈরি করছি, ইন্টারনেটে পাঠাচ্ছি না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Network Error সামলানোর ধরন",
+                "bn": "Network Error সামলানোর ধরন"
+              },
+              "code": "from urllib.error import URLError, HTTPError\ntry:\n    raise URLError(\"Connection unavailable\")\nexcept HTTPError as error:\n    print(\"HTTP status:\", error.code)\nexcept URLError as error:\n    print(\"Network problem:\", error.reason)",
+              "expectedOutput": "Network problem: Connection unavailable",
+              "explanation": {
+                "en": "বাস্তবে urlopen() চালালে server-এর সমস্যা বা network না থাকার কারণে error হতে পারে। HTTPError হলো নির্দিষ্ট HTTP response error, আর URLError সাধারণ URL বা connection সমস্যার জন্য। এখানে offline-এ একই error-handling শেখাতে URLError তৈরি করেছি।",
+                "bn": "বাস্তবে urlopen() চালালে server-এর সমস্যা বা network না থাকার কারণে error হতে পারে। HTTPError হলো নির্দিষ্ট HTTP response error, আর URLError সাধারণ URL বা connection সমস্যার জন্য। এখানে offline-এ একই error-handling শেখাতে URLError তৈরি করেছি।"
+              }
             }
           ]
         }
