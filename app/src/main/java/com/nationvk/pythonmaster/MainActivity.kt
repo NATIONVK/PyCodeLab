@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val profileViewModel: ProfileViewModel = hiltViewModel()
             val preferences by profileViewModel.preferences.collectAsStateWithLifecycle()
-            PythonMasterTheme(themeMode = preferences.theme) {
+            PythonMasterTheme(themeMode = preferences.theme, accentColor = preferences.accentColor) {
                 PythonMasterApp()
             }
         }
