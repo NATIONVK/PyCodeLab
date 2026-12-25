@@ -8,6 +8,11 @@ interface PythonExecutor {
         standardInput: String = ""
     ): ExecutionResult
 
+    suspend fun trace(
+        sourceCode: String,
+        standardInput: String = ""
+    ): ExecutionResult = execute(sourceCode, standardInput)
+
     suspend fun executeProject(
         sourceCode: String,
         standardInput: String,
