@@ -54,7 +54,7 @@ class BackupRepository @Inject constructor(
             .put("format", FORMAT)
             .put("version", VERSION)
             .put("createdAtEpochMillis", System.currentTimeMillis())
-            .put("profile", profile?.let(::profileToJson) ?: JSONObject.NULL)
+            .put("profile", profileToJson(profile))
             .put("lessonProgress", JSONArray().apply { lessons.forEach { put(lessonToJson(it)) } })
             .put("quizAttempts", JSONArray().apply { quizzes.forEach { put(quizToJson(it)) } })
             .put("projects", JSONArray().apply { projects.forEach { put(projectToJson(it)) } })
@@ -65,7 +65,7 @@ class BackupRepository @Inject constructor(
         val output = context.contentResolver.openOutputStream(uri, "wt")
             ?: error("Could not open the selected backup destination.")
         output.use { it.write(bytes); it.flush() }
-        return BackupSummary(lessons.size, quizzes.size, projects.size, profile != null)
+        return BackupSummary(lessons.size, quizzes.size, projects.size, true)
     }
 
     suspend fun restoreFrom(uri: Uri): BackupSummary {
