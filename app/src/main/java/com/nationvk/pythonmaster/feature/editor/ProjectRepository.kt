@@ -76,7 +76,7 @@ class ProjectRepository @Inject constructor(
     }
 
     private fun validateBackupPath(path: String) {
-        val clean = path.trim().replace('\\\\', '/')
+        val clean = path.trim().replace('\\', '/')
         require(clean.isNotBlank() && clean == path && !clean.startsWith("/") &&
             clean.split('/').none { it.isBlank() || it == "." || it == ".." }) {
             "Backup contains an unsafe project file path."
