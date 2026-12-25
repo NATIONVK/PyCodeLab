@@ -113,6 +113,8 @@ The Profile screen now includes:
 - Daily learning goal selection (15, 30, 45 or 60 minutes).
 - A learning progress summary based on completed lessons.
 - Eight selectable learner avatars stored locally in DataStore.
+- Six achievement milestones with progress bars, unlocked from persisted lesson completion and quiz results.
+- Five selectable app-wide accent palettes (Purple, Blue, Green, Pink and Amber), saved locally and applied through Material 3 colour schemes.
 - Current learning streak, active days, and weekly/monthly lesson-completion analytics derived from saved completion dates.
 - A seven-day activity breakdown and a Home dashboard streak summary.
 - A note explaining that profile and preferences are stored locally and are not backed up automatically.
@@ -125,6 +127,8 @@ Profile fields are stored in Room. App preferences are stored with DataStore. Ex
 - [x] Learning streak and weekly/monthly completion analytics.
 - [x] Home dashboard learning activity summary.
 - [x] Unit tests for streak boundaries and date-based analytics.
+- [x] Progress-based achievement milestones and quiz reward tests.
+- [x] App-wide accent palette customization.
 
 - [x] Android application foundation and local persistence.
 - [x] Embedded Python execution bridge.
