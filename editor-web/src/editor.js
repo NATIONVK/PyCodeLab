@@ -1,5 +1,5 @@
 import { Compartment, EditorState } from "@codemirror/state";
-import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter } from "@codemirror/view";
+import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, gutter, GutterMarker, Decoration } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo, indentMore, indentLess, indentSelection } from "@codemirror/commands";
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from "@codemirror/autocomplete";
 import { python } from "@codemirror/lang-python";
@@ -8,6 +8,31 @@ import { bracketMatching, foldCode, foldGutter, foldKeymap, indentOnInput, inden
 import { openSearchPanel, searchKeymap } from "@codemirror/search";
 
 let view;
+let debuggerBreakpoints = [];
+let debuggerLine = null;
+class BreakpointMarker extends GutterMarker {
+  toDOM() {
+    const marker = document.createElement("span");
+    marker.textContent = "●";
+    marker.style.color = "#f87171";
+    marker.style.fontSize = "12px";
+    marker.title = "Breakpoint";
+    return marker;
+  }
+}
+const breakpointMarker = new BreakpointMarker();
+const debuggerField = EditorState.field({
+  create() { return Decoration.none; },
+  update(value, transaction) {
+    const ranges = [];
+    if (debuggerLine && debuggerLine <= transaction.state.doc.lines) {
+      const line = transaction.state.doc.line(debuggerLine);
+      ranges.push(Decoration.line({ class: "cm-debugger-current-line" }).range(line.from));
+    }
+    return Decoration.set(ranges, true);
+  },
+  provide: field => EditorView.decorations.from(field)
+});
 const themeSlot = new Compartment();
 const fontSlot = new Compartment();
 const pythonKeywords = [
@@ -78,6 +103,23 @@ function createEditor(initialValue) {
     doc: initialValue,
     extensions: [
       lineNumbers(),
+      gutter({
+        class: "cm-breakpoint-gutter",
+        markers: editor => {
+          const ranges = debuggerBreakpoints
+            .filter(number => number > 0 && number <= editor.state.doc.lines)
+            .map(number => breakpointMarker.range(editor.state.doc.line(number).from));
+          return Decoration.set(ranges, true);
+        },
+        domEventHandlers: {
+          click: (editor, line) => {
+            const number = editor.state.doc.lineAt(line.from).number;
+            if (window.EditorBridge) window.EditorBridge.onBreakpointToggle(number);
+            return true;
+          }
+        }
+      }),
+      debuggerField,
       foldGutter(),
       highlightActiveLineGutter(),
       highlightActiveLine(),
@@ -178,5 +220,19 @@ window.PythonMasterEditor = {
   getValue: () => view ? view.state.doc.toString() : "",
   focus: () => view && view.focus(),
   setTheme: changeTheme,
-  setFontSize(size) { currentFontSize = Math.max(10, Math.min(28, Number(size) || 14)); changeFont(0); }
+  setFontSize(size) { currentFontSize = Math.max(10, Math.min(28, Number(size) || 14)); changeFont(0); },
+  setDebuggerState(line, breakpoints) {
+    debuggerLine = Number.isInteger(line) && line > 0 ? line : null;
+    debuggerBreakpoints = Array.isArray(breakpoints) ? breakpoints.filter(Number.isInteger) : [];
+    if (view) {
+      view.dispatch({ effects: [] });
+      view.requestMeasure();
+    }
+  },
+  revealLine(line) {
+    if (!view || !Number.isInteger(line) || line < 1 || line > view.state.doc.lines) return;
+    const target = view.state.doc.line(line);
+    view.dispatch({ selection: { anchor: target.from }, scrollIntoView: true });
+    view.focus();
+  }
 };
