@@ -76,7 +76,7 @@ function createEditor(initialValue) {
         activateOnTyping: true,
         maxRenderedOptions: 10,
         override: [context => {
-          const word = context.matchBefore(/[\\w$]+/);
+          const word = context.matchBefore(/[\w$]+/);
           if (!word || (word.from === word.to && !context.explicit)) return null;
           return { from: word.from, options: pythonWords.map(label => ({ label, type: "keyword" })) };
         }]
