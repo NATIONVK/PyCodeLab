@@ -8081,6 +8081,132 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "requiredConcepts": [
+            {
+              "en": "list ও dictionary দিয়ে task রাখা",
+              "bn": "list ও dictionary দিয়ে task রাখা"
+            },
+            {
+              "en": "while loop দিয়ে menu চালানো",
+              "bn": "while loop দিয়ে menu চালানো"
+            },
+            {
+              "en": "function দিয়ে কাজ ভাগ করা",
+              "bn": "function দিয়ে কাজ ভাগ করা"
+            },
+            {
+              "en": "enumerate দিয়ে serial number দেখানো",
+              "bn": "enumerate দিয়ে serial number দেখানো"
+            },
+            {
+              "en": "input validation ও ValueError handle করা",
+              "bn": "input validation ও ValueError handle করা"
+            },
+            {
+              "en": "task-এর done status বদলানো",
+              "bn": "task-এর done status বদলানো"
+            }
+          ],
+          "developmentSteps": [
+            {
+              "en": "Step 1: কাজের তালিকা তৈরি",
+              "bn": "ধাপ 1: একটি খালি list দিয়ে শুরু করো। প্রতিটি task-কে title ও done status-সহ dictionary হিসেবে রাখবে।"
+            },
+            {
+              "en": "Step 2: Menu দেখানো",
+              "bn": "ধাপ 2: while loop-এর মধ্যে Add, List, Complete, Delete ও Exit option দেখাও।"
+            },
+            {
+              "en": "Step 3: Task যোগ করা",
+              "bn": "ধাপ 3: input থেকে task-এর নাম নাও। খালি নাম হলে list-এ যোগ করবে না।"
+            },
+            {
+              "en": "Step 4: Task দেখানো",
+              "bn": "ধাপ 4: enumerate(tasks, 1) ব্যবহার করে ১ থেকে serial দেখাও। done হলে আলাদা চিহ্ন দেখাও।"
+            },
+            {
+              "en": "Step 5: Task সম্পন্ন বা Delete করা",
+              "bn": "ধাপ 5: ব্যবহারকারীর দেওয়া serial integer-এ বদলাও, range যাচাই করো, তারপর সঠিক index ব্যবহার করো।"
+            },
+            {
+              "en": "Step 6: ভুল input পরীক্ষা",
+              "bn": "ধাপ 6: অক্ষর, শূন্য, তালিকার বাইরের number এবং খালি task দিয়ে পরীক্ষা করো। Exit দিলে loop বন্ধ হবে।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "একটি Task রাখা",
+                "bn": "একটি Task রাখা"
+              },
+              "code": "tasks = [{\"title\": \"Python পড়া\", \"done\": False}]\nprint(tasks[0][\"title\"])",
+              "expectedOutput": "Python পড়া",
+              "explanation": {
+                "en": "প্রথমে একটি task-কে dictionary হিসেবে রাখছি। title-এ কাজের নাম, আর done-এ কাজটি শেষ হয়েছে কি না রাখা হয়।",
+                "bn": "প্রথমে একটি task-কে dictionary হিসেবে রাখছি। title-এ কাজের নাম, আর done-এ কাজটি শেষ হয়েছে কি না রাখা হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Task যোগ করা",
+                "bn": "Task যোগ করা"
+              },
+              "code": "tasks = []\ntitle = \"প্রতিদিন practice\"\nif title.strip():\n    tasks.append({\"title\": title, \"done\": False})\nprint(len(tasks))",
+              "expectedOutput": "1",
+              "explanation": {
+                "en": "append() দিয়ে নতুন task যোগ হয়। strip() দিয়ে খালি বা শুধু space দেওয়া হয়েছে কি না যাচাই করছি।",
+                "bn": "append() দিয়ে নতুন task যোগ হয়। strip() দিয়ে খালি বা শুধু space দেওয়া হয়েছে কি না যাচাই করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Serial number দেখানো",
+                "bn": "Serial number দেখানো"
+              },
+              "code": "tasks = [{\"title\": \"Read\", \"done\": False}, {\"title\": \"Code\", \"done\": True}]\nfor number, task in enumerate(tasks, 1):\n    print(number, task[\"title\"])",
+              "expectedOutput": "1 Read\n2 Code",
+              "explanation": {
+                "en": "enumerate() list-এর item-এর সঙ্গে serial number দেয়। 1 দিলে serial শূন্য থেকে নয়, এক থেকে শুরু হয়।",
+                "bn": "enumerate() list-এর item-এর সঙ্গে serial number দেয়। 1 দিলে serial শূন্য থেকে নয়, এক থেকে শুরু হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Task Complete করা",
+                "bn": "Task Complete করা"
+              },
+              "code": "tasks = [{\"title\": \"Read\", \"done\": False}]\ntasks[0][\"done\"] = True\nprint(tasks[0][\"done\"])",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "প্রতিটি task dictionary হওয়ায় done key-এর value বদলালেই কাজটি সম্পন্ন হিসেবে চিহ্নিত হয়।",
+                "bn": "প্রতিটি task dictionary হওয়ায় done key-এর value বদলালেই কাজটি সম্পন্ন হিসেবে চিহ্নিত হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "ভুল Serial সামলানো",
+                "bn": "ভুল Serial সামলানো"
+              },
+              "code": "tasks = [\"Read\", \"Code\"]\nnumber = 5\nif 1 <= number <= len(tasks):\n    print(tasks.pop(number - 1))\nelse:\n    print(\"Task পাওয়া যায়নি\")",
+              "expectedOutput": "Task পাওয়া যায়নি",
+              "explanation": {
+                "en": "list-এর index শূন্য থেকে শুরু হলেও ব্যবহারকারীকে এক থেকে serial দেখাই। তাই pop করার আগে number - 1 করতে হয় এবং range যাচাই করতে হয়।",
+                "bn": "list-এর index শূন্য থেকে শুরু হলেও ব্যবহারকারীকে এক থেকে serial দেখাই। তাই pop করার আগে number - 1 করতে হয় এবং range যাচাই করতে হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Menu Choice যাচাই",
+                "bn": "Menu Choice যাচাই"
+              },
+              "code": "choice = \"9\"\nif choice in {\"1\", \"2\", \"3\", \"4\", \"5\"}:\n    print(\"ঠিক option\")\nelse:\n    print(\"ভুল option\")",
+              "expectedOutput": "ভুল option",
+              "explanation": {
+                "en": "Menu-তে নির্দিষ্ট option-গুলোই গ্রহণ করব। set-এর মধ্যে choice আছে কি না পরীক্ষা করলে ভুল option সহজে আটকানো যায়।",
+                "bn": "Menu-তে নির্দিষ্ট option-গুলোই গ্রহণ করব। set-এর মধ্যে choice আছে কি না পরীক্ষা করলে ভুল option সহজে আটকানো যায়।"
+              }
+            }
           ]
         },
         {
@@ -8212,6 +8338,136 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "requiredConcepts": [
+            {
+              "en": "expense dictionary ও list",
+              "bn": "expense dictionary ও list"
+            },
+            {
+              "en": "function ও return value",
+              "bn": "function ও return value"
+            },
+            {
+              "en": "positive amount validation",
+              "bn": "positive amount validation"
+            },
+            {
+              "en": "category অনুযায়ী total",
+              "bn": "category অনুযায়ী total"
+            },
+            {
+              "en": "sum ও formatted output",
+              "bn": "sum ও formatted output"
+            },
+            {
+              "en": "JSON file persistence",
+              "bn": "JSON file persistence"
+            },
+            {
+              "en": "invalid data handling",
+              "bn": "invalid data handling"
+            }
+          ],
+          "developmentSteps": [
+            {
+              "en": "Step 1: Expense-এর Data Shape ঠিক করা",
+              "bn": "ধাপ 1: প্রতিটি খরচে item, category, amount এবং date রাখার সিদ্ধান্ত নাও। সব expense একটি list-এ থাকবে।"
+            },
+            {
+              "en": "Step 2: Expense যোগ করার Function",
+              "bn": "ধাপ 2: add_expense() বানাও। amount number হতে হবে এবং শূন্যের বেশি হতে হবে।"
+            },
+            {
+              "en": "Step 3: মোট খরচ বের করা",
+              "bn": "ধাপ 3: sum() অথবা loop দিয়ে সব amount যোগ করে grand total বের করো।"
+            },
+            {
+              "en": "Step 4: Category Report",
+              "bn": "ধাপ 4: dictionary ব্যবহার করে Food, Travel, Study ইত্যাদি category অনুযায়ী total জমাও।"
+            },
+            {
+              "en": "Step 5: JSON-এ Save ও Load",
+              "bn": "ধাপ 5: json.dump() দিয়ে file-এ save এবং json.load() দিয়ে আগের data ফিরিয়ে আনো। file না থাকলে খালি list দিয়ে শুরু করো।"
+            },
+            {
+              "en": "Step 6: Test ও Summary",
+              "bn": "ধাপ 6: negative amount, zero, empty category, নতুন category এবং file না থাকার অবস্থা পরীক্ষা করো। শেষে total ও category report দেখাও।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Expense Record",
+                "bn": "Expense Record"
+              },
+              "code": "expense = {\"item\": \"Lunch\", \"category\": \"Food\", \"amount\": 120.0}\nprint(expense[\"amount\"])",
+              "expectedOutput": "120.0",
+              "explanation": {
+                "en": "একটি খরচের তথ্য একসঙ্গে রাখতে dictionary ব্যবহার করছি। amount float রাখলে দশমিক টাকাও হিসাব করা যায়।",
+                "bn": "একটি খরচের তথ্য একসঙ্গে রাখতে dictionary ব্যবহার করছি। amount float রাখলে দশমিক টাকাও হিসাব করা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "খরচ যোগ করার Function",
+                "bn": "খরচ যোগ করার Function"
+              },
+              "code": "expenses = []\ndef add_expense(item, amount):\n    if amount <= 0:\n        raise ValueError(\"Amount positive হতে হবে\")\n    expenses.append({\"item\": item, \"amount\": amount})\nadd_expense(\"Bus\", 30)\nprint(len(expenses))",
+              "expectedOutput": "1",
+              "explanation": {
+                "en": "একই কাজ বারবার না লিখে function বানিয়েছি। ভুল amount এলে ValueError দিয়ে সেটা জানিয়ে দিচ্ছি।",
+                "bn": "একই কাজ বারবার না লিখে function বানিয়েছি। ভুল amount এলে ValueError দিয়ে সেটা জানিয়ে দিচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Grand Total",
+                "bn": "Grand Total"
+              },
+              "code": "expenses = [{\"amount\": 120}, {\"amount\": 30}, {\"amount\": 20}]\ntotal = sum(row[\"amount\"] for row in expenses)\nprint(f\"Total: {total:.2f}\")",
+              "expectedOutput": "Total: 170.00",
+              "explanation": {
+                "en": "sum() সব expense-এর amount যোগ করে। .2f দিয়ে টাকার পরিমাণ দুই ঘর দশমিকসহ দেখাচ্ছি।",
+                "bn": "sum() সব expense-এর amount যোগ করে। .2f দিয়ে টাকার পরিমাণ দুই ঘর দশমিকসহ দেখাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Category অনুযায়ী হিসাব",
+                "bn": "Category অনুযায়ী হিসাব"
+              },
+              "code": "expenses = [{\"category\": \"Food\", \"amount\": 120}, {\"category\": \"Travel\", \"amount\": 30}, {\"category\": \"Food\", \"amount\": 20}]\ntotals = {}\nfor row in expenses:\n    key = row[\"category\"]\n    totals[key] = totals.get(key, 0) + row[\"amount\"]\nprint(totals)",
+              "expectedOutput": "{'Food': 140, 'Travel': 30}",
+              "explanation": {
+                "en": "প্রতিটি category-এর জন্য আলাদা total জমাচ্ছি। get(key, 0) দিয়ে আগে total না থাকলে শূন্য থেকে শুরু হচ্ছে।",
+                "bn": "প্রতিটি category-এর জন্য আলাদা total জমাচ্ছি। get(key, 0) দিয়ে আগে total না থাকলে শূন্য থেকে শুরু হচ্ছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "JSON-এ Save",
+                "bn": "JSON-এ Save"
+              },
+              "code": "import json\nfrom io import StringIO\nexpenses = [{\"item\": \"Book\", \"amount\": 250}]\nbuffer = StringIO()\njson.dump(expenses, buffer)\nprint(buffer.getvalue())",
+              "expectedOutput": "[{\"item\": \"Book\", \"amount\": 250}]",
+              "explanation": {
+                "en": "json.dump() Python data-কে JSON format-এ লিখে। এখানে StringIO ব্যবহার করছি, তাই উদাহরণটি আলাদা file তৈরি না করেও চালানো যায়।",
+                "bn": "json.dump() Python data-কে JSON format-এ লিখে। এখানে StringIO ব্যবহার করছি, তাই উদাহরণটি আলাদা file তৈরি না করেও চালানো যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "JSON Load ও Error",
+                "bn": "JSON Load ও Error"
+              },
+              "code": "import json\nfrom io import StringIO\nbuffer = StringIO('[{\"item\": \"Tea\", \"amount\": 20}]')\nloaded = json.load(buffer)\nprint(loaded[0][\"item\"])",
+              "expectedOutput": "Tea",
+              "explanation": {
+                "en": "json.load() file-এর মতো object থেকে JSON data পড়ে। বাস্তব project-এ file না পাওয়া বা JSON ভাঙা থাকলে আলাদা exception handle করতে হবে।",
+                "bn": "json.load() file-এর মতো object থেকে JSON data পড়ে। বাস্তব project-এ file না পাওয়া বা JSON ভাঙা থাকলে আলাদা exception handle করতে হবে।"
+              }
             }
           ]
         },
@@ -8345,6 +8601,136 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "requiredConcepts": [
+            {
+              "en": "CSV header ও row",
+              "bn": "CSV header ও row"
+            },
+            {
+              "en": "csv.DictWriter ও DictReader",
+              "bn": "csv.DictWriter ও DictReader"
+            },
+            {
+              "en": "with দিয়ে file handle করা",
+              "bn": "with দিয়ে file handle করা"
+            },
+            {
+              "en": "score validation 0 থেকে 100",
+              "bn": "score validation 0 থেকে 100"
+            },
+            {
+              "en": "average, highest ও lowest",
+              "bn": "average, highest ও lowest"
+            },
+            {
+              "en": "empty file handling",
+              "bn": "empty file handling"
+            },
+            {
+              "en": "encoding ও newline",
+              "bn": "encoding ও newline"
+            }
+          ],
+          "developmentSteps": [
+            {
+              "en": "Step 1: Student Data তৈরি",
+              "bn": "ধাপ 1: name ও score key-সহ কয়েকটি student dictionary তৈরি করো। score অবশ্যই 0 থেকে 100-এর মধ্যে হতে হবে।"
+            },
+            {
+              "en": "Step 2: CSV File লেখা",
+              "bn": "ধাপ 2: with open() দিয়ে file খোলো। newline=\"\" ও encoding=\"utf-8\" দাও। DictWriter দিয়ে header ও row লেখো।"
+            },
+            {
+              "en": "Step 3: CSV File পড়া",
+              "bn": "ধাপ 3: DictReader দিয়ে প্রতিটি row পড়ো। CSV থেকে আসা score text-কে int-এ বদলাও।"
+            },
+            {
+              "en": "Step 4: Result হিসাব",
+              "bn": "ধাপ 4: মোট, average, highest ও lowest score বের করো।"
+            },
+            {
+              "en": "Step 5: Grade ও Search",
+              "bn": "ধাপ 5: score অনুযায়ী grade নির্ধারণ করো এবং নাম দিয়ে student খুঁজে বের করার option যোগ করো।"
+            },
+            {
+              "en": "Step 6: Edge Case Test",
+              "bn": "ধাপ 6: ফাঁকা file, ভুল score, non-numeric score এবং duplicate name পরীক্ষা করো।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Student Record",
+                "bn": "Student Record"
+              },
+              "code": "students = [{\"name\": \"Asha\", \"score\": 86}, {\"name\": \"Rafi\", \"score\": 92}]\nprint(students[0][\"name\"])",
+              "expectedOutput": "Asha",
+              "explanation": {
+                "en": "প্রতিটি student-এর নাম ও নম্বর dictionary-তে রাখছি। একাধিক record list-এর মধ্যে থাকছে।",
+                "bn": "প্রতিটি student-এর নাম ও নম্বর dictionary-তে রাখছি। একাধিক record list-এর মধ্যে থাকছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Score Validate",
+                "bn": "Score Validate"
+              },
+              "code": "score = 105\nif 0 <= score <= 100:\n    print(\"Valid\")\nelse:\n    print(\"Score 0 থেকে 100 হতে হবে\")",
+              "expectedOutput": "Score 0 থেকে 100 হতে হবে",
+              "explanation": {
+                "en": "নম্বর ০ থেকে ১০০-এর বাইরে হলে সেটি গ্রহণ করব না। file-এ লেখার আগেই data যাচাই করা ভালো।",
+                "bn": "নম্বর ০ থেকে ১০০-এর বাইরে হলে সেটি গ্রহণ করব না। file-এ লেখার আগেই data যাচাই করা ভালো।"
+              }
+            },
+            {
+              "title": {
+                "en": "CSV লেখা",
+                "bn": "CSV লেখা"
+              },
+              "code": "import csv\nfrom io import StringIO\nstudents = [{\"name\": \"Asha\", \"score\": 86}]\nbuffer = StringIO(newline=\"\")\nwriter = csv.DictWriter(buffer, fieldnames=[\"name\", \"score\"])\nwriter.writeheader()\nwriter.writerows(students)\nprint(buffer.getvalue(), end=\"\")",
+              "expectedOutput": "name,score\nAsha,86",
+              "explanation": {
+                "en": "DictWriter dictionary-এর key অনুযায়ী column সাজায়। writeheader() column name লেখে, writerows() একাধিক row লিখতে পারে।",
+                "bn": "DictWriter dictionary-এর key অনুযায়ী column সাজায়। writeheader() column name লেখে, writerows() একাধিক row লিখতে পারে।"
+              }
+            },
+            {
+              "title": {
+                "en": "CSV পড়া",
+                "bn": "CSV পড়া"
+              },
+              "code": "import csv\nfrom io import StringIO\nsource = StringIO(\"name,score\\nRafi,92\\nNila,78\\n\")\nfor row in csv.DictReader(source):\n    print(row[\"name\"], int(row[\"score\"]))",
+              "expectedOutput": "Rafi 92\nNila 78",
+              "explanation": {
+                "en": "DictReader header দেখে প্রতিটি row-কে dictionary বানায়। CSV থেকে score text হিসেবে আসে, তাই হিসাবের আগে int-এ বদলাচ্ছি।",
+                "bn": "DictReader header দেখে প্রতিটি row-কে dictionary বানায়। CSV থেকে score text হিসেবে আসে, তাই হিসাবের আগে int-এ বদলাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Average বের করা",
+                "bn": "Average বের করা"
+              },
+              "code": "scores = [86, 92, 78]\naverage = sum(scores) / len(scores)\nprint(f\"Average: {average:.2f}\")",
+              "expectedOutput": "Average: 85.33",
+              "explanation": {
+                "en": "সব নম্বর যোগ করে মোট student সংখ্যা দিয়ে ভাগ করলে average পাওয়া যায়। list খালি হলে ভাগ করা যাবে না, তাই বাস্তব project-এ আগে empty list পরীক্ষা করবে।",
+                "bn": "সব নম্বর যোগ করে মোট student সংখ্যা দিয়ে ভাগ করলে average পাওয়া যায়। list খালি হলে ভাগ করা যাবে না, তাই বাস্তব project-এ আগে empty list পরীক্ষা করবে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Grade নির্ধারণ",
+                "bn": "Grade নির্ধারণ"
+              },
+              "code": "def grade(score):\n    if score >= 80:\n        return \"A\"\n    if score >= 70:\n        return \"B\"\n    if score >= 60:\n        return \"C\"\n    return \"Needs Improvement\"\nprint(grade(76))",
+              "expectedOutput": "B",
+              "explanation": {
+                "en": "একটি function score দেখে grade ফেরত দিচ্ছে। বড় condition আগে পরীক্ষা করছি, যাতে ৮০-এর বেশি নম্বর ভুল করে নিচের grade না পায়।",
+                "bn": "একটি function score দেখে grade ফেরত দিচ্ছে। বড় condition আগে পরীক্ষা করছি, যাতে ৮০-এর বেশি নম্বর ভুল করে নিচের grade না পায়।"
+              }
+            }
           ]
         },
         {
@@ -8477,6 +8863,136 @@
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
             }
+          ],
+          "requiredConcepts": [
+            {
+              "en": "question ও options data structure",
+              "bn": "question ও options data structure"
+            },
+            {
+              "en": "nested loop ও enumerate",
+              "bn": "nested loop ও enumerate"
+            },
+            {
+              "en": "answer index বনাম displayed number",
+              "bn": "answer index বনাম displayed number"
+            },
+            {
+              "en": "input validation",
+              "bn": "input validation"
+            },
+            {
+              "en": "score ও attempt tracking",
+              "bn": "score ও attempt tracking"
+            },
+            {
+              "en": "feedback ও final result",
+              "bn": "feedback ও final result"
+            },
+            {
+              "en": "question bank extend করা",
+              "bn": "question bank extend করা"
+            }
+          ],
+          "developmentSteps": [
+            {
+              "en": "Step 1: Question Bank তৈরি",
+              "bn": "ধাপ 1: প্রতিটি প্রশ্নে text, options এবং সঠিক answer-এর index রাখো।"
+            },
+            {
+              "en": "Step 2: প্রশ্ন ও Option দেখানো",
+              "bn": "ধাপ 2: প্রশ্ন print করো এবং enumerate দিয়ে option-গুলো ১, ২, ৩ করে দেখাও।"
+            },
+            {
+              "en": "Step 3: Answer নেওয়া ও Validate",
+              "bn": "ধাপ 3: input-কে int-এ বদলাও। option-এর সীমার বাইরে হলে ভুল input জানাও।"
+            },
+            {
+              "en": "Step 4: সঠিক উত্তর মিলানো",
+              "bn": "ধাপ 4: ব্যবহারকারীর option number থেকে ১ বাদ দিয়ে answer index-এর সঙ্গে তুলনা করো।"
+            },
+            {
+              "en": "Step 5: Score ও Attempt রাখা",
+              "bn": "ধাপ 5: Valid answer জমা হলে attempt বাড়াও। সঠিক হলে score বাড়াও।"
+            },
+            {
+              "en": "Step 6: Result ও Improvement",
+              "bn": "ধাপ 6: score, attempt এবং percentage দেখাও। ভুল input, খালি question bank ও সব উত্তর ভুল হওয়ার test করো।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Question Data",
+                "bn": "Question Data"
+              },
+              "code": "question = {\"text\": \"2 + 2 কত?\", \"options\": [\"3\", \"4\", \"5\"], \"answer\": 1}\nprint(question[\"text\"])",
+              "expectedOutput": "2 + 2 কত?",
+              "explanation": {
+                "en": "একটি প্রশ্নের text, option list এবং সঠিক উত্তর কোন index-এ আছে তা dictionary-তে রাখছি। index শূন্য থেকে শুরু হয়।",
+                "bn": "একটি প্রশ্নের text, option list এবং সঠিক উত্তর কোন index-এ আছে তা dictionary-তে রাখছি। index শূন্য থেকে শুরু হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Option দেখানো",
+                "bn": "Option দেখানো"
+              },
+              "code": "options = [\"ঢাকা\", \"চট্টগ্রাম\", \"খুলনা\"]\nfor number, option in enumerate(options, 1):\n    print(number, option)",
+              "expectedOutput": "1 ঢাকা\n2 চট্টগ্রাম\n3 খুলনা",
+              "explanation": {
+                "en": "ব্যবহারকারীর জন্য option-গুলো এক থেকে serial করে দেখাচ্ছি। enumerate-এর দ্বিতীয় argument 1 দিলে এ কাজ হয়।",
+                "bn": "ব্যবহারকারীর জন্য option-গুলো এক থেকে serial করে দেখাচ্ছি। enumerate-এর দ্বিতীয় argument 1 দিলে এ কাজ হয়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Input Number যাচাই",
+                "bn": "Input Number যাচাই"
+              },
+              "code": "choice = \"2\"\ntry:\n    answer = int(choice)\n    if 1 <= answer <= 3:\n        print(\"Answer accepted\")\n    else:\n        print(\"Option নেই\")\nexcept ValueError:\n    print(\"Number লিখতে হবে\")",
+              "expectedOutput": "Answer accepted",
+              "explanation": {
+                "en": "input সবসময় text দেয়। int() দিয়ে number বানাই, আর কেউ অক্ষর দিলে ValueError ধরে সুন্দর বার্তা দেখাই।",
+                "bn": "input সবসময় text দেয়। int() দিয়ে number বানাই, আর কেউ অক্ষর দিলে ValueError ধরে সুন্দর বার্তা দেখাই।"
+              }
+            },
+            {
+              "title": {
+                "en": "Answer Index মেলানো",
+                "bn": "Answer Index মেলানো"
+              },
+              "code": "answer_index = 1\nselected_number = 2\nif selected_number - 1 == answer_index:\n    print(\"সঠিক উত্তর\")\nelse:\n    print(\"ভুল উত্তর\")",
+              "expectedOutput": "সঠিক উত্তর",
+              "explanation": {
+                "en": "দেখানো option ১ থেকে শুরু, কিন্তু list index ০ থেকে। তাই selected number থেকে ১ বাদ দিয়ে তুলনা করছি।",
+                "bn": "দেখানো option ১ থেকে শুরু, কিন্তু list index ০ থেকে। তাই selected number থেকে ১ বাদ দিয়ে তুলনা করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Score হিসাব",
+                "bn": "Score হিসাব"
+              },
+              "code": "answers = [True, False, True, True]\nscore = sum(answers)\nprint(f\"Score: {score}/{len(answers)}\")",
+              "expectedOutput": "Score: 3/4",
+              "explanation": {
+                "en": "Python-এ True-এর মান ১ আর False-এর মান ০। তাই সঠিক উত্তরের boolean list যোগ করেই score বের করা যায়।",
+                "bn": "Python-এ True-এর মান ১ আর False-এর মান ০। তাই সঠিক উত্তরের boolean list যোগ করেই score বের করা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Percentage দেখানো",
+                "bn": "Percentage দেখানো"
+              },
+              "code": "score = 3\ntotal = 4\npercentage = score / total * 100 if total else 0\nprint(f\"Result: {percentage:.0f}%\")",
+              "expectedOutput": "Result: 75%",
+              "explanation": {
+                "en": "মোট প্রশ্ন শূন্য হলে ভাগ করা যাবে না। তাই conditional expression দিয়ে total থাকলেই percentage হিসাব করছি।",
+                "bn": "মোট প্রশ্ন শূন্য হলে ভাগ করা যাবে না। তাই conditional expression দিয়ে total থাকলেই percentage হিসাব করছি।"
+              }
+            }
           ]
         },
         {
@@ -8608,6 +9124,136 @@
             {
               "en": "Inspect the result and compare it with the expected output.",
               "bn": "Result দেখুন এবং expected output-এর সঙ্গে তুলনা করুন।"
+            }
+          ],
+          "requiredConcepts": [
+            {
+              "en": "secrets module ও cryptographic randomness",
+              "bn": "secrets module ও cryptographic randomness"
+            },
+            {
+              "en": "string character groups",
+              "bn": "string character groups"
+            },
+            {
+              "en": "password length validation",
+              "bn": "password length validation"
+            },
+            {
+              "en": "secrets.choice দিয়ে character নির্বাচন",
+              "bn": "secrets.choice দিয়ে character নির্বাচন"
+            },
+            {
+              "en": "symbol include/exclude option",
+              "bn": "symbol include/exclude option"
+            },
+            {
+              "en": "password policy ও limitations",
+              "bn": "password policy ও limitations"
+            },
+            {
+              "en": "secure handling: password print/store সতর্কতা",
+              "bn": "secure handling: password print/store সতর্কতা"
+            }
+          ],
+          "developmentSteps": [
+            {
+              "en": "Step 1: Password Policy ঠিক করা",
+              "bn": "ধাপ 1: সর্বনিম্ন দৈর্ঘ্য, letters, digits ও symbols থাকবে কি না ঠিক করো।"
+            },
+            {
+              "en": "Step 2: Character Set তৈরি",
+              "bn": "ধাপ 2: string.ascii_letters ও string.digits একত্র করো। symbols চাইলে punctuation যোগ করো।"
+            },
+            {
+              "en": "Step 3: Length Validate",
+              "bn": "ধাপ 3: দৈর্ঘ্য policy-এর নিচে হলে ValueError দাও।"
+            },
+            {
+              "en": "Step 4: Secure Random Choice",
+              "bn": "ধাপ 4: secrets.choice() দিয়ে প্রতিটি character বেছে password তৈরি করো। সাধারণ random module ব্যবহার করবে না।"
+            },
+            {
+              "en": "Step 5: Option ও Test",
+              "bn": "ধাপ 5: symbol include/exclude option পরীক্ষা করো। password-এর length ও character set যাচাই করো।"
+            },
+            {
+              "en": "Step 6: নিরাপদ ব্যবহার",
+              "bn": "ধাপ 6: password অকারণে print, log বা source code-এ সংরক্ষণ করবে না। এটি generator, password manager-এর বিকল্প নয়।"
+            }
+          ],
+          "codeExamples": [
+            {
+              "title": {
+                "en": "Character Set তৈরি",
+                "bn": "Character Set তৈরি"
+              },
+              "code": "import string\nalphabet = string.ascii_letters + string.digits\nprint(\"a\" in alphabet, \"7\" in alphabet)",
+              "expectedOutput": "True True",
+              "explanation": {
+                "en": "ascii_letters-এ ছোট ও বড় ইংরেজি অক্ষর থাকে, digits-এ ০ থেকে ৯। এই দুই group জুড়ে password-এর base character set তৈরি করছি।",
+                "bn": "ascii_letters-এ ছোট ও বড় ইংরেজি অক্ষর থাকে, digits-এ ০ থেকে ৯। এই দুই group জুড়ে password-এর base character set তৈরি করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Symbol যোগ করা",
+                "bn": "Symbol যোগ করা"
+              },
+              "code": "import string\nalphabet = string.ascii_letters + string.digits + \"!@#$%\"\nprint(\"!\" in alphabet)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "Password-এ punctuation রাখতে চাইলে character set-এ symbol যোগ করা যায়। কোন symbol ব্যবহার হবে, সেটা নিজের policy অনুযায়ী ঠিক করা যায়।",
+                "bn": "Password-এ punctuation রাখতে চাইলে character set-এ symbol যোগ করা যায়। কোন symbol ব্যবহার হবে, সেটা নিজের policy অনুযায়ী ঠিক করা যায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "secrets.choice ব্যবহার",
+                "bn": "secrets.choice ব্যবহার"
+              },
+              "code": "import secrets\nalphabet = \"ABC123\"\npassword = \"\".join(secrets.choice(alphabet) for _ in range(8))\nprint(len(password))",
+              "expectedOutput": "8",
+              "explanation": {
+                "en": "secrets.choice() নিরাপত্তার কাজে উপযোগী random character বেছে নেয়। এখানে আসল password দেখাচ্ছি না, শুধু দৈর্ঘ্য দেখাচ্ছি।",
+                "bn": "secrets.choice() নিরাপত্তার কাজে উপযোগী random character বেছে নেয়। এখানে আসল password দেখাচ্ছি না, শুধু দৈর্ঘ্য দেখাচ্ছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Length Validate",
+                "bn": "Length Validate"
+              },
+              "code": "def validate_length(length):\n    if length < 12:\n        raise ValueError(\"কমপক্ষে ১২ character লাগবে\")\n    return True\nprint(validate_length(16))",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "খুব ছোট password তৈরি হওয়া আটকাতে শুরুতেই length যাচাই করছি। ভুল length এলে ValueError দেওয়া হচ্ছে।",
+                "bn": "খুব ছোট password তৈরি হওয়া আটকাতে শুরুতেই length যাচাই করছি। ভুল length এলে ValueError দেওয়া হচ্ছে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Symbol Option",
+                "bn": "Symbol Option"
+              },
+              "code": "import secrets, string\ndef generate(length, symbols=True):\n    chars = string.ascii_letters + string.digits\n    if symbols:\n        chars += \"!@#$%\"\n    return \"\".join(secrets.choice(chars) for _ in range(length))\nprint(len(generate(14, False)))",
+              "expectedOutput": "14",
+              "explanation": {
+                "en": "symbols=True হলে punctuation যোগ হবে, False হলে হবে না। দুই ক্ষেত্রেই character বাছাইয়ের জন্য secrets.choice() ব্যবহার করছি।",
+                "bn": "symbols=True হলে punctuation যোগ হবে, False হলে হবে না। দুই ক্ষেত্রেই character বাছাইয়ের জন্য secrets.choice() ব্যবহার করছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Password-এর শর্ত পরীক্ষা",
+                "bn": "Password-এর শর্ত পরীক্ষা"
+              },
+              "code": "import string\npassword = \"Abc123!xyz\"\nchecks = [any(c.islower() for c in password), any(c.isupper() for c in password), any(c.isdigit() for c in password), any(c in \"!@#$%\" for c in password)]\nprint(all(checks))",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "Password-এর মধ্যে ছোট হাতের অক্ষর, বড় হাতের অক্ষর, digit ও symbol আছে কি না আলাদা করে যাচাই করছি। সব শর্ত পূরণ হলেই all() True দেয়।",
+                "bn": "Password-এর মধ্যে ছোট হাতের অক্ষর, বড় হাতের অক্ষর, digit ও symbol আছে কি না আলাদা করে যাচাই করছি। সব শর্ত পূরণ হলেই all() True দেয়।"
+              }
             }
           ]
         }
