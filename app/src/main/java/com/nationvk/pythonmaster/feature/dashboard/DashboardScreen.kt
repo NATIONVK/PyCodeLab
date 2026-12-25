@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nationvk.pythonmaster.feature.learn.LearningProgressViewModel
+import com.nationvk.pythonmaster.feature.profile.ProfileViewModel
 
 @Composable
 fun DashboardScreen() {
@@ -25,10 +26,18 @@ fun DashboardScreen() {
     val progressViewModel: LearningProgressViewModel = hiltViewModel()
     val completedCount = progressViewModel.completedCount.collectAsStateWithLifecycle()
     val completed = progressViewModel.completedLessons.collectAsStateWithLifecycle()
+    val profileViewModel: ProfileViewModel = hiltViewModel()
+    val insights = profileViewModel.insights.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("PYTHON MASTER", style = MaterialTheme.typography.headlineMedium)
         Text("LEARN. CODE. PRACTICE. BUILD.", color = MaterialTheme.colorScheme.secondary)
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("🔥 Learning streak: ${insights.value.currentStreakDays} days", style = MaterialTheme.typography.titleMedium)
+                Text("${insights.value.lessonsThisWeek} lessons completed this week • ${insights.value.activeDaysThisWeek} active days")
+            }
+        }
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Your learning journey", style = MaterialTheme.typography.titleLarge)
