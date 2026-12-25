@@ -40,10 +40,11 @@ fun PythonMasterApp() {
     )
     val backStack by navController.currentBackStackEntryAsState()
     val current = backStack?.destination
+    val isCodeWorkspace = current?.hierarchy?.any { it.route == "code" } == true
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
+            if (!isCodeWorkspace) NavigationBar {
                 destinations.forEach { item ->
                     NavigationBarItem(
                         selected = current?.hierarchy?.any { it.route == item.route } == true,
@@ -61,15 +62,11 @@ fun PythonMasterApp() {
             }
         }
     ) { padding ->
-        NavHost(
-            navController = navController,
-            startDestination = "home",
-            modifier = Modifier.padding(padding)
-        ) {
+        NavHost(navController = navController, startDestination = "home", modifier = Modifier.padding(padding)) {
             composable("home") { DashboardScreen() }
             composable("learn") { LearnScreen() }
             composable("practice") { PracticeScreen() }
-            composable("code") { EditorScreen() }
+            composable("code") { EditorScreen(onBack = { navController.popBackStack() }) }
             composable("profile") { ProfileScreen() }
         }
     }
