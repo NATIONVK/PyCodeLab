@@ -65,6 +65,10 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
     var showCreateFile by remember { mutableStateOf(false) }
     var showRename by remember { mutableStateOf(false) }
     var showDelete by remember { mutableStateOf(false) }
+    var showDuplicate by remember { mutableStateOf(false) }
+    var showExplorer by remember { mutableStateOf(false) }
+    var fileSearch by remember { mutableStateOf("") }
+    var duplicatePath by remember { mutableStateOf("") }
     var newProjectName by remember { mutableStateOf("") }
     var newFilePath by remember { mutableStateOf("utils.py") }
     var renamePath by remember { mutableStateOf("") }
@@ -126,6 +130,13 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             }) { Text("Rename") }
         },
         dismissButton = { TextButton(onClick = { showRename = false }) { Text("Cancel") } }
+    )
+    if (showDuplicate) AlertDialog(
+        onDismissRequest = { showDuplicate = false },
+        title = { Text("Duplicate " + state.activeFilePath) },
+        text = { OutlinedTextField(value = duplicatePath, onValueChange = { duplicatePath = it }, label = { Text("New file path") }, singleLine = true) },
+        confirmButton = { TextButton(enabled = duplicatePath.isNotBlank() && !state.isProjectBusy, onClick = { viewModel.duplicateActiveFile(duplicatePath); duplicatePath = ""; showDuplicate = false }) { Text("Duplicate") } },
+        dismissButton = { TextButton(onClick = { showDuplicate = false }) { Text("Cancel") } }
     )
     if (showDelete) AlertDialog(
         onDismissRequest = { showDelete = false },
