@@ -118,7 +118,7 @@ fun PracticeScreen() {
                 if (!codingMode) Button(onClick = { codingMode = false }) { Text("Quizzes") }
                 else OutlinedButton(onClick = { codingMode = false }) { Text("Quizzes") }
             }
-            AnimatedVisibility(modifier = Modifier.weight(1f), visible = codingMode, enter = fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 18 }, exit = fadeOut(tween(140)) + slideInVertically(tween(140)) { it / 24 }) {
+            AnimatedVisibility(modifier = Modifier.weight(1f), visible = codingMode, enter = fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 18 }, exit = fadeOut(tween(140)) + slideOutVertically(tween(140)) { it / 24 }) {
                 LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
                         Card(Modifier.animateContentSize(tween(220))) {
