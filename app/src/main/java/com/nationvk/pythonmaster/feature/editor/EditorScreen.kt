@@ -2,6 +2,15 @@ package com.nationvk.pythonmaster.feature.editor
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
@@ -34,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
@@ -77,6 +87,9 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
     var breakpoints by remember { mutableStateOf(setOf<Int>()) }
     var watchInput by remember { mutableStateOf("") }
     var watchedVariables by remember { mutableStateOf(setOf<String>()) }
+    var screenEntered by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { screenEntered = true }
+    val screenProgress by animateFloatAsState(targetValue = if (screenEntered) 1f else 0f, animationSpec = tween(360), label = "editor-screen-enter")
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
@@ -150,7 +163,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         dismissButton = { TextButton(onClick = { showDelete = false }) { Text("Cancel") } }
     )
 
-    Column(Modifier.fillMaxSize().background(IdeBackground)) {
+    Column(Modifier.fillMaxSize().graphicsLayer { alpha = screenProgress; translationY = (1f - screenProgress) * 16.dp.toPx() }.background(IdeBackground)) {
         Row(
             Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 8.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -203,7 +216,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                 Spacer(Modifier.weight(1f))
                 IdeButton("+ File", { showCreateFile = true }, compact = true)
             }
-            if (showExplorer) {
+            AnimatedVisibility(visible = showExplorer, enter = fadeIn(tween(180)) + expandVertically(tween(220)), exit = fadeOut(tween(140)) + shrinkVertically(tween(180))) {
                 Column(Modifier.fillMaxWidth().height(150.dp).background(Color(0xFF151821)).verticalScroll(rememberScrollState()).padding(7.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedTextField(value = fileSearch, onValueChange = { fileSearch = it },
@@ -289,7 +302,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     if (activePanel == "HISTORY") viewModel.clearExecutionHistory() else viewModel.clearResult()
                 }, compact = true)
             }
-            Surface(Modifier.fillMaxWidth().height(terminalHeight.dp), color = IdePanel) {
+            Surface(Modifier.fillMaxWidth().height(terminalHeight.dp).animateContentSize(tween(220)), color = IdePanel) {
                 when (activePanel) {
                     "INPUT" -> Column(Modifier.fillMaxSize().padding(8.dp)) {
                         OutlinedTextField(value = state.standardInput, onValueChange = viewModel::updateInput,
