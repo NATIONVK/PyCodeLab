@@ -236,7 +236,10 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedTextField(value = fileSearch, onValueChange = { fileSearch = it },
                         modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Search project files") })
-                    val visibleFiles = state.projectFiles.filter { it.relativePath.contains(fileSearch.trim(), ignoreCase = true) }
+                    val visibleFiles = remember(state.projectFiles, fileSearch) {
+                        val query = fileSearch.trim()
+                        state.projectFiles.filter { it.relativePath.contains(query, ignoreCase = true) }
+                    }
                     AnimatedVisibility(visible = visibleFiles.isEmpty(), enter = fadeIn(tween(150)), exit = fadeOut(tween(100))) {
                         Text("No matching Python files.", color = Color(0xFF9CA3AF), fontSize = 11.sp)
                     }
@@ -332,11 +335,13 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                         val trace = state.result?.trace.orEmpty()
                         val currentIndex = traceIndex.coerceIn(0, (trace.size - 1).coerceAtLeast(0))
                         val currentEvent = trace.getOrNull(currentIndex)
-                        val callStack = buildList {
-                            trace.take(currentIndex + 1).forEach { event ->
-                                when (event.type) {
-                                    "call" -> add(event.function)
-                                    "return" -> if (isNotEmpty()) removeAt(lastIndex)
+                        val callStack = remember(trace, currentIndex) {
+                            buildList {
+                                trace.take(currentIndex + 1).forEach { event ->
+                                    when (event.type) {
+                                        "call" -> add(event.function)
+                                        "return" -> if (isNotEmpty()) removeAt(lastIndex)
+                                    }
                                 }
                             }
                         }
