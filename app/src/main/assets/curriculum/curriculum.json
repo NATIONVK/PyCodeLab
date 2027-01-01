@@ -9355,22 +9355,155 @@
             {
               "code": "def calculate(a, operator, b):",
               "explanation": {
-                "en": "The function receives two operands and an operator.",
-                "bn": "এই লাইনে def calculate(a, operator, b): অংশটি the function receives two operands and an operator."
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
               }
             },
             {
-              "code": "if operator == \"+\":",
+              "code": "    if operator == \"+\":",
               "explanation": {
-                "en": "This branch checks whether addition was selected.",
-                "bn": "এই লাইনে if operator == \"+\": অংশটি this branch checks whether addition was selected."
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
               }
             },
             {
-              "code": "raise ZeroDivisionError(...)",
+              "code": "        return a + b",
               "explanation": {
-                "en": "This stops the calculation with a clear arithmetic error.",
-                "bn": "এই লাইনে raise ZeroDivisionError(...) অংশটি this stops the calculation with a clear arithmetic error."
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "    if operator == \"-\":",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        return a - b",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "    if operator == \"*\":",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        return a * b",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "    if operator == \"/\":",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        if b == 0:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "            raise ZeroDivisionError(\"Cannot divide by zero\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "        return a / b",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "    raise ValueError(\"Unknown operator\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "try:",
+              "explanation": {
+                "en": "Python attempts the code in the try block; a matching except block can handle an exception.",
+                "bn": "try block-এর ভেতরের code চালানোর চেষ্টা করা হয়; exception হলে উপযুক্ত except block সেটি সামলাতে পারে।"
+              }
+            },
+            {
+              "code": "    first = float(input(\"First number: \"))",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    operator = input(\"Operator (+, -, *, /): \").strip()",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    second = float(input(\"Second number: \"))",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    print(\"Result:\", calculate(first, operator, second))",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "except ValueError as error:",
+              "explanation": {
+                "en": "This except block handles the specified exception if it is raised in the try block.",
+                "bn": "try block-এ নির্দিষ্ট ধরনের exception ঘটলে এই except block সেটি ধরে সামলায়।"
+              }
+            },
+            {
+              "code": "    print(\"Input error:\", error)",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "except ZeroDivisionError as error:",
+              "explanation": {
+                "en": "This except block handles the specified exception if it is raised in the try block.",
+                "bn": "try block-এ নির্দিষ্ট ধরনের exception ঘটলে এই except block সেটি ধরে সামলায়।"
+              }
+            },
+            {
+              "code": "    print(\"Math error:\", error)",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -9557,24 +9690,143 @@
           ],
           "lineByLine": [
             {
+              "code": "import random",
+              "explanation": {
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
+              }
+            },
+            {
               "code": "target = random.randint(1, 20)",
               "explanation": {
-                "en": "The target is selected randomly between 1 and 20, including both endpoints.",
-                "bn": "এই লাইনে target = random.randint(1, 20) অংশটি the target is selected randomly between 1 and 20, including both endpoints."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "attempts = 0",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
               }
             },
             {
               "code": "while True:",
               "explanation": {
-                "en": "The loop continues until a break statement ends the game.",
-                "bn": "এই লাইনে while True: অংশটি the loop continues until a break statement ends the game."
+                "en": "The while loop repeats its indented block while the condition remains True.",
+                "bn": "while condition True থাকা পর্যন্ত loop-এর indented block বারবার execute হয়।"
               }
             },
             {
-              "code": "if guess < target:",
+              "code": "    try:",
               "explanation": {
-                "en": "The comparison decides which hint to show.",
-                "bn": "এই লাইনে if guess < target: অংশটি the comparison decides which hint to show."
+                "en": "Python attempts the code in the try block; a matching except block can handle an exception.",
+                "bn": "try block-এর ভেতরের code চালানোর চেষ্টা করা হয়; exception হলে উপযুক্ত except block সেটি সামলাতে পারে।"
+              }
+            },
+            {
+              "code": "        guess = int(input(\"Guess 1-20: \"))",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    except ValueError:",
+              "explanation": {
+                "en": "This except block handles the specified exception if it is raised in the try block.",
+                "bn": "try block-এ নির্দিষ্ট ধরনের exception ঘটলে এই except block সেটি ধরে সামলায়।"
+              }
+            },
+            {
+              "code": "        print(\"Enter a whole number.\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "        continue",
+              "explanation": {
+                "en": "continue skips the rest of the current iteration and starts the next one.",
+                "bn": "continue বর্তমান iteration-এর বাকি অংশ বাদ দিয়ে পরের iteration শুরু করে।"
+              }
+            },
+            {
+              "code": "    if not 1 <= guess <= 20:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        print(\"Choose a number from 1 to 20.\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "        continue",
+              "explanation": {
+                "en": "continue skips the rest of the current iteration and starts the next one.",
+                "bn": "continue বর্তমান iteration-এর বাকি অংশ বাদ দিয়ে পরের iteration শুরু করে।"
+              }
+            },
+            {
+              "code": "    attempts += 1",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    if guess < target:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        print(\"Too low\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    elif guess > target:",
+              "explanation": {
+                "en": "This alternative condition is checked only if earlier if/elif conditions were False.",
+                "bn": "আগের if/elif condition False হলে এই বিকল্প condition পরীক্ষা করা হয়।"
+              }
+            },
+            {
+              "code": "        print(\"Too high\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    else:",
+              "explanation": {
+                "en": "The else block runs when none of the preceding conditions matched.",
+                "bn": "আগের কোনো condition মেলেনি, এমন ক্ষেত্রে else-এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        print(f\"Correct in {attempts} attempts!\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "        break",
+              "explanation": {
+                "en": "break immediately exits the nearest enclosing loop.",
+                "bn": "break নিকটতম চলমান loop সঙ্গে সঙ্গে বন্ধ করে loop-এর পরের statement-এ যায়।"
               }
             }
           ],
@@ -9763,22 +10015,127 @@
             {
               "code": "tasks = []",
               "explanation": {
-                "en": "The list starts empty and will hold task dictionaries.",
-                "bn": "এই লাইনে tasks = [] অংশটি the list starts empty and will hold task dictionaries."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
               }
             },
             {
-              "code": "enumerate(tasks, 1)",
+              "code": "",
               "explanation": {
-                "en": "The second argument makes displayed numbering start at one.",
-                "bn": "এই লাইনে enumerate(tasks, 1) অংশটি the second argument makes displayed numbering start at one."
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "def show_tasks():",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    if not tasks:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        print(\"No tasks yet.\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    for number, task in enumerate(tasks, 1):",
+              "explanation": {
+                "en": "The for loop assigns each item from an iterable to its loop variable and runs the indented block.",
+                "bn": "for loop iterable-এর প্রতিটি item একে একে variable-এ রাখে এবং indented block চালায়।"
+              }
+            },
+            {
+              "code": "        mark = \"x\" if task[\"done\"] else \" \"",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "        print(f\"{number}. [{mark}] {task['title']}\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "def add_task(title):",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    if title.strip():",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        tasks.append({\"title\": title.strip(), \"done\": False})",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "add_task(\"Practise Python\")",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "add_task(\"Review functions\")",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "show_tasks()",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
               }
             },
             {
               "code": "tasks[0][\"done\"] = True",
               "explanation": {
-                "en": "This updates the done field in the first task dictionary.",
-                "bn": "এই লাইনে tasks[0][\"done\"] = True অংশটি this updates the done field in the first task dictionary."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "show_tasks()",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
               }
             }
           ],
@@ -9965,24 +10322,94 @@
           ],
           "lineByLine": [
             {
-              "code": "if length < 12:",
+              "code": "import secrets",
               "explanation": {
-                "en": "The function rejects lengths below the chosen minimum policy.",
-                "bn": "এই লাইনে if length < 12: অংশটি the function rejects lengths below the chosen minimum policy."
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
               }
             },
             {
-              "code": "alphabet += \"!@#$%^&*()-_\"",
+              "code": "import string",
               "explanation": {
-                "en": "Symbols are added only when the caller enables them.",
-                "bn": "এই লাইনে alphabet += \"!@#$%^&*()-_\" অংশটি symbols are added only when the caller enables them."
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
               }
             },
             {
-              "code": "secrets.choice(alphabet)",
+              "code": "",
               "explanation": {
-                "en": "A character is selected using the secrets module.",
-                "bn": "এই লাইনে secrets.choice(alphabet) অংশটি a character is selected using the secrets module."
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "def generate_password(length=16, symbols=True):",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    if length < 12:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        raise ValueError(\"Choose at least 12 characters\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "    alphabet = string.ascii_letters + string.digits",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    if symbols:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        alphabet += \"!@#$%^&*()-_\"",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    return \"\".join(secrets.choice(alphabet) for _ in range(length))",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "password = generate_password(18)",
+              "explanation": {
+                "en": "pass does nothing and can serve as a placeholder for a required block.",
+                "bn": "pass কোনো কাজ না করে placeholder হিসেবে থাকে; syntax অনুযায়ী block পূর্ণ রাখে।"
+              }
+            },
+            {
+              "code": "print(\"Generated password length:\", len(password))",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -10169,24 +10596,164 @@
           ],
           "lineByLine": [
             {
+              "code": "questions = [",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    {\"question\": \"Which type stores text?\", \"options\": [\"int\", \"str\", \"bool\"], \"answer\": 1},",
+              "explanation": {
+                "en": "This statement executes within the current data and control flow; relate it to the preceding values and resulting output.",
+                "bn": "এই statementটি বর্তমান data ও control flow অনুযায়ী execute হয়; নিচের output এবং আগের variable value-এর সঙ্গে মিলিয়ে এর ভূমিকা বোঝো।"
+              }
+            },
+            {
+              "code": "    {\"question\": \"What does len() return?\", \"options\": [\"Length\", \"Type\", \"Index\"], \"answer\": 0},",
+              "explanation": {
+                "en": "This statement executes within the current data and control flow; relate it to the preceding values and resulting output.",
+                "bn": "এই statementটি বর্তমান data ও control flow অনুযায়ী execute হয়; নিচের output এবং আগের variable value-এর সঙ্গে মিলিয়ে এর ভূমিকা বোঝো।"
+              }
+            },
+            {
+              "code": "]",
+              "explanation": {
+                "en": "This statement executes within the current data and control flow; relate it to the preceding values and resulting output.",
+                "bn": "এই statementটি বর্তমান data ও control flow অনুযায়ী execute হয়; নিচের output এবং আগের variable value-এর সঙ্গে মিলিয়ে এর ভূমিকা বোঝো।"
+              }
+            },
+            {
+              "code": "score = 0",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
               "code": "for item in questions:",
               "explanation": {
-                "en": "The loop processes each question in order.",
-                "bn": "এই লাইনে for item in questions: অংশটি the loop processes each question in order."
+                "en": "The for loop assigns each item from an iterable to its loop variable and runs the indented block.",
+                "bn": "for loop iterable-এর প্রতিটি item একে একে variable-এ রাখে এবং indented block চালায়।"
               }
             },
             {
-              "code": "enumerate(item[\"options\"], 1)",
+              "code": "    print(item[\"question\"])",
               "explanation": {
-                "en": "This displays options using human-friendly one-based numbering.",
-                "bn": "এই লাইনে enumerate(item[\"options\"], 1) অংশটি this displays options using human-friendly one-based numbering."
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             },
             {
-              "code": "if choice - 1 == item[\"answer\"]:",
+              "code": "    for number, option in enumerate(item[\"options\"], 1):",
               "explanation": {
-                "en": "The entered number is converted to a list index before comparison.",
-                "bn": "এই লাইনে if choice - 1 == item[\"answer\"]: অংশটি the entered number is converted to a list index before comparison."
+                "en": "The for loop assigns each item from an iterable to its loop variable and runs the indented block.",
+                "bn": "for loop iterable-এর প্রতিটি item একে একে variable-এ রাখে এবং indented block চালায়।"
+              }
+            },
+            {
+              "code": "        print(f\"{number}. {option}\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    try:",
+              "explanation": {
+                "en": "Python attempts the code in the try block; a matching except block can handle an exception.",
+                "bn": "try block-এর ভেতরের code চালানোর চেষ্টা করা হয়; exception হলে উপযুক্ত except block সেটি সামলাতে পারে।"
+              }
+            },
+            {
+              "code": "        choice = int(input(\"Answer: \"))",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    except ValueError:",
+              "explanation": {
+                "en": "This except block handles the specified exception if it is raised in the try block.",
+                "bn": "try block-এ নির্দিষ্ট ধরনের exception ঘটলে এই except block সেটি ধরে সামলায়।"
+              }
+            },
+            {
+              "code": "        print(\"Invalid answer\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "        continue",
+              "explanation": {
+                "en": "continue skips the rest of the current iteration and starts the next one.",
+                "bn": "continue বর্তমান iteration-এর বাকি অংশ বাদ দিয়ে পরের iteration শুরু করে।"
+              }
+            },
+            {
+              "code": "    if 1 <= choice <= len(item[\"options\"]):",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        if choice - 1 == item[\"answer\"]:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "            score += 1",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "            print(\"Correct!\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "        else:",
+              "explanation": {
+                "en": "The else block runs when none of the preceding conditions matched.",
+                "bn": "আগের কোনো condition মেলেনি, এমন ক্ষেত্রে else-এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "            print(\"Incorrect\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    else:",
+              "explanation": {
+                "en": "The else block runs when none of the preceding conditions matched.",
+                "bn": "আগের কোনো condition মেলেনি, এমন ক্ষেত্রে else-এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        print(\"Out of range\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "print(f\"Final score: {score}/{len(questions)}\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -10374,24 +10941,52 @@
           ],
           "lineByLine": [
             {
-              "code": "datetime.now()",
+              "code": "from datetime import datetime",
               "explanation": {
-                "en": "This obtains the current local date and time.",
-                "bn": "এই লাইনে datetime.now() অংশটি this obtains the current local date and time."
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
               }
             },
             {
-              "code": "strftime(\"%H:%M:%S\")",
+              "code": "import time",
               "explanation": {
-                "en": "The format produces a 24-hour time with seconds.",
-                "bn": "এই লাইনে strftime(\"%H:%M:%S\") অংশটি the format produces a 24-hour time with seconds."
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
               }
             },
             {
-              "code": "time.sleep(1)",
+              "code": "",
               "explanation": {
-                "en": "The program waits one second before the next update.",
-                "bn": "এই লাইনে time.sleep(1) অংশটি the program waits one second before the next update."
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "for _ in range(3):",
+              "explanation": {
+                "en": "The for loop assigns each item from an iterable to its loop variable and runs the indented block.",
+                "bn": "for loop iterable-এর প্রতিটি item একে একে variable-এ রাখে এবং indented block চালায়।"
+              }
+            },
+            {
+              "code": "    current_time = datetime.now().strftime(\"%H:%M:%S\")",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    print(\"Current time:\", current_time)",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    time.sleep(1)",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
               }
             }
           ],
@@ -10578,24 +11173,122 @@
           ],
           "lineByLine": [
             {
-              "code": "if amount <= 0:",
+              "code": "expenses = []",
               "explanation": {
-                "en": "The function rejects zero and negative expenses.",
-                "bn": "এই লাইনে if amount <= 0: অংশটি the function rejects zero and negative expenses."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
               }
             },
             {
-              "code": "expenses.append({...})",
+              "code": "def add_expense(item, category, amount):",
               "explanation": {
-                "en": "A dictionary record is appended to the expense list.",
-                "bn": "এই লাইনে expenses.append({...}) অংশটি a dictionary record is appended to the expense list."
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
               }
             },
             {
-              "code": "totals.get(category, 0) + amount",
+              "code": "    if amount <= 0:",
               "explanation": {
-                "en": "The current category total is read and increased by the new amount.",
-                "bn": "এই লাইনে totals.get(category, 0) + amount অংশটি the current category total is read and increased by the new amount."
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        raise ValueError(\"Amount must be positive\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "    expenses.append({\"item\": item, \"category\": category, \"amount\": amount})",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "def report():",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    totals = {}",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    for expense in expenses:",
+              "explanation": {
+                "en": "The for loop assigns each item from an iterable to its loop variable and runs the indented block.",
+                "bn": "for loop iterable-এর প্রতিটি item একে একে variable-এ রাখে এবং indented block চালায়।"
+              }
+            },
+            {
+              "code": "        category = expense[\"category\"]",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "        totals[category] = totals.get(category, 0) + expense[\"amount\"]",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    return totals",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "add_expense(\"Lunch\", \"Food\", 120)",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "add_expense(\"Bus\", \"Travel\", 40)",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "add_expense(\"Tea\", \"Food\", 20)",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "for category, amount in report().items():",
+              "explanation": {
+                "en": "The for loop assigns each item from an iterable to its loop variable and runs the indented block.",
+                "bn": "for loop iterable-এর প্রতিটি item একে একে variable-এ রাখে এবং indented block চালায়।"
+              }
+            },
+            {
+              "code": "    print(f\"{category}: {amount:.2f}\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "print(\"Grand total:\", sum(x[\"amount\"] for x in expenses))",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -10783,24 +11476,101 @@
           ],
           "lineByLine": [
             {
-              "code": "name.strip().casefold()",
+              "code": "contacts = {}",
               "explanation": {
-                "en": "Whitespace is removed and the key is normalized for case-insensitive lookup.",
-                "bn": "এই লাইনে name.strip().casefold() অংশটি whitespace is removed and the key is normalized for case-insensitive lookup."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
               }
             },
             {
-              "code": "contacts[key] = {...}",
+              "code": "def add_contact(name, phone, email):",
               "explanation": {
-                "en": "The contact record is stored under the normalized key.",
-                "bn": "এই লাইনে contacts[key] = {...} অংশটি the contact record is stored under the normalized key."
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
               }
             },
             {
-              "code": "contacts.get(name.strip().casefold())",
+              "code": "    key = name.strip().casefold()",
               "explanation": {
-                "en": "The lookup safely returns None when no matching contact exists.",
-                "bn": "এই লাইনে contacts.get(name.strip().casefold()) অংশটি the lookup safely returns none when no matching contact exists."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    if not key:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        raise ValueError(\"Name cannot be empty\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "    contacts[key] = {\"name\": name.strip(), \"phone\": phone.strip(), \"email\": email.strip()}",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "def search_contact(name):",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    return contacts.get(name.strip().casefold())",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "add_contact(\"Asha\", \"01700000000\", \"asha@example.com\")",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "result = search_contact(\"ASHA\")",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "if result:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "    print(result[\"name\"], result[\"phone\"], result[\"email\"])",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "else:",
+              "explanation": {
+                "en": "The else block runs when none of the preceding conditions matched.",
+                "bn": "আগের কোনো condition মেলেনি, এমন ক্ষেত্রে else-এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "    print(\"Contact not found\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -10987,24 +11757,101 @@
           ],
           "lineByLine": [
             {
-              "code": "choices = (...)",
+              "code": "import random",
               "explanation": {
-                "en": "The tuple defines the only valid game moves.",
-                "bn": "এই লাইনে choices = (...) অংশটি the tuple defines the only valid game moves."
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
               }
             },
             {
-              "code": "player not in choices",
+              "code": "choices = (\"rock\", \"paper\", \"scissors\")",
               "explanation": {
-                "en": "This rejects an input that is not one of the allowed choices.",
-                "bn": "এই লাইনে player not in choices অংশটি this rejects an input that is not one of the allowed choices."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
               }
             },
             {
-              "code": "beats relation condition",
+              "code": "player = input(\"Choose rock, paper or scissors: \").strip().lower()",
               "explanation": {
-                "en": "The condition checks the three winning combinations for the player.",
-                "bn": "এই লাইনে beats relation condition অংশটি the condition checks the three winning combinations for the player."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "if player not in choices:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "    print(\"Invalid choice\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "else:",
+              "explanation": {
+                "en": "The else block runs when none of the preceding conditions matched.",
+                "bn": "আগের কোনো condition মেলেনি, এমন ক্ষেত্রে else-এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "    computer = random.choice(choices)",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "    print(\"Computer:\", computer)",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    if player == computer:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        print(\"Draw\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    elif (player, computer) in ((\"rock\", \"scissors\"), (\"paper\", \"rock\"), (\"scissors\", \"paper\")):",
+              "explanation": {
+                "en": "This alternative condition is checked only if earlier if/elif conditions were False.",
+                "bn": "আগের if/elif condition False হলে এই বিকল্প condition পরীক্ষা করা হয়।"
+              }
+            },
+            {
+              "code": "        print(\"You win\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "    else:",
+              "explanation": {
+                "en": "The else block runs when none of the preceding conditions matched.",
+                "bn": "আগের কোনো condition মেলেনি, এমন ক্ষেত্রে else-এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        print(\"Computer wins\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -11191,24 +12038,108 @@
           ],
           "lineByLine": [
             {
-              "code": "if student_id in students:",
+              "code": "students = {}",
               "explanation": {
-                "en": "This prevents overwriting an existing record with the same ID.",
-                "bn": "এই লাইনে if student_id in students: অংশটি this prevents overwriting an existing record with the same id."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
               }
             },
             {
-              "code": "if not 0 <= score <= 100:",
+              "code": "def add_student(student_id, name, score):",
               "explanation": {
-                "en": "The condition enforces the valid score range.",
-                "bn": "এই লাইনে if not 0 <= score <= 100: অংশটি the condition enforces the valid score range."
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
               }
             },
             {
-              "code": "students.items()",
+              "code": "    if student_id in students:",
               "explanation": {
-                "en": "This iterates over each ID and its corresponding student record.",
-                "bn": "এই লাইনে students.items() অংশটি this iterates over each id and its corresponding student record."
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        raise ValueError(\"Student ID already exists\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "    if not 0 <= score <= 100:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        raise ValueError(\"Score must be between 0 and 100\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "    students[student_id] = {\"name\": name.strip(), \"score\": score}",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "def show_students():",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    for student_id, student in students.items():",
+              "explanation": {
+                "en": "The for loop assigns each item from an iterable to its loop variable and runs the indented block.",
+                "bn": "for loop iterable-এর প্রতিটি item একে একে variable-এ রাখে এবং indented block চালায়।"
+              }
+            },
+            {
+              "code": "        print(student_id, student[\"name\"], student[\"score\"])",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "add_student(\"S101\", \"Asha\", 88)",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "add_student(\"S102\", \"Rafi\", 92)",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "show_students()",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "average = sum(s[\"score\"] for s in students.values()) / len(students)",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "print(f\"Average: {average:.2f}\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -11410,24 +12341,59 @@
           ],
           "lineByLine": [
             {
-              "code": "requirements = [...]",
+              "code": "requirements = [\"add record\", \"find record\", \"save records\"]",
               "explanation": {
-                "en": "The list records the features the first version must support.",
-                "bn": "এই লাইনে requirements = [...] অংশটি the list records the features the first version must support."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
               }
             },
             {
-              "code": "enumerate(requirements, 1)",
+              "code": "for number, requirement in enumerate(requirements, 1):",
               "explanation": {
-                "en": "The loop prints a numbered requirement list.",
-                "bn": "এই লাইনে enumerate(requirements, 1) অংশটি the loop prints a numbered requirement list."
+                "en": "The for loop assigns each item from an iterable to its loop variable and runs the indented block.",
+                "bn": "for loop iterable-এর প্রতিটি item একে একে variable-এ রাখে এবং indented block চালায়।"
               }
             },
             {
-              "code": "project_plan(...)",
+              "code": "    print(f\"{number}. {requirement}\")",
               "explanation": {
-                "en": "The function groups project planning information into one structured object.",
-                "bn": "এই লাইনে project_plan(...) অংশটি the function groups project planning information into one structured object."
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "def project_plan(problem, requirements):",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    return {\"problem\": problem, \"requirements\": requirements, \"tests\": []}",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "plan = project_plan(\"Track study sessions\", requirements)",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "print(\"Requirements:\", len(plan[\"requirements\"]))",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -11614,24 +12580,80 @@
           ],
           "lineByLine": [
             {
-              "code": "if not values:",
+              "code": "def average(values):",
               "explanation": {
-                "en": "The guard detects an empty input before division.",
-                "bn": "এই লাইনে if not values: অংশটি the guard detects an empty input before division."
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
               }
             },
             {
-              "code": "raise ValueError(...)",
+              "code": "    if not values:",
               "explanation": {
-                "en": "The function reports a clear contract violation instead of dividing by zero.",
-                "bn": "এই লাইনে raise ValueError(...) অংশটি the function reports a clear contract violation instead of dividing by zero."
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        raise ValueError(\"At least one value is required\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "    return sum(values) / len(values)",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
               }
             },
             {
               "code": "assert average([2, 4, 6]) == 4",
               "explanation": {
-                "en": "The assertion checks the expected result for a known case.",
-                "bn": "এই লাইনে assert average([2, 4, 6]) == 4 অংশটি the assertion checks the expected result for a known case."
+                "en": "assert checks an expected condition. It raises AssertionError if False and continues if True.",
+                "bn": "assert প্রত্যাশিত condition পরীক্ষা করে। condition False হলে AssertionError হয়, True হলে execution এগোয়।"
+              }
+            },
+            {
+              "code": "try:",
+              "explanation": {
+                "en": "Python attempts the code in the try block; a matching except block can handle an exception.",
+                "bn": "try block-এর ভেতরের code চালানোর চেষ্টা করা হয়; exception হলে উপযুক্ত except block সেটি সামলাতে পারে।"
+              }
+            },
+            {
+              "code": "    average([])",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "except ValueError as error:",
+              "explanation": {
+                "en": "This except block handles the specified exception if it is raised in the try block.",
+                "bn": "try block-এ নির্দিষ্ট ধরনের exception ঘটলে এই except block সেটি ধরে সামলায়।"
+              }
+            },
+            {
+              "code": "    print(\"Handled:\", error)",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
+              }
+            },
+            {
+              "code": "print(\"Tests passed\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -11818,24 +12840,80 @@
           ],
           "lineByLine": [
             {
-              "code": "def calculate_average(scores):",
+              "code": "# gradebook.py",
               "explanation": {
-                "en": "The reusable business rule is defined independently from the user interface.",
-                "bn": "এই লাইনে def calculate_average(scores): অংশটি the reusable business rule is defined independently from the user interface."
+                "en": "This is a comment. Python does not execute it; it documents the code for readers.",
+                "bn": "এটি comment। Python এই লেখাটি execute করে না; programmer-এর জন্য নোট হিসেবে থাকে।"
               }
             },
             {
-              "code": "if not scores:",
+              "code": "",
               "explanation": {
-                "en": "The function defines its behaviour for an empty collection.",
-                "bn": "এই লাইনে if not scores: অংশটি the function defines its behaviour for an empty collection."
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "def calculate_average(scores):",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    if not scores:",
+              "explanation": {
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        return 0.0",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "    return sum(scores) / len(scores)",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "# main.py",
+              "explanation": {
+                "en": "This is a comment. Python does not execute it; it documents the code for readers.",
+                "bn": "এটি comment। Python এই লেখাটি execute করে না; programmer-এর জন্য নোট হিসেবে থাকে।"
               }
             },
             {
               "code": "from gradebook import calculate_average",
               "explanation": {
-                "en": "The entry point imports only the function it needs.",
-                "bn": "এই লাইনে from gradebook import calculate_average অংশটি the entry point imports only the function it needs."
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
+              }
+            },
+            {
+              "code": "scores = [80, 90, 100]",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "print(f\"Average: {calculate_average(scores):.1f}\")",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -12022,24 +13100,73 @@
           ],
           "lineByLine": [
             {
-              "code": "Path(\"study_sessions.json\")",
+              "code": "import json",
               "explanation": {
-                "en": "Path represents a filesystem path in an operating-system-independent way.",
-                "bn": "এই লাইনে Path(\"study_sessions.json\") অংশটি path represents a filesystem path in an operating-system-independent way."
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
               }
             },
             {
-              "code": "json.dump(sessions, file, indent=2)",
+              "code": "from pathlib import Path",
               "explanation": {
-                "en": "The list of dictionaries is serialized as readable JSON.",
-                "bn": "এই লাইনে json.dump(sessions, file, indent=2) অংশটি the list of dictionaries is serialized as readable json."
+                "en": "This line imports a module or a selected item so later code can use it.",
+                "bn": "এই lineটি প্রয়োজনীয় module বা তার নির্দিষ্ট অংশ import করে, যাতে পরের code-এ সেটি ব্যবহার করা যায়।"
               }
             },
             {
-              "code": "json.load(file)",
+              "code": "",
               "explanation": {
-                "en": "The JSON document is parsed back into Python objects.",
-                "bn": "এই লাইনে json.load(file) অংশটি the json document is parsed back into python objects."
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "path = Path(\"study_sessions.json\")",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "sessions = [{\"subject\": \"Statistics\", \"minutes\": 45}]",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "with path.open(\"w\", encoding=\"utf-8\") as file:",
+              "explanation": {
+                "en": "with uses a context manager to manage a resource and performs cleanup when the block exits.",
+                "bn": "with context manager ব্যবহার করে resource-এর lifecycle সামলায়; block শেষ হলে cleanup স্বয়ংক্রিয়ভাবে হয়।"
+              }
+            },
+            {
+              "code": "    json.dump(sessions, file, indent=2)",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "with path.open(\"r\", encoding=\"utf-8\") as file:",
+              "explanation": {
+                "en": "with uses a context manager to manage a resource and performs cleanup when the block exits.",
+                "bn": "with context manager ব্যবহার করে resource-এর lifecycle সামলায়; block শেষ হলে cleanup স্বয়ংক্রিয়ভাবে হয়।"
+              }
+            },
+            {
+              "code": "    restored = json.load(file)",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "print(restored[0][\"subject\"], restored[0][\"minutes\"])",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
@@ -12226,24 +13353,87 @@
           ],
           "lineByLine": [
             {
-              "code": "cleaned = title.strip()",
+              "code": "def validate_title(title):",
               "explanation": {
-                "en": "Leading and trailing whitespace is removed from the title.",
-                "bn": "এই লাইনে cleaned = title.strip() অংশটি leading and trailing whitespace is removed from the title."
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
               }
             },
             {
-              "code": "if not cleaned:",
+              "code": "    cleaned = title.strip()",
               "explanation": {
-                "en": "The guard rejects an empty title.",
-                "bn": "এই লাইনে if not cleaned: অংশটি the guard rejects an empty title."
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
               }
             },
             {
-              "code": "items.append({...})",
+              "code": "    if not cleaned:",
               "explanation": {
-                "en": "A new task record is added to the collection.",
-                "bn": "এই লাইনে items.append({...}) অংশটি a new task record is added to the collection."
+                "en": "The if condition is evaluated. Its indented block runs only when the condition is True.",
+                "bn": "if-এর condition পরীক্ষা করা হয়। condition True হলে এর indented block execute হয়।"
+              }
+            },
+            {
+              "code": "        raise ValueError(\"Title cannot be empty\")",
+              "explanation": {
+                "en": "raise throws the specified exception; without a matching handler, it propagates as an error.",
+                "bn": "raise নির্দিষ্ট exception তৈরি করে ছুড়ে দেয়; উপযুক্ত handler না থাকলে program-এ error দেখা যায়।"
+              }
+            },
+            {
+              "code": "    return cleaned",
+              "explanation": {
+                "en": "return sends a result back to the caller and ends the function execution.",
+                "bn": "return function-এর ফলাফল caller-এর কাছে পাঠায় এবং function-এর execution শেষ করে।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "items = []",
+              "explanation": {
+                "en": "This line evaluates an expression and assigns or updates the value on the left-hand side.",
+                "bn": "এই line-এ expression evaluate করে বাম পাশের variable বা data structure-এ value রাখা/আপডেট করা হচ্ছে।"
+              }
+            },
+            {
+              "code": "def add_item(title):",
+              "explanation": {
+                "en": "def defines a function. Its indented block describes the work and runs when the function is called.",
+                "bn": "def দিয়ে function তৈরি হচ্ছে। পরের indented block function-এর কাজ নির্ধারণ করে; call না করা পর্যন্ত সাধারণত block চলে না।"
+              }
+            },
+            {
+              "code": "    items.append({\"title\": validate_title(title), \"done\": False})",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "",
+              "explanation": {
+                "en": "This blank line separates sections for readability; Python does not execute it.",
+                "bn": "ফাঁকা lineটি code-এর বিভিন্ন অংশ আলাদা করে পড়তে সুবিধা দেয়; Python এটি execute করে না।"
+              }
+            },
+            {
+              "code": "add_item(\"Complete final project\")",
+              "explanation": {
+                "en": "This line calls a function or method, which performs an operation using the supplied arguments.",
+                "bn": "এই line-এ function বা method call হচ্ছে। argument অনুযায়ী নির্দিষ্ট কাজটি সম্পন্ন হয়।"
+              }
+            },
+            {
+              "code": "print(items)",
+              "explanation": {
+                "en": "print() displays the supplied value or expression result in the console.",
+                "bn": "print() ভেতরের value বা expression-এর ফলাফল console-এ দেখায়।"
               }
             }
           ],
