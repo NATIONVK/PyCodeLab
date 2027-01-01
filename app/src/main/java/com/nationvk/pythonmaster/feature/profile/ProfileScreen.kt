@@ -89,10 +89,16 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                 Text("সাপ্তাহিক শেখার activity", style = MaterialTheme.typography.titleMedium)
                 Text("গত ৭ দিনে সম্পন্ন lesson", style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val dayLabels = listOf("৬ দিন আগে", "৫ দিন", "৪ দিন", "৩ দিন", "২ দিন", "গতকাল", "আজ")
+                val today = java.time.LocalDate.now()
                 insights.weeklyLessonCounts.forEachIndexed { index, count ->
+                    val day = today.minusDays((6 - index).toLong())
+                    val dayLabel = when (index) {
+                        6 -> "আজ"
+                        5 -> "গতকাল"
+                        else -> day.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM"))
+                    }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(dayLabels[index], modifier = Modifier.width(68.dp), style = MaterialTheme.typography.labelSmall)
+                        Text(dayLabel, modifier = Modifier.width(68.dp), style = MaterialTheme.typography.labelSmall)
                         LinearProgressIndicator(
                             progress = { if (insights.weeklyLessonCounts.maxOrNull() == 0) 0f else count.toFloat() / insights.weeklyLessonCounts.maxOrNull()!!.toFloat() },
                             modifier = Modifier.weight(1f).height(8.dp)
