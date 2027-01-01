@@ -38,6 +38,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -491,7 +492,8 @@ private fun TerminalText(text: String, error: Boolean = false) {
 @Composable
 private fun IdeButton(label: String, onClick: () -> Unit, enabled: Boolean = true, compact: Boolean = false, accent: Boolean = false) {
     val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-    val pressed by androidx.compose.foundation.interaction.collectIsPressedAsState(interactionSource)
+    val interaction by interactionSource.interactions.collectAsState(initial = null)
+    val pressed = interaction is androidx.compose.foundation.interaction.PressInteraction.Press
     val pressScale by androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (pressed && enabled) 0.96f else 1f,
         animationSpec = tween(110),
