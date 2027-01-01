@@ -239,7 +239,6 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
     }
 
     AnimatedVisibility(visible = showNameDialog, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
-
         AlertDialog(
             onDismissRequest = { showNameDialog = false },
             title = { Text("তোমার নাম") },
@@ -252,10 +251,8 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             dismissButton = { TextButton(onClick = { showNameDialog = false }) { Text("Cancel") } }
         )
     }
-    }
 
     AnimatedVisibility(visible = showRestoreWarning, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
-
         AlertDialog(
             onDismissRequest = { showRestoreWarning = false },
             title = { Text("Restore backup?") },
@@ -270,7 +267,6 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                 TextButton(onClick = { showRestoreWarning = false }) { Text("Cancel") }
             }
         )
-    }
     }
 }
 
