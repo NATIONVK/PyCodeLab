@@ -52,9 +52,9 @@ fun PythonMasterApp() {
 
     Scaffold(
         bottomBar = {
-            if (!isCodeWorkspace) NavigationBar(modifier = Modifier.animateContentSize(tween(180))) {
+            if (!isCodeWorkspace) NavigationBar(modifier = Modifier.animateContentSize(tween(160))) {
                 destinations.forEach { item ->
-                    val iconScale by animateFloatAsState(if (current?.hierarchy?.any { it.route == item.route } == true) 1.12f else 1f, tween(180), label = "navigation-icon-scale-${item.route}")
+                    val iconScale by animateFloatAsState(if (current?.hierarchy?.any { it.route == item.route } == true) 1.12f else 1f, tween(160), label = "navigation-icon-scale-${item.route}")
                     NavigationBarItem(
                         selected = current?.hierarchy?.any { it.route == item.route } == true,
                         onClick = {
@@ -74,38 +74,38 @@ fun PythonMasterApp() {
         NavHost(navController = navController, startDestination = "home", modifier = Modifier.padding(padding)) {
             composable(
                 "home",
-                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { -it / 14 } },
-                exitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -it / 20 } },
-                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { -it / 14 } },
-                popExitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -it / 20 } }
+                enterTransition = { fadeIn(tween(180)) + slideInHorizontally(tween(180)) { -it / 24 } },
+                exitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(130)) { -it / 24 } },
+                popEnterTransition = { fadeIn(tween(180)) + slideInHorizontally(tween(180)) { -it / 24 } },
+                popExitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(130)) { -it / 24 } }
             ) { DashboardScreen() }
             composable(
                 "learn",
-                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 14 } },
-                exitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -it / 20 } },
-                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 14 } },
-                popExitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { it / 20 } }
+                enterTransition = { fadeIn(tween(180)) + slideInHorizontally(tween(180)) { it / 24 } },
+                exitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(130)) { -it / 24 } },
+                popEnterTransition = { fadeIn(tween(180)) + slideInHorizontally(tween(180)) { it / 24 } },
+                popExitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(130)) { it / 24 } }
             ) { LearnScreen() }
             composable(
                 "practice",
-                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 16 } },
-                exitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -it / 20 } },
-                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 16 } },
-                popExitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { it / 20 } }
+                enterTransition = { fadeIn(tween(180)) + slideInHorizontally(tween(180)) { it / 24 } },
+                exitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(130)) { -it / 24 } },
+                popEnterTransition = { fadeIn(tween(180)) + slideInHorizontally(tween(180)) { it / 24 } },
+                popExitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(130)) { it / 24 } }
             ) { PracticeScreen() }
             composable(
                 "code",
-                enterTransition = { fadeIn(tween(200)) + slideInHorizontally(tween(220)) { it / 8 } },
-                exitTransition = { fadeOut(tween(140)) + slideOutHorizontally(tween(180)) { it / 8 } },
-                popEnterTransition = { fadeIn(tween(200)) + slideInHorizontally(tween(220)) { -it / 8 } },
-                popExitTransition = { fadeOut(tween(140)) + slideOutHorizontally(tween(180)) { it / 8 } }
+                enterTransition = { fadeIn(tween(190)) + slideInHorizontally(tween(190)) { it / 18 } },
+                exitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(150)) { it / 18 } },
+                popEnterTransition = { fadeIn(tween(190)) + slideInHorizontally(tween(190)) { -it / 18 } },
+                popExitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(150)) { it / 18 } }
             ) { EditorScreen(onBack = { navController.popBackStack() }) }
             composable(
                 "profile",
-                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 14 } },
-                exitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { it / 20 } },
-                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 14 } },
-                popExitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { it / 20 } }
+                enterTransition = { fadeIn(tween(180)) + slideInHorizontally(tween(180)) { it / 24 } },
+                exitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(130)) { it / 24 } },
+                popEnterTransition = { fadeIn(tween(180)) + slideInHorizontally(tween(180)) { it / 24 } },
+                popExitTransition = { fadeOut(tween(130)) + slideOutHorizontally(tween(130)) { it / 24 } }
             ) { ProfileScreen() }
         }
     }
