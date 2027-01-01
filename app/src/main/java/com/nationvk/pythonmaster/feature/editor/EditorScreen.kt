@@ -14,8 +14,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
+ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -335,6 +334,16 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                         val trace = state.result?.trace.orEmpty()
                         val currentIndex = traceIndex.coerceIn(0, (trace.size - 1).coerceAtLeast(0))
                         val currentEvent = trace.getOrNull(currentIndex)
+                        val nextBreakpointIndex = remember(trace, currentIndex, breakpoints) {
+                            (currentIndex + 1 until trace.size).firstOrNull {
+                                trace[it].type == "line" && trace[it].line in breakpoints
+                            }
+                        }
+                        val previousBreakpointIndex = remember(trace, currentIndex, breakpoints) {
+                            (currentIndex - 1 downTo 0).firstOrNull {
+                                trace[it].type == "line" && trace[it].line in breakpoints
+                            }
+                        }
                         val callStack = remember(trace, currentIndex) {
                             buildList {
                                 trace.take(currentIndex + 1).forEach { event ->
@@ -368,21 +377,11 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                                         traceIndex = next ?: trace.lastIndex
                                     }, enabled = currentIndex < trace.lastIndex && callStack.isNotEmpty(), compact = true)
                                     IdeButton("Next BP", {
-                                        val next = (currentIndex + 1 until trace.size).firstOrNull {
-                                            trace[it].type == "line" && trace[it].line in breakpoints
-                                        }
-                                        if (next != null) traceIndex = next
-                                    }, enabled = breakpoints.isNotEmpty() && (currentIndex + 1 until trace.size).any {
-                                        trace[it].type == "line" && trace[it].line in breakpoints
-                                    }, compact = true)
+                                        nextBreakpointIndex?.let { traceIndex = it }
+                                    }, enabled = nextBreakpointIndex != null, compact = true)
                                     IdeButton("Prev BP", {
-                                        val previous = (currentIndex - 1 downTo 0).firstOrNull {
-                                            trace[it].type == "line" && trace[it].line in breakpoints
-                                        }
-                                        if (previous != null) traceIndex = previous
-                                    }, enabled = breakpoints.isNotEmpty() && (0 until currentIndex).any {
-                                        trace[it].type == "line" && trace[it].line in breakpoints
-                                    }, compact = true)
+                                        previousBreakpointIndex?.let { traceIndex = it }
+                                    }, enabled = previousBreakpointIndex != null, compact = true)
                                 }
                                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     IdeButton("Reset", { traceIndex = 0 }, enabled = currentIndex > 0, compact = true)
@@ -438,6 +437,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                         }
                     }
                     "HISTORY" -> TerminalText(
+                        remember(state.executionHistory) {
                         state.executionHistory.mapIndexed { index, entry ->
                             val result = entry.result
                             buildString {
@@ -448,10 +448,13 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                                 if (!result.error.isNullOrBlank()) append("[traceback]\n").append(result.error).append("\n")
                                 append("[code]\n").append(entry.sourceCode.take(500))
                             }
-                        }.joinToString("\n\n").ifBlank { "No execution history yet. Run a Python program to create the first entry." })
+                        }.joinToString("\n\n").ifBlank { "No execution history yet. Run a Python program to create the first entry." }
+                        })
                     "TERMINAL" -> TerminalText(
-                        (state.result?.output.orEmpty() + if (state.result?.stderr.orEmpty().isNotBlank()) "\n" + state.result?.stderr.orEmpty() else "")
-                            .ifBlank { "Python 3.12 • Local offline runtime\nRun a program to see its output here." })
+                        remember(state.result) {
+                            (state.result?.output.orEmpty() + if (state.result?.stderr.orEmpty().isNotBlank()) "\n" + state.result?.stderr.orEmpty() else "")
+                                .ifBlank { "Python 3.12 • Local offline runtime\nRun a program to see its output here." }
+                        })
                     else -> {
                         val result = state.result
                         TerminalText(when {
