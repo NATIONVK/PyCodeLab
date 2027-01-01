@@ -276,7 +276,7 @@ private fun InsightTile(emoji: String, value: String, label: String, modifier: M
 
 @Composable
 private fun ProfileSettingsSection(title: String, subtitle: String, content: @Composable () -> Unit) {
-    Card {
+    Card(modifier = Modifier.animateContentSize(animationSpec = tween(240))) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
