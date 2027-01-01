@@ -1,6 +1,8 @@
 package com.nationvk.pythonmaster.feature.learn
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -10,8 +12,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -49,6 +53,14 @@ fun LearnScreen() {
 
     if (selected != null) {
         val lesson = selected!!
+        AnimatedVisibility(
+            visible = true,
+            enter = fadeIn(tween(260)) + slideInVertically(
+                initialOffsetY = { it / 14 },
+                animationSpec = tween(260)
+            ),
+            label = "lesson-screen-enter"
+        ) {
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 OutlinedButton(onClick = { selected = null; showSolution = false; answer = null }) {
@@ -225,7 +237,16 @@ fun LearnScreen() {
                 }
             }
         }
+        }
     } else {
+        AnimatedVisibility(
+            visible = true,
+            enter = fadeIn(tween(220)) + slideInVertically(
+                initialOffsetY = { -it / 18 },
+                animationSpec = tween(220)
+            ),
+            label = "level-list-enter"
+        ) {
         LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -238,7 +259,18 @@ fun LearnScreen() {
                 Text(if (bangla) "১০টি ধাপে Python শিখুন, ভিত্তি থেকে স্বাধীন project development পর্যন্ত।" else "Ten learning stages, from fundamentals to independent project development.")
             }
             if (levels.isEmpty()) item { Text("Curriculum could not be loaded.") }
-            items(levels, key = { it.id }) { level ->
+            itemsIndexed(levels, key = { _, level -> level.id }) { index, level ->
+                var cardVisible by remember(level.id) { mutableStateOf(false) }
+                LaunchedEffect(level.id) { cardVisible = true }
+                AnimatedVisibility(
+                    visible = cardVisible,
+                    enter = fadeIn(tween(320, delayMillis = index * 55)) +
+                        slideInVertically(
+                            initialOffsetY = { it / 5 },
+                            animationSpec = tween(320, delayMillis = index * 55)
+                        ),
+                    label = "level-card-${level.id}"
+                ) {
                 Card(Modifier.fillMaxWidth().animateContentSize()) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("LEVEL " + level.number, color = MaterialTheme.colorScheme.secondary)
@@ -252,7 +284,9 @@ fun LearnScreen() {
                         }
                     }
                 }
+                }
             }
+        }
         }
     }
 }
