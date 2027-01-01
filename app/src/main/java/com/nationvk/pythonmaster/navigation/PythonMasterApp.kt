@@ -4,7 +4,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Code
@@ -20,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -49,8 +52,9 @@ fun PythonMasterApp() {
 
     Scaffold(
         bottomBar = {
-            if (!isCodeWorkspace) NavigationBar {
+            if (!isCodeWorkspace) NavigationBar(modifier = Modifier.animateContentSize(tween(180))) {
                 destinations.forEach { item ->
+                    val iconScale by animateFloatAsState(if (current?.hierarchy?.any { it.route == item.route } == true) 1.12f else 1f, tween(180), label = "navigation-icon-scale-${item.route}")
                     NavigationBarItem(
                         selected = current?.hierarchy?.any { it.route == item.route } == true,
                         onClick = {
@@ -60,7 +64,7 @@ fun PythonMasterApp() {
                                 restoreState = true
                             }
                         },
-                        icon = { Icon(item.icon, contentDescription = item.label) },
+                        icon = { Icon(item.icon, contentDescription = item.label, modifier = Modifier.graphicsLayer { scaleX = iconScale; scaleY = iconScale }) },
                         label = { Text(item.label) }
                     )
                 }
