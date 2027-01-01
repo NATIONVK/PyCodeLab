@@ -284,9 +284,8 @@ private fun CodeExampleCard(
     bangla: Boolean,
     onLoad: () -> Unit
 ) {
-    var explanationVisible by remember(sample.code) { mutableStateOf(false) }
     Card(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Column(
@@ -296,6 +295,11 @@ private fun CodeExampleCard(
             Text(
                 text = "${index + 1}. ${sample.title.text(bangla)}",
                 style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                if (bangla) "প্রথমে Code দেখো, তারপর নিচে ব্যাখ্যাটি পড়ো।" else "Read the code first, then follow the explanation below.",
+                color = MaterialTheme.colorScheme.secondary,
+                style = MaterialTheme.typography.bodySmall
             )
             Surface(
                 color = MaterialTheme.colorScheme.surface,
@@ -307,54 +311,36 @@ private fun CodeExampleCard(
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shape = MaterialTheme.shapes.small
             ) {
-                OutlinedButton(onClick = { explanationVisible = !explanationVisible }) {
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        if (explanationVisible) {
-                            if (bangla) "ব্যাখ্যা বন্ধ কর" else "Hide explanation"
-                        } else {
-                            if (bangla) "ব্যাখ্যা বুঝিয়ে দে" else "Explain this code"
-                        }
+                        if (bangla) "ব্যাখ্যা" else "Explanation",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
                     )
+                    Text(sample.explanation.text(bangla), style = MaterialTheme.typography.bodyMedium)
                 }
+            }
+            Text(
+                if (bangla) "Expected Output" else "Expected output",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.secondary
+            )
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shape = MaterialTheme.shapes.small
+            ) {
                 Text(
-                    if (explanationVisible) "⌃" else "⌄",
-                    color = MaterialTheme.colorScheme.secondary
+                    sample.expectedOutput,
+                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
-            AnimatedVisibility(
-                visible = explanationVisible,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Surface(
-                        color = MaterialTheme.colorScheme.surface,
-                        shape = MaterialTheme.shapes.small
-                    ) {
-                        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(
-                                if (bangla) "সহজ করে বুঝি" else "Let's understand",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Text(sample.explanation.text(bangla), style = MaterialTheme.typography.bodyMedium)
-                        }
-                    }
-                    Text(
-                        if (bangla) "চালালে যা দেখাবে" else "Expected output",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
-                    Text(sample.expectedOutput, style = MaterialTheme.typography.bodyMedium)
-                }
-            }
             OutlinedButton(onClick = onLoad, modifier = Modifier.fillMaxWidth()) {
-                Text(if (bangla) "এই Code-টা Editor-এ নে" else "Load this code in editor")
+                Text(if (bangla) "এই Code-টা Editor-এ নাও" else "Load this code in editor")
             }
         }
     }
