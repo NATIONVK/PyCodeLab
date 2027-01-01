@@ -11,6 +11,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
@@ -115,7 +117,8 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         }
     }
 
-    if (showCreateProject) AlertDialog(
+    AnimatedVisibility(visible = showCreateProject, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showCreateProject = false },
         title = { Text("Create project") },
         text = { OutlinedTextField(value = newProjectName, onValueChange = { newProjectName = it }, label = { Text("Project name") }, singleLine = true) },
@@ -126,7 +129,9 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         },
         dismissButton = { TextButton(onClick = { showCreateProject = false }) { Text("Cancel") } }
     )
-    if (showCreateFile) AlertDialog(
+    }
+    AnimatedVisibility(visible = showCreateFile, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showCreateFile = false },
         title = { Text("New Python file") },
         text = { OutlinedTextField(value = newFilePath, onValueChange = { newFilePath = it }, label = { Text("File path") }, placeholder = { Text("helpers/math_tools.py") }, singleLine = true) },
@@ -137,7 +142,9 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         },
         dismissButton = { TextButton(onClick = { showCreateFile = false }) { Text("Cancel") } }
     )
-    if (showRename) AlertDialog(
+    }
+    AnimatedVisibility(visible = showRename, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showRename = false },
         title = { Text("Rename file") },
         text = { OutlinedTextField(value = renamePath, onValueChange = { renamePath = it }, label = { Text("New path") }, singleLine = true) },
@@ -148,20 +155,26 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         },
         dismissButton = { TextButton(onClick = { showRename = false }) { Text("Cancel") } }
     )
-    if (showDuplicate) AlertDialog(
+    }
+    AnimatedVisibility(visible = showDuplicate, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showDuplicate = false },
         title = { Text("Duplicate " + state.activeFilePath) },
         text = { OutlinedTextField(value = duplicatePath, onValueChange = { duplicatePath = it }, label = { Text("New file path") }, singleLine = true) },
         confirmButton = { TextButton(enabled = duplicatePath.isNotBlank() && !state.isProjectBusy, onClick = { viewModel.duplicateActiveFile(duplicatePath); duplicatePath = ""; showDuplicate = false }) { Text("Duplicate") } },
         dismissButton = { TextButton(onClick = { showDuplicate = false }) { Text("Cancel") } }
     )
-    if (showDelete) AlertDialog(
+    }
+    AnimatedVisibility(visible = showDelete, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showDelete = false },
         title = { Text("Delete ${state.activeFilePath}?") },
         text = { Text("This permanently removes this project file.") },
         confirmButton = { TextButton(onClick = { viewModel.deleteActiveFile(); showDelete = false }) { Text("Delete") } },
         dismissButton = { TextButton(onClick = { showDelete = false }) { Text("Cancel") } }
     )
+    }
+
 
     Column(Modifier.fillMaxSize().graphicsLayer { alpha = screenProgress; translationY = (1f - screenProgress) * 16.dp.toPx() }.background(IdeBackground)) {
         Row(
@@ -222,7 +235,9 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     OutlinedTextField(value = fileSearch, onValueChange = { fileSearch = it },
                         modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Search project files") })
                     val visibleFiles = state.projectFiles.filter { it.relativePath.contains(fileSearch.trim(), ignoreCase = true) }
-                    if (visibleFiles.isEmpty()) Text("No matching Python files.", color = Color(0xFF9CA3AF), fontSize = 11.sp)
+                    AnimatedVisibility(visible = visibleFiles.isEmpty(), enter = fadeIn(tween(150)), exit = fadeOut(tween(100))) {
+                        Text("No matching Python files.", color = Color(0xFF9CA3AF), fontSize = 11.sp)
+                    }
                     visibleFiles.forEach { file ->
                         val depth = file.relativePath.count { character -> character == '/' }
                         Surface(modifier = Modifier.fillMaxWidth(),
@@ -474,7 +489,15 @@ private fun TerminalText(text: String, error: Boolean = false) {
 
 @Composable
 private fun IdeButton(label: String, onClick: () -> Unit, enabled: Boolean = true, compact: Boolean = false, accent: Boolean = false) {
-    Button(onClick = onClick, enabled = enabled,
+    val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val pressed by androidx.compose.foundation.interaction.collectIsPressedAsState(interactionSource)
+    val pressScale by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (pressed && enabled) 0.96f else 1f,
+        animationSpec = tween(110),
+        label = "ide-button-press"
+    )
+    Button(onClick = onClick, enabled = enabled, interactionSource = interactionSource,
+        modifier = Modifier.graphicsLayer { scaleX = pressScale; scaleY = pressScale },
         contentPadding = if (compact) androidx.compose.foundation.layout.PaddingValues(horizontal = 9.dp, vertical = 5.dp)
             else androidx.compose.foundation.layout.PaddingValues(horizontal = 11.dp, vertical = 7.dp),
         colors = ButtonDefaults.buttonColors(containerColor = if (accent) IdeAccent else Color(0xFF303442),
