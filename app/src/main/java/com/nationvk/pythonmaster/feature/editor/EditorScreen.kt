@@ -188,8 +188,10 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             IdeButton("‹", onBack, compact = true)
             Column(Modifier.weight(1f)) {
                 Text(state.projectName ?: "Python Workspace", color = IdeText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text(state.activeFilePath + if (state.isDirty) "  • Unsaved" else "  • Saved",
-                    color = if (state.isDirty) Color(0xFFFBBF24) else Color(0xFF9CA3AF), fontSize = 10.sp, maxLines = 1)
+                Crossfade(targetState = state.isDirty, animationSpec = tween(140), label = "editor-save-state") { dirty ->
+                    Text(state.activeFilePath + if (dirty) "  • Unsaved" else "  • Saved",
+                        color = if (dirty) Color(0xFFFBBF24) else Color(0xFF9CA3AF), fontSize = 10.sp, maxLines = 1)
+                }
             }
             AnimatedVisibility(
                 visible = state.isProjectBusy,
@@ -260,8 +262,13 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     }
                     visibleFiles.forEach { file ->
                         val depth = file.relativePath.count { character -> character == '/' }
+                        val selected by animateFloatAsState(
+                            targetValue = if (file.relativePath == state.activeFilePath) 1f else 0f,
+                            animationSpec = tween(160),
+                            label = "project-file-selection"
+                        )
                         Surface(modifier = Modifier.fillMaxWidth(),
-                            color = if (file.relativePath == state.activeFilePath) Color(0xFF343044) else Color.Transparent,
+                            color = androidx.compose.ui.graphics.lerp(Color.Transparent, Color(0xFF343044), selected),
                             shape = RoundedCornerShape(5.dp), onClick = { viewModel.openProjectFile(file) }) {
                             Row(Modifier.fillMaxWidth().padding(start = (8 + depth * 14).dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
                                 verticalAlignment = Alignment.CenterVertically) {
