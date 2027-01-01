@@ -27,7 +27,7 @@
           },
           "explanation": {
             "en": "A program is a set of instructions that a computer follows. Python lets us express instructions with relatively little syntax.",
-            "bn": "Program হলো কিছু নির্দেশনার সমষ্টি, যা computer অনুসরণ করে। Python-এ সহজ syntax দিয়ে নির্দেশনা লেখা যায়।"
+            "bn": "Program মানে computer-কে দেওয়া একগুচ্ছ নির্দেশনা। আমরা যে code লিখি, Python interpreter সেই নির্দেশনাগুলো পড়ে একটার পর একটা কাজ করে। Python-এর syntax তুলনামূলক সহজ বলে নতুনদের জন্য code পড়া ও লেখা শেখা সুবিধাজনক।"
           },
           "syntax": "print(\"Hello, Python!\")",
           "example": "print(\"Hello, Python!\")\nprint(2 + 3)",
@@ -161,7 +161,7 @@
               "expectedOutput": "Hello!",
               "explanation": {
                 "en": "This example uses print() to display text. Python shows the characters written between the quotation marks.",
-                "bn": "এখানে print() দিয়ে শুধু একটা কথা দেখিয়েছি। Python-কে বলেছি, পর্দায় Hello! লেখাটা দেখাও।"
+                "bn": "প্রথমে print() function-টা বুঝে নাও। এর কাজ হলো কোনো value বা লেখা output-এ দেখানো। এখানে quotation mark-এর ভেতরে Hello! আছে, তাই Python ঠিক এই লেখাটাই দেখাবে। মনে রেখো, text লিখলে quotation mark দিতে হয়।"
               }
             },
             {
@@ -173,7 +173,7 @@
               "expectedOutput": "My name is Joy",
               "explanation": {
                 "en": "The text inside print() can be changed. Replace Joy with your own name and run the program again.",
-                "bn": "এবার Hello!-এর বদলে নিজের নাম দেখালাম। ভেতরের লেখাটা বদলালেই Python অন্য লেখা দেখাবে।"
+                "bn": "আগের code-এ শুধু Hello! ছিল। এবার quotation mark-এর ভেতরের text বদলে My name is Joy লিখেছি। Python-এর কাছে এটি একটি string, আর print() সেটি output-এ দেখায়। নিজের নাম দেখাতে চাইলে Joy-এর জায়গায় নিজের নাম লিখে run করো।"
               }
             },
             {
@@ -185,7 +185,7 @@
               "expectedOutput": "I am learning Python\nI enjoy coding",
               "explanation": {
                 "en": "Each print() call writes its content on a new line by default. The second message therefore appears below the first.",
-                "bn": "দুটি print() লিখেছি। তাই প্রথম লেখাটা এক লাইনে, আর দ্বিতীয় লেখাটা তার ঠিক পরের লাইনে আসবে।"
+                "bn": "এখানে পরপর দুটি print() statement আছে। Python প্রথমে প্রথম print() চালিয়ে প্রথম বাক্যটি দেখায়, তারপর দ্বিতীয় print() চালিয়ে পরের বাক্যটি দেখায়। সাধারণভাবে প্রতিটি print() শেষে নতুন line তৈরি করে, তাই output-ও দুই লাইনে আসে।"
               }
             },
             {
@@ -197,7 +197,7 @@
               "expectedOutput": "I am 21 years old",
               "explanation": {
                 "en": "print() can display text and numbers in one call. Commas separate the values, and print() inserts a space between them by default.",
-                "bn": "এখানে লেখার পাশাপাশি ২১ সংখ্যাটাও দেখিয়েছি। কমা দিয়ে আলাদা করলে print() মাঝখানে নিজে থেকেই একটা ফাঁকা জায়গা দেয়।"
+                "bn": "এখানে print()-এর ভেতরে তিনটি আলাদা value দিয়েছি: একটি text, একটি number, আরেকটি text। এগুলো comma দিয়ে আলাদা করা হয়েছে। print()-এর default separator হলো একটি space, তাই output হয় I am 21 years old। লক্ষ্য করো, 21-কে quotation mark-এর মধ্যে রাখিনি, তাই এটি string নয়, integer।"
               }
             },
             {
@@ -209,7 +209,7 @@
               "expectedOutput": "8",
               "explanation": {
                 "en": "Python evaluates the expression 5 + 3 first. print() then displays the resulting value, 8.",
-                "bn": "এখানে Python-কে কোনো লেখা দেখাতে বলিনি, একটা হিসাব করতে বলেছি। ৫ আর ৩ যোগ করে সে ৮ দেখিয়েছে।"
+                "bn": "এবার print()-এর ভেতরে text নয়, সরাসরি একটি arithmetic expression দিয়েছি। Python আগে 5 + 3 হিসাব করে 8 বের করে, তারপর print() সেই ফলাফল দেখায়। অর্থাৎ print() শুধু লেখা দেখায় না, হিসাবের result-ও দেখাতে পারে।"
               }
             },
             {
@@ -221,7 +221,7 @@
               "expectedOutput": "15\n5\n50\n2.0",
               "explanation": {
                 "en": "The operators +, -, *, and / perform addition, subtraction, multiplication, and division. Each print() call displays one result. Notice that / produces a float, so 10 / 5 is shown as 2.0.",
-                "bn": "একই সংখ্যাকে দিয়ে চার রকম হিসাব করেছি। + যোগ, - বিয়োগ, * গুণ আর / ভাগ করে। প্রতিটি হিসাবের উত্তর আলাদা লাইনে দেখাবে।"
+                "bn": "একই code-এ চারটি arithmetic operator ব্যবহার করেছি। + দিয়ে যোগ করলে 15, - দিয়ে বিয়োগ করলে 5, * দিয়ে গুণ করলে 50 পাওয়া যায়। / দিয়ে ভাগ করলে 10-কে 5 দিয়ে ভাগ করে 2.0 পাওয়া যায়। Python-এর / operator সাধারণ division করে এবং ফলাফল float হিসেবে দেয়। প্রতিটি print() আলাদা লাইনে result দেখায়।"
               }
             },
             {
@@ -233,7 +233,7 @@
               "expectedOutput": "--- My Profile ---\nName: Joy\nAge: 21\nLearning: Python\nI will keep practicing!",
               "explanation": {
                 "en": "This small profile combines several print() calls to display a heading and a few pieces of information. Change the values to make the card your own.",
-                "bn": "এবার আগের সবকিছু মিলিয়ে একটা ছোট পরিচিতি কার্ড বানালাম। কয়েকটি print() ব্যবহার করে শিরোনাম, নাম, বয়স আর কী শিখছি তা সুন্দরভাবে দেখানো যায়।"
+                "bn": "এখানে কয়েকটি print() একসঙ্গে ব্যবহার করে একটি ছোট profile card বানানো হয়েছে। প্রথম line-এ heading, পরের line-গুলোতে নাম, বয়স এবং শেখার বিষয় দেখানো হচ্ছে। print(\"Name:\", \"Joy\")-এর মতো জায়গায় comma থাকায় label ও value-এর মাঝে space এসেছে। তুমি নিজের তথ্য বসিয়ে code-টি পরিবর্তন করে দেখতে পারো।"
               }
             }
           ]
@@ -252,7 +252,7 @@
           },
           "explanation": {
             "en": "Common built-in types include int for whole numbers, float for decimals, str for text and bool for True or False.",
-            "bn": "সাধারণ built-in type হলো পূর্ণসংখ্যার জন্য int, দশমিকের জন্য float, text-এর জন্য str এবং True/False-এর জন্য bool।"
+            "bn": "Program-এ সব value একই ধরনের নয়। 21 হলো পূর্ণসংখ্যা, 5.7 হলো দশমিক সংখ্যা, \"Joy\" হলো text, আর True হলো Boolean value। Python value-এর ধরন অনুযায়ী data type নির্ধারণ করে। এই lesson-এ int, float, str ও bool শিখবে। type(value) ব্যবহার করে কোনো value-এর type পরীক্ষা করা যায়।"
           },
           "syntax": "type(value)",
           "example": "age = 21\nheight = 1.72\nname = \"Joy\"\nis_student = True\nprint(type(age))\nprint(type(height))\nprint(type(name))\nprint(type(is_student))",
@@ -428,7 +428,7 @@
               "expectedOutput": "21\n<class 'int'>",
               "explanation": {
                 "en": "The variable age stores the whole number 21. Python classifies whole numbers as int. Use type() to inspect a value's data type.",
-                "bn": "age-এর মধ্যে ২১ রেখেছি। এটি পূর্ণসংখ্যা, তাই Python একে int বলে। type() দিয়ে কোনো মানের ধরন জেনে নিতে পারি।"
+                "bn": "age variable-এ 21 রাখা হয়েছে। quotation mark নেই এবং সংখ্যাটিতে দশমিকও নেই, তাই Python এটিকে int বা integer হিসেবে চেনে। print(age) value-টি দেখায়, আর type(age) বলে দেয় value-টির data type কী। output-এর <class 'int'> অংশটি সেই type-এর পরিচয়।"
               }
             },
             {
@@ -440,7 +440,7 @@
               "expectedOutput": "5.7\n<class 'float'>",
               "explanation": {
                 "en": "The value 5.7 contains a fractional part, so Python classifies it as float.",
-                "bn": "এবার ৫.৭ রেখেছি। সংখ্যাটিতে দশমিক আছে, তাই Python একে float হিসেবে চিনেছে।"
+                "bn": "height variable-এ 5.7 রাখা হয়েছে। এখানে দশমিক অংশ আছে, তাই Python value-টিকে float হিসেবে চেনে। প্রথম print() সংখ্যাটি দেখায়, আর দ্বিতীয় print() type() ব্যবহার করে এর ধরন দেখায়। দশমিক সংখ্যা নিয়ে কাজ করার সময় float দরকার হয়।"
               }
             },
             {
@@ -452,7 +452,7 @@
               "expectedOutput": "Joy\n<class 'str'>",
               "explanation": {
                 "en": "Text enclosed in matching quotation marks is stored as a string. Python uses the type name str for strings.",
-                "bn": "উদ্ধৃতি চিহ্নের ভেতরে যা লিখি, Python সেটাকে সাধারণত String বা str হিসেবে ধরে। এখানে name-এর মধ্যে Joy রাখা হয়েছে।"
+                "bn": "name variable-এ \"Joy\" রাখা হয়েছে। value-টি quotation mark-এর মধ্যে থাকায় Python এটিকে text বা string হিসেবে ধরে। String-এর data type-এর নাম হলো str। print(name) শুধু Joy দেখাবে, quotation mark দেখাবে না।"
               }
             },
             {
@@ -464,7 +464,7 @@
               "expectedOutput": "True\n<class 'bool'>",
               "explanation": {
                 "en": "Boolean values represent one of two states: True or False. Their data type is bool.",
-                "bn": "True মানে হ্যাঁ বা সত্য, আর False মানে না বা মিথ্যা। এমন দুই অবস্থার মানকে Boolean বা bool বলা হয়।"
+                "bn": "is_learning-এর মান True এবং has_finished-এর মান False। Boolean value দিয়ে সাধারণত কোনো শর্ত সত্য না মিথ্যা তা বোঝানো হয়। Python-এ True ও False-এর প্রথম অক্ষর capital letter হতে হয়। এখানে print(is_learning) True দেখায় এবং type(is_learning) এর type bool দেখায়।"
               }
             },
             {
@@ -476,7 +476,7 @@
               "expectedOutput": "<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
               "explanation": {
                 "en": "This example stores an integer, a float, a string, and a Boolean value. Calling type() on each variable reveals its data type.",
-                "bn": "এখানে চার ধরনের মান রেখেছি। একেকটি variable-এ একেক রকম তথ্য আছে। type() চালালে Python বলে দেবে কোনটি int, float, str আর bool।"
+                "bn": "এখানে চারটি variable-এ চার ধরনের value রাখা হয়েছে। age হলো int, price হলো float, name হলো str এবং is_easy হলো bool। প্রতিটি type() call সংশ্লিষ্ট variable-এর data type বের করে। এই উদাহরণটি দেখে বোঝা যায়, variable-এর নাম নয়, তার মধ্যে রাখা value-এর ধরনই data type নির্ধারণ করে।"
               }
             },
             {
@@ -488,7 +488,7 @@
               "expectedOutput": "25",
               "explanation": {
                 "en": "Although \"20\" looks like a number, quotation marks make it a string. int() converts this valid numeric text to the integer 20, which can then be used in arithmetic.",
-                "bn": "\"20\" দেখতে সংখ্যা মনে হলেও এটি আসলে লেখা। int() দিয়ে সেটাকে পূর্ণসংখ্যায় বদলে নিয়েছি। তাই এরপর ৫ যোগ করলে উত্তর ২৫ এসেছে।"
+                "bn": "age_text-এর মধ্যে \"20\" রাখা হয়েছে। দেখতে সংখ্যা মনে হলেও quotation mark থাকার কারণে এটি string। int(age_text) সেই numeric text-কে integer 20-এ রূপান্তর করে নতুন age variable-এ রাখে। এরপর age + 5 করলে 20 + 5 হিসাব হয় এবং output আসে 25। তবে text-টি valid পূর্ণসংখ্যা না হলে int() error দেবে।"
               }
             },
             {
@@ -500,7 +500,7 @@
               "expectedOutput": "Total: 148.5",
               "explanation": {
                 "en": "The price text is converted to a float because it may contain decimals. The quantity text is converted to an integer. Multiplying the converted values gives the total.",
-                "bn": "এবার দাম আর পরিমাণ দুটোই input-এর মতো লেখা হিসেবে ছিল। float() দিয়ে দাম এবং int() দিয়ে পরিমাণ সংখ্যায় বদলেছি। তারপর গুণ করে মোট দাম বের করেছি।"
+                "bn": "price_text ও quantity_text দুটিই প্রথমে string। float(price_text) দিয়ে \"49.50\"-কে দশমিক সংখ্যায় এবং int(quantity_text) দিয়ে \"3\"-কে পূর্ণসংখ্যায় বদলানো হয়েছে। এরপর price * quantity হিসাব করে total-এ রাখা হয়। 49.5 × 3 = 148.5, তাই output হয় Total: 148.5।"
               }
             }
           ]
@@ -519,7 +519,7 @@
           },
           "explanation": {
             "en": "Use = to assign a value. Names are case-sensitive and should describe their purpose.",
-            "bn": "Value assign করতে = ব্যবহার হয়। Variable name case-sensitive এবং অর্থবোধক হওয়া উচিত।"
+            "bn": "Variable হলো এমন একটি নাম, যার মাধ্যমে program-এ কোনো value ব্যবহার করতে পারি। যেমন name = \"Joy\" লিখলে name variable-এ string value রাখা হয়। Python-এ = হলো assignment operator, এটি সমান কি না যাচাই করে না, বরং ডান পাশের value বাম পাশের variable-এ assign করে। Variable name অর্থবোধক রাখা ভালো, যেমন student_name বা total_price।"
           },
           "syntax": "variable_name = value",
           "example": "student_name = \"Joy\"\nage = 21\nprint(student_name)\nprint(age)",
@@ -663,7 +663,7 @@
               "expectedOutput": "Joy",
               "explanation": {
                 "en": "The assignment statement stores the string \"Joy\" under the name name. Passing name to print() displays its stored value.",
-                "bn": "name নামে একটা জায়গায় Joy রেখেছি। পরে print(name) লিখলে Python ওই জায়গায় রাখা মানটাই দেখায়।"
+                "bn": "এখানে name হলো variable-এর নাম এবং \"Joy\" হলো তার value। = চিহ্নের মাধ্যমে value-টি name variable-এ assign করা হয়েছে। এরপর print(name) লিখলে Python name শব্দটি দেখায় না, বরং name-এর মধ্যে রাখা Joy value-টি দেখায়।"
               }
             },
             {
@@ -675,7 +675,7 @@
               "expectedOutput": "Joy\n21",
               "explanation": {
                 "en": "Two variables hold separate pieces of information: a name and an age. Each can be accessed independently.",
-                "bn": "এবার আলাদা দুটি variable বানিয়েছি। name-এ নাম, আর age-এ বয়স রেখেছি। দরকার হলে আলাদা আলাদা ব্যবহার করা যায়।"
+                "bn": "এবার দুটি variable তৈরি করেছি। name-এর মধ্যে \"Joy\" এবং age-এর মধ্যে 21 রাখা হয়েছে। প্রতিটি variable নিজের value ধরে রাখে। তাই print(name) চালালে Joy এবং print(age) চালালে 21 দেখা যায়। আলাদা তথ্য আলাদা variable-এ রাখলে সেগুলো ব্যবহার ও পরিবর্তন করা সহজ হয়।"
               }
             },
             {
@@ -687,7 +687,7 @@
               "expectedOutput": "10\n15",
               "explanation": {
                 "en": "The first assignment gives score the value 10. The later assignment replaces that value with 15, so the second print() displays 15.",
-                "bn": "প্রথমে score-এর মান ১০ ছিল। পরে একই নামে ১৫ রাখায় নতুন করে print করলে ১৫ দেখিয়েছে। Variable-এর মান এভাবেই বদলানো যায়।"
+                "bn": "প্রথমে score = 10 চালানোয় score-এর value হয় 10। প্রথম print() সেই 10 দেখায়। পরে score = 15 চালিয়ে একই variable-এ নতুন value assign করেছি। তাই পরের print() আর 10 নয়, 15 দেখায়। Variable-এর value এভাবেই program চলার সময় update করা যায়।"
               }
             },
             {
@@ -699,7 +699,7 @@
               "expectedOutput": "20",
               "explanation": {
                 "en": "The two variables store 12 and 8. Python adds their values and assigns the result, 20, to result.",
-                "bn": "দুটি সংখ্যাকে সরাসরি যোগ না করে variable-এ রেখেছি। তারপর তাদের যোগফল result-এ রেখেছি। এতে হিসাবটা বুঝতে ও পরে কাজে লাগাতে সুবিধা হয়।"
+                "bn": "first ও second variable-এ যথাক্রমে 12 এবং 8 রাখা হয়েছে। result = first + second লাইনে variable দুটির value যোগ করে result-এ রাখা হয়। অর্থাৎ result-এর value হয় 20। শেষের print(result) সেই হিসাবের ফলাফল দেখায়।"
               }
             },
             {
@@ -711,7 +711,7 @@
               "expectedOutput": "Total price: 360",
               "explanation": {
                 "en": "The price of one item is 120 and the quantity is 3. Multiplication calculates the total cost, 360.",
-                "bn": "একটি জিনিসের দাম ১২০ টাকা, আর কিনেছি ৩টি। দামকে পরিমাণ দিয়ে গুণ করে মোট খরচ বের করেছি।"
+                "bn": "ধরো একটি notebook-এর দাম 120 টাকা এবং তুমি 3টি কিনেছ। price ও quantity variable-এ এই তথ্য রাখা হয়েছে। total = price * quantity লাইনে একটির দামকে সংখ্যার পরিমাণ দিয়ে গুণ করা হয়েছে, ফলে total হয় 360। print() label-সহ মোট দাম দেখায়।"
               }
             },
             {
@@ -723,7 +723,7 @@
               "expectedOutput": "Master\nPython",
               "explanation": {
                 "en": "Python supports simultaneous assignment. The right-hand values are evaluated first, so the two variables exchange their values without a temporary variable.",
-                "bn": "Python-এ এভাবে এক লাইনে দুটি variable-এর মান অদলবদল করা যায়। আগে first-এ Python ছিল, এখন Master এসেছে। আর second-এ Python গেছে।"
+                "bn": "শুরুতে first-এর value \"Python\" এবং second-এর value \"Master\"। first, second = second, first হলো Python-এর simultaneous assignment। ডান পাশের দুই value আগে নেওয়া হয়, তারপর বাম পাশের variable-এ বসে। ফলে first পায় \"Master\" এবং second পায় \"Python\"। আলাদা temporary variable ছাড়াই value অদলবদল করা যায়।"
               }
             },
             {
@@ -735,7 +735,7 @@
               "expectedOutput": "Item: Notebook\nPrice: 35\nQuantity: 4\nTotal bill: 140",
               "explanation": {
                 "en": "The item name, unit price, and quantity are stored separately. The program multiplies price by quantity and prints the details and calculated total.",
-                "bn": "এখানে কয়েকটি variable একসঙ্গে কাজে লাগিয়েছি। পণ্যের নাম, দাম আর কয়টি কিনেছি সেগুলো আলাদা করে রেখেছি। তারপর হিসাব করে পুরো বিল দেখিয়েছি।"
+                "bn": "এখানে একটি ছোট bill তৈরির জন্য item, price ও quantity নামে তিনটি variable ব্যবহার করেছি। item-এ পণ্যের নাম, price-এ একটির দাম এবং quantity-তে কয়টি কেনা হয়েছে তা রাখা হয়েছে। এরপর price * quantity করে total বের করা হয়েছে। শেষের print() statement-গুলো label-সহ সব তথ্য দেখায়। নিজের মতো দাম বা quantity বদলে total কীভাবে বদলায় পরীক্ষা করো।"
               }
             }
           ]
@@ -754,7 +754,7 @@
           },
           "explanation": {
             "en": "input() returns text (str). Convert it with int() or float() when numeric input is required.",
-            "bn": "input() text বা str return করে। সংখ্যার input প্রয়োজন হলে int() বা float() দিয়ে convert করতে হয়।"
+            "bn": "Input হলো user-এর কাছ থেকে program-এ data নেওয়া, আর output হলো সেই data বা result user-কে দেখানো। Python-এ input() function user-এর লেখা পড়ে এবং default হিসেবে string বা str return করে। তাই user যদি সংখ্যা দেয় এবং সেই সংখ্যা দিয়ে যোগ, বিয়োগ বা গুণ করতে চাও, তাহলে int() অথবা float() দিয়ে convert করতে হবে। print() দিয়ে result দেখানো যায়।"
           },
           "syntax": "value = input(\"Prompt: \")",
           "example": "name = input(\"Enter your name: \")\nprint(\"Hello,\", name)",
@@ -888,7 +888,7 @@
               "expectedOutput": "What is your name? Joy\nJoy",
               "explanation": {
                 "en": "input() displays a prompt and waits for the user to enter text. The entered text is stored in name and then displayed by print().",
-                "bn": "input() ব্যবহার করলে Python তোমার কাছ থেকে কিছু লিখে দিতে বলবে। তুমি যা লিখবে, সেটি name-এর মধ্যে জমা থাকবে।"
+                "bn": "input() চালালে Python প্রশ্নটি দেখিয়ে user-এর কাছ থেকে লেখা নেওয়ার জন্য অপেক্ষা করে। তুমি Joy লিখে Enter চাপলে সেই text name variable-এ জমা হবে। এরপর print(name) সেই value output-এ দেখাবে। মনে রেখো, input() থেকে পাওয়া value default হিসেবে string হয়, এমনকি তুমি সংখ্যা লিখলেও।"
               }
             },
             {
@@ -900,7 +900,7 @@
               "expectedOutput": "Enter your name: Joy\nHello, Joy",
               "explanation": {
                 "en": "The program reads a name and prints a greeting. Because the text and variable are separate arguments, print() inserts a space between them by default.",
-                "bn": "এবার শুধু নাম দেখাইনি, নামের আগে Hello-ও বসিয়েছি। কমা দিয়ে আলাদা করায় মাঝখানে একটা ফাঁকা জায়গা এসেছে।"
+                "bn": "প্রথম line-এ input() দিয়ে নাম নেওয়া হচ্ছে এবং name variable-এ রাখা হচ্ছে। দ্বিতীয় line-এ print() দুটি argument পাচ্ছে: \"Hello,\" এবং name। comma দিয়ে আলাদা argument দিলে print() defaultভাবে মাঝখানে একটি space বসায়। তাই Joy লিখলে output হয় Hello, Joy।"
               }
             },
             {
@@ -912,7 +912,7 @@
               "expectedOutput": "Name: Joy\nCity: Dhaka\nHello Joy\nYou live in Dhaka",
               "explanation": {
                 "en": "Two input() calls collect a name and a city separately. The program then uses both stored values in its output.",
-                "bn": "দুটি input() দিয়ে দুটি আলাদা তথ্য নিয়েছি। প্রথমটি নাম, দ্বিতীয়টি শহর। পরে দুটোই আলাদাভাবে দেখিয়েছি।"
+                "bn": "এখানে দুটি input() call আছে। প্রথমটি user-এর নাম নেয়, দ্বিতীয়টি শহরের নাম নেয়। উত্তরগুলো যথাক্রমে name ও city variable-এ রাখা হয়। পরে print() দিয়ে দুই variable ব্যবহার করে আলাদা দুটি বাক্য তৈরি করা হয়। input-এর ক্রম অনুযায়ী prompt-গুলো একটির পর একটি আসবে।"
               }
             },
             {
@@ -924,7 +924,7 @@
               "expectedOutput": "First number: 12\nSecond number: 8\nSum: 20",
               "explanation": {
                 "en": "input() returns text, not a number. int() converts each entered value to an integer before the addition is performed.",
-                "bn": "input() থেকে পাওয়া মান শুরুতে লেখা হিসেবে আসে। তাই যোগ করার আগে int() দিয়ে সংখ্যায় বদলে নিয়েছি। এরপর দুটি সংখ্যা যোগ করেছি।"
+                "bn": "input() থেকে পাওয়া value string হয়, তাই সরাসরি দুটি input যোগ করলে গাণিতিক যোগ নাও হতে পারে, বরং string জোড়া লাগতে পারে। এজন্য input()-এর ফলাফলকে int() দিয়ে convert করেছি। তুমি 12 ও 8 দিলে first এবং second হবে integer, এরপর first + second করলে 20 পাওয়া যাবে।"
               }
             },
             {
@@ -936,7 +936,7 @@
               "expectedOutput": "Price: 49.5\nQuantity: 3\nTotal bill: 148.5",
               "explanation": {
                 "en": "The price is converted with float() so decimal prices are accepted. The quantity is converted with int() because it represents a whole-number count. Their product is the total bill.",
-                "bn": "এখানে দাম দশমিক হতে পারে বলে float() ব্যবহার করেছি। আর পণ্যের সংখ্যা পূর্ণসংখ্যা, তাই int() নিয়েছি। তারপর দুটো গুণ করে বিল বের করেছি।"
+                "bn": "দাম দশমিক হতে পারে, তাই price নেওয়ার সময় float() ব্যবহার করেছি। quantity সাধারণত পূর্ণসংখ্যা, তাই সেটি int() দিয়ে convert করেছি। এরপর total = price * quantity দিয়ে মোট বিল হিসাব করা হয়েছে। উদাহরণে 49.5 × 3 = 148.5। যদি user এমন কিছু লেখে যা সংখ্যায় convert করা যায় না, তাহলে int() বা float() ValueError দিতে পারে।"
               }
             },
             {
@@ -948,7 +948,7 @@
               "expectedOutput": "Your name: Joy\nYour age: 21\nYour city: Dhaka\n--- Your Profile ---\nName: Joy\nAge: 21\nCity: Dhaka",
               "explanation": {
                 "en": "The program asks for a name, age, and city, storing each answer in a separate variable. It then prints the collected information as a simple profile.",
-                "bn": "এবার তিনটি তথ্য নিয়ে ছোট একটা Profile বানিয়েছি। প্রতিটি input আলাদা variable-এ রেখেছি, তারপর একসঙ্গে সুন্দর করে দেখিয়েছি।"
+                "bn": "এই program-এ user-এর কাছ থেকে তিনটি তথ্য নেওয়া হচ্ছে: নাম, বয়স ও শহর। প্রতিটি input আলাদা variable-এ রাখা হয়েছে, যাতে পরে প্রয়োজনমতো ব্যবহার করা যায়। এরপর কয়েকটি print() দিয়ে profile-এর heading এবং তথ্যগুলো দেখানো হয়েছে। এখানে age-ও string হিসেবে রাখা হয়েছে, কারণ বয়স দিয়ে কোনো গাণিতিক হিসাব করা হচ্ছে না।"
               }
             },
             {
@@ -960,7 +960,7 @@
               "expectedOutput": "Name: Joy\nWhere do you live? Dhaka\nWhat are you learning? Python\nHello! I am Joy\nI live in Dhaka\nI am learning Python\nNice to meet you!",
               "explanation": {
                 "en": "This longer example combines several input() and print() calls. Each answer is stored separately and then used to build a short introduction.",
-                "bn": "এটা আগের উদাহরণগুলোর একটু বড় রূপ। নিজের কাছ থেকে কয়েকটি তথ্য নিয়ে সেগুলো দিয়ে একটা ছোট পরিচয় তৈরি করেছি। input() আর print() একসঙ্গে কীভাবে কাজ করে, এখানে তা পরিষ্কার হবে।"
+                "bn": "এটি আগের উদাহরণগুলোর একটু বড় version। প্রথমে নাম, শহর এবং শেখার বিষয় জানতে তিনবার input() চালানো হয়। প্রতিটি উত্তর আলাদা variable-এ জমা থাকে। তারপর print() statement-গুলো সেই value ব্যবহার করে পরিচয় তৈরি করে। code-টি run করার সময় প্রতিটি প্রশ্নের উত্তর দিয়ে Enter চাপবে। এভাবে input নেওয়া এবং output তৈরি করা একসঙ্গে অনুশীলন করা যায়।"
               }
             }
           ]
