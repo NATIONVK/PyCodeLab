@@ -226,7 +226,17 @@ fun PracticeScreen() {
                             }
                         }
                     }
-                    if (lessons.isEmpty()) item { Text("No published quizzes are available yet.") }
+                    if (lessons.isEmpty()) item {
+                        AnimatedVisibility(visible = true, enter = fadeIn(tween(180)) + expandVertically(tween(220))) {
+                            Card(Modifier.fillMaxWidth().animateContentSize(tween(200))) {
+                                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    Text("No published quizzes are available yet.", style = MaterialTheme.typography.titleSmall)
+                                    Text("New quizzes will appear here when the curriculum is available.",
+                                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                    }
                     items(lessons, key = { it.id }) { lesson ->
                         Card(Modifier.animateContentSize(tween(220))) {
                             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
