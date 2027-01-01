@@ -1,5 +1,14 @@
 package com.nationvk.pythonmaster.feature.practice
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,15 +70,18 @@ fun PracticeScreen() {
     var selectedAnswer by remember { mutableIntStateOf(-1) }
     var submitted by remember { mutableStateOf(false) }
     var codingMode by remember { mutableStateOf(true) }
+    var screenEntered by remember { mutableStateOf(false) }
+    val screenProgress by animateFloatAsState(if (screenEntered) 1f else 0f, tween(380), label = "practice-screen-enter")
 
     LaunchedEffect(Unit) {
+        screenEntered = true
         editorViewModel.updateCode(practiceSnippets.first().code)
         editorViewModel.updateInput(practiceSnippets.first().input)
     }
 
     if (selectedLesson != null) {
         val lesson = selectedLesson!!
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxSize().graphicsLayer { alpha = screenProgress; translationY = (1f - screenProgress) * 18.dp.toPx() }.verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = { selectedLesson = null; submitted = false }) { Text("← All quizzes") }
             Text(lesson.title.en, style = MaterialTheme.typography.headlineSmall)
             Text(lesson.quiz.question.en, style = MaterialTheme.typography.titleMedium)
@@ -95,7 +108,7 @@ fun PracticeScreen() {
             }
         }
     } else {
-        Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxSize().graphicsLayer { alpha = screenProgress; translationY = (1f - screenProgress) * 18.dp.toPx() }.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Practice Lab", style = MaterialTheme.typography.headlineMedium)
             Text("Write Python, run it offline, inspect output and errors, then practise with quizzes.",
                 color = MaterialTheme.colorScheme.secondary)
@@ -105,10 +118,10 @@ fun PracticeScreen() {
                 if (!codingMode) Button(onClick = { codingMode = false }) { Text("Quizzes") }
                 else OutlinedButton(onClick = { codingMode = false }) { Text("Quizzes") }
             }
-            if (codingMode) {
+            AnimatedVisibility(visible = codingMode, enter = fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 18 }, exit = fadeOut(tween(140)) + slideInVertically(tween(140)) { it / 24 }) {
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
-                        Card {
+                        Card(Modifier.animateContentSize(tween(220))) {
                             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text("Quick-start examples", style = MaterialTheme.typography.titleMedium)
                                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -201,10 +214,11 @@ fun PracticeScreen() {
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
                     }
                 }
-            } else {
+            }
+            AnimatedVisibility(visible = !codingMode, enter = fadeIn(tween(220)) + expandVertically(tween(220)), exit = fadeOut(tween(140)) + shrinkVertically(tween(180))) {
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
-                        Card {
+                        Card(Modifier.animateContentSize(tween(220))) {
                             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text("Practice progress", style = MaterialTheme.typography.titleMedium)
                                 Text("Attempts: $attempts   •   Correct: $correct")
@@ -214,7 +228,7 @@ fun PracticeScreen() {
                     }
                     if (lessons.isEmpty()) item { Text("No published quizzes are available yet.") }
                     items(lessons, key = { it.id }) { lesson ->
-                        Card {
+                        Card(Modifier.animateContentSize(tween(220))) {
                             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(lesson.title.en, style = MaterialTheme.typography.titleMedium)
                                 Text(lesson.topic)
