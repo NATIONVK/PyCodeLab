@@ -258,7 +258,17 @@ fun LearnScreen() {
                 }
                 Text(if (bangla) "১০টি ধাপে Python শিখুন, ভিত্তি থেকে স্বাধীন project development পর্যন্ত।" else "Ten learning stages, from fundamentals to independent project development.")
             }
-            if (levels.isEmpty()) item { Text("Curriculum could not be loaded.") }
+            if (levels.isEmpty()) item {
+                AnimatedVisibility(visible = true, enter = fadeIn(tween(180)) + expandVertically(tween(220))) {
+                    Card(Modifier.fillMaxWidth().animateContentSize(tween(200))) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text("Curriculum could not be loaded.", style = MaterialTheme.typography.titleSmall)
+                            Text("Check the bundled learning content and reopen the Learn section.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
             itemsIndexed(levels, key = { _, level -> level.id }) { index, level ->
                 var cardVisible by remember(level.id) { mutableStateOf(false) }
                 LaunchedEffect(level.id) { cardVisible = true }
