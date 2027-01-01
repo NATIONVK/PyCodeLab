@@ -1,6 +1,8 @@
 package com.nationvk.pythonmaster.feature.learn
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -10,8 +12,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -49,6 +53,14 @@ fun LearnScreen() {
 
     if (selected != null) {
         val lesson = selected!!
+        AnimatedVisibility(
+            visible = true,
+            enter = fadeIn(tween(260)) + slideInVertically(
+                initialOffsetY = { it / 14 },
+                animationSpec = tween(260)
+            ),
+            label = "lesson-screen-enter"
+        ) {
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 OutlinedButton(onClick = { selected = null; showSolution = false; answer = null }) {
@@ -87,12 +99,14 @@ fun LearnScreen() {
                         AnimatedVisibility(showLineDetails, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 lesson.lineByLine.forEachIndexed { index, line ->
+                                    key(index) {
                                     Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium) {
                                         Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                             Text("Line ${index + 1}", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelSmall)
                                             Text(line.code.ifBlank { " " }, style = MaterialTheme.typography.bodyMedium)
                                             Text(line.explanation.text(bangla), style = MaterialTheme.typography.bodyMedium)
                                         }
+                                    }
                                     }
                                 }
                             }
@@ -117,6 +131,7 @@ fun LearnScreen() {
                             style = MaterialTheme.typography.bodySmall
                         )
                         lesson.codeExamples.forEachIndexed { index, sample ->
+                            key(index) {
                             CodeExampleCard(
                                 index = index,
                                 sample = sample,
@@ -126,6 +141,7 @@ fun LearnScreen() {
                                     editorViewModel.updateInput("")
                                 }
                             )
+                            }
                         }
                     }
                 }
@@ -225,7 +241,16 @@ fun LearnScreen() {
                 }
             }
         }
+        }
     } else {
+        AnimatedVisibility(
+            visible = true,
+            enter = fadeIn(tween(220)) + slideInVertically(
+                initialOffsetY = { -it / 18 },
+                animationSpec = tween(220)
+            ),
+            label = "level-list-enter"
+        ) {
         LazyColumn(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -237,8 +262,29 @@ fun LearnScreen() {
                 }
                 Text(if (bangla) "১০টি ধাপে Python শিখুন, ভিত্তি থেকে স্বাধীন project development পর্যন্ত।" else "Ten learning stages, from fundamentals to independent project development.")
             }
-            if (levels.isEmpty()) item { Text("Curriculum could not be loaded.") }
-            items(levels, key = { it.id }) { level ->
+            if (levels.isEmpty()) item {
+                AnimatedVisibility(visible = true, enter = fadeIn(tween(180)) + expandVertically(tween(220))) {
+                    Card(Modifier.fillMaxWidth().animateContentSize(tween(200))) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text("Curriculum could not be loaded.", style = MaterialTheme.typography.titleSmall)
+                            Text("Check the bundled learning content and reopen the Learn section.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+            itemsIndexed(levels, key = { _, level -> level.id }) { index, level ->
+                var cardVisible by remember(level.id) { mutableStateOf(false) }
+                LaunchedEffect(level.id) { cardVisible = true }
+                AnimatedVisibility(
+                    visible = cardVisible,
+                    enter = fadeIn(tween(320, delayMillis = index * 55)) +
+                        slideInVertically(
+                            initialOffsetY = { it / 5 },
+                            animationSpec = tween(320, delayMillis = index * 55)
+                        ),
+                    label = "level-card-${level.id}"
+                ) {
                 Card(Modifier.fillMaxWidth().animateContentSize()) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("LEVEL " + level.number, color = MaterialTheme.colorScheme.secondary)
@@ -246,13 +292,17 @@ fun LearnScreen() {
                         Text(level.description.text(bangla))
                         Text("${level.lessons.size} lessons", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelMedium)
                         level.lessons.forEach { lesson ->
-                            OutlinedButton(onClick = { openLesson(lesson) }, modifier = Modifier.fillMaxWidth()) {
-                                Text((if (lesson.id in completedIds) "✓  " else "") + lesson.title.text(bangla) + " · " + lesson.durationMinutes + " min")
+                            key(lesson.id) {
+                                OutlinedButton(onClick = { openLesson(lesson) }, modifier = Modifier.fillMaxWidth()) {
+                                    Text((if (lesson.id in completedIds) "✓  " else "") + lesson.title.text(bangla) + " · " + lesson.durationMinutes + " min")
+                                }
                             }
                         }
                     }
                 }
+                }
             }
+        }
         }
     }
 }
@@ -284,9 +334,8 @@ private fun CodeExampleCard(
     bangla: Boolean,
     onLoad: () -> Unit
 ) {
-    var explanationVisible by remember(sample.code) { mutableStateOf(false) }
     Card(
-        modifier = Modifier.fillMaxWidth().animateContentSize(),
+        modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Column(
@@ -296,6 +345,11 @@ private fun CodeExampleCard(
             Text(
                 text = "${index + 1}. ${sample.title.text(bangla)}",
                 style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                if (bangla) "প্রথমে Code দেখো, তারপর নিচে ব্যাখ্যাটি পড়ো।" else "Read the code first, then follow the explanation below.",
+                color = MaterialTheme.colorScheme.secondary,
+                style = MaterialTheme.typography.bodySmall
             )
             Surface(
                 color = MaterialTheme.colorScheme.surface,
@@ -307,54 +361,36 @@ private fun CodeExampleCard(
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shape = MaterialTheme.shapes.small
             ) {
-                OutlinedButton(onClick = { explanationVisible = !explanationVisible }) {
+                Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        if (explanationVisible) {
-                            if (bangla) "ব্যাখ্যা বন্ধ কর" else "Hide explanation"
-                        } else {
-                            if (bangla) "ব্যাখ্যা বুঝিয়ে দে" else "Explain this code"
-                        }
+                        if (bangla) "ব্যাখ্যা" else "Explanation",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
                     )
+                    Text(sample.explanation.text(bangla), style = MaterialTheme.typography.bodyMedium)
                 }
+            }
+            Text(
+                if (bangla) "Expected Output" else "Expected output",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.secondary
+            )
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shape = MaterialTheme.shapes.small
+            ) {
                 Text(
-                    if (explanationVisible) "⌃" else "⌄",
-                    color = MaterialTheme.colorScheme.secondary
+                    sample.expectedOutput,
+                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
-            AnimatedVisibility(
-                visible = explanationVisible,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Surface(
-                        color = MaterialTheme.colorScheme.surface,
-                        shape = MaterialTheme.shapes.small
-                    ) {
-                        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text(
-                                if (bangla) "সহজ করে বুঝি" else "Let's understand",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Text(sample.explanation.text(bangla), style = MaterialTheme.typography.bodyMedium)
-                        }
-                    }
-                    Text(
-                        if (bangla) "চালালে যা দেখাবে" else "Expected output",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
-                    Text(sample.expectedOutput, style = MaterialTheme.typography.bodyMedium)
-                }
-            }
             OutlinedButton(onClick = onLoad, modifier = Modifier.fillMaxWidth()) {
-                Text(if (bangla) "এই Code-টা Editor-এ নে" else "Load this code in editor")
+                Text(if (bangla) "এই Code-টা Editor-এ নাও" else "Load this code in editor")
             }
         }
     }

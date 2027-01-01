@@ -105,16 +105,18 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun saveDisplayName(name: String) {
+        val normalizedName = name.trim().take(40)
+        if (normalizedName.isBlank()) return
         viewModelScope.launch {
-            val current = profile.value ?: UserProfileEntity()
-            profileDao.upsert(current.copy(displayName = name.trim().take(40)))
+            val current = profileDao.observeProfile().first() ?: UserProfileEntity()
+            profileDao.upsert(current.copy(displayName = normalizedName))
         }
     }
 
     fun saveExperienceLevel(level: String) {
         if (level !in setOf("beginner", "intermediate", "advanced")) return
         viewModelScope.launch {
-            val current = profile.value ?: UserProfileEntity()
+            val current = profileDao.observeProfile().first() ?: UserProfileEntity()
             profileDao.upsert(current.copy(experienceLevel = level))
         }
     }
@@ -130,10 +132,12 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun setAvatar(emoji: String) {
+        if (emoji !in setOf("🐍", "🚀", "🧠", "💻", "🦉", "⚡", "🌟", "🎯")) return
         viewModelScope.launch { preferencesStore.setAvatarEmoji(emoji) }
     }
 
     fun setAccentColor(color: String) {
+        if (color !in setOf("purple", "blue", "green", "pink", "amber")) return
         viewModelScope.launch { preferencesStore.setAccentColor(color) }
     }
 
@@ -141,7 +145,7 @@ class ProfileViewModel @Inject constructor(
         if (minutes !in setOf(15, 30, 45, 60)) return
         viewModelScope.launch {
             preferencesStore.setDailyGoal(minutes)
-            val current = profile.value ?: UserProfileEntity()
+            val current = profileDao.observeProfile().first() ?: UserProfileEntity()
             profileDao.upsert(current.copy(dailyGoalMinutes = minutes))
         }
     }

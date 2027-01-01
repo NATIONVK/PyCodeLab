@@ -2,8 +2,20 @@ package com.nationvk.pythonmaster.feature.editor
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
+ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,6 +38,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
@@ -77,6 +92,9 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
     var breakpoints by remember { mutableStateOf(setOf<Int>()) }
     var watchInput by remember { mutableStateOf("") }
     var watchedVariables by remember { mutableStateOf(setOf<String>()) }
+    var screenEntered by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { screenEntered = true }
+    val screenProgress by animateFloatAsState(targetValue = if (screenEntered) 1f else 0f, animationSpec = tween(360), label = "editor-screen-enter")
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
@@ -102,7 +120,8 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         }
     }
 
-    if (showCreateProject) AlertDialog(
+    AnimatedVisibility(visible = showCreateProject, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showCreateProject = false },
         title = { Text("Create project") },
         text = { OutlinedTextField(value = newProjectName, onValueChange = { newProjectName = it }, label = { Text("Project name") }, singleLine = true) },
@@ -113,7 +132,9 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         },
         dismissButton = { TextButton(onClick = { showCreateProject = false }) { Text("Cancel") } }
     )
-    if (showCreateFile) AlertDialog(
+    }
+    AnimatedVisibility(visible = showCreateFile, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showCreateFile = false },
         title = { Text("New Python file") },
         text = { OutlinedTextField(value = newFilePath, onValueChange = { newFilePath = it }, label = { Text("File path") }, placeholder = { Text("helpers/math_tools.py") }, singleLine = true) },
@@ -124,7 +145,9 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         },
         dismissButton = { TextButton(onClick = { showCreateFile = false }) { Text("Cancel") } }
     )
-    if (showRename) AlertDialog(
+    }
+    AnimatedVisibility(visible = showRename, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showRename = false },
         title = { Text("Rename file") },
         text = { OutlinedTextField(value = renamePath, onValueChange = { renamePath = it }, label = { Text("New path") }, singleLine = true) },
@@ -135,22 +158,28 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
         },
         dismissButton = { TextButton(onClick = { showRename = false }) { Text("Cancel") } }
     )
-    if (showDuplicate) AlertDialog(
+    }
+    AnimatedVisibility(visible = showDuplicate, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showDuplicate = false },
         title = { Text("Duplicate " + state.activeFilePath) },
         text = { OutlinedTextField(value = duplicatePath, onValueChange = { duplicatePath = it }, label = { Text("New file path") }, singleLine = true) },
         confirmButton = { TextButton(enabled = duplicatePath.isNotBlank() && !state.isProjectBusy, onClick = { viewModel.duplicateActiveFile(duplicatePath); duplicatePath = ""; showDuplicate = false }) { Text("Duplicate") } },
         dismissButton = { TextButton(onClick = { showDuplicate = false }) { Text("Cancel") } }
     )
-    if (showDelete) AlertDialog(
+    }
+    AnimatedVisibility(visible = showDelete, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+        AlertDialog(
         onDismissRequest = { showDelete = false },
         title = { Text("Delete ${state.activeFilePath}?") },
         text = { Text("This permanently removes this project file.") },
         confirmButton = { TextButton(onClick = { viewModel.deleteActiveFile(); showDelete = false }) { Text("Delete") } },
         dismissButton = { TextButton(onClick = { showDelete = false }) { Text("Cancel") } }
     )
+    }
 
-    Column(Modifier.fillMaxSize().background(IdeBackground)) {
+
+    Column(Modifier.fillMaxSize().graphicsLayer { alpha = screenProgress; translationY = (1f - screenProgress) * 16.dp.toPx() }.background(IdeBackground)) {
         Row(
             Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 8.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -159,8 +188,24 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             IdeButton("‹", onBack, compact = true)
             Column(Modifier.weight(1f)) {
                 Text(state.projectName ?: "Python Workspace", color = IdeText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                Text(state.activeFilePath + if (state.isDirty) "  • Unsaved" else "  • Saved",
-                    color = if (state.isDirty) Color(0xFFFBBF24) else Color(0xFF9CA3AF), fontSize = 10.sp, maxLines = 1)
+                Crossfade(targetState = state.isDirty, animationSpec = tween(140), label = "editor-save-state") { dirty ->
+                    Text(state.activeFilePath + if (dirty) "  • Unsaved" else "  • Saved",
+                        color = if (dirty) Color(0xFFFBBF24) else Color(0xFF9CA3AF), fontSize = 10.sp, maxLines = 1)
+                }
+            }
+            AnimatedVisibility(
+                visible = state.isProjectBusy,
+                enter = fadeIn(tween(120)),
+                exit = fadeOut(tween(100))
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    androidx.compose.material3.CircularProgressIndicator(
+                        modifier = Modifier.height(12.dp),
+                        strokeWidth = 2.dp,
+                        color = Color(0xFFA78BFA)
+                    )
+                    Text("Working…", color = Color(0xFFC4B5FD), fontSize = 9.sp)
+                }
             }
             IdeButton("Save", viewModel::saveProject, enabled = state.projectName != null && !state.isProjectBusy)
             IdeButton(if (state.isRunning) "Running…" else "▶ Run", {
@@ -187,10 +232,10 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             Text(state.activeFilePath, color = IdeText, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
             if (state.projectName != null) IdeButton("+ File", { showCreateFile = true }, compact = true)
         }
-        DropdownMenu(expanded = showProjects, onDismissRequest = { showProjects = false }) {
+        DropdownMenu(expanded = showProjects, onDismissRequest = { showProjects = false }, modifier = Modifier.animateContentSize(tween(180))) {
             if (state.projects.isEmpty()) DropdownMenuItem(text = { Text("No saved projects") }, onClick = { showProjects = false })
             state.projects.forEach { project ->
-                DropdownMenuItem(text = { Text(project.name) }, onClick = { viewModel.openProject(project); showProjects = false })
+                DropdownMenuItem(modifier = Modifier.animateContentSize(tween(160)), text = { Text(project.name) }, onClick = { viewModel.openProject(project); showProjects = false })
             }
             DropdownMenuItem(text = { Text("+ Create project") }, onClick = { showProjects = false; showCreateProject = true })
         }
@@ -203,17 +248,27 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                 Spacer(Modifier.weight(1f))
                 IdeButton("+ File", { showCreateFile = true }, compact = true)
             }
-            if (showExplorer) {
+            AnimatedVisibility(visible = showExplorer, enter = fadeIn(tween(180)) + expandVertically(tween(220)), exit = fadeOut(tween(140)) + shrinkVertically(tween(180))) {
                 Column(Modifier.fillMaxWidth().height(150.dp).background(Color(0xFF151821)).verticalScroll(rememberScrollState()).padding(7.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedTextField(value = fileSearch, onValueChange = { fileSearch = it },
                         modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Search project files") })
-                    val visibleFiles = state.projectFiles.filter { it.relativePath.contains(fileSearch.trim(), ignoreCase = true) }
-                    if (visibleFiles.isEmpty()) Text("No matching Python files.", color = Color(0xFF9CA3AF), fontSize = 11.sp)
+                    val visibleFiles = remember(state.projectFiles, fileSearch) {
+                        val query = fileSearch.trim()
+                        state.projectFiles.filter { it.relativePath.contains(query, ignoreCase = true) }
+                    }
+                    AnimatedVisibility(visible = visibleFiles.isEmpty(), enter = fadeIn(tween(150)), exit = fadeOut(tween(100))) {
+                        Text("No matching Python files.", color = Color(0xFF9CA3AF), fontSize = 11.sp)
+                    }
                     visibleFiles.forEach { file ->
                         val depth = file.relativePath.count { character -> character == '/' }
+                        val selected by animateFloatAsState(
+                            targetValue = if (file.relativePath == state.activeFilePath) 1f else 0f,
+                            animationSpec = tween(160),
+                            label = "project-file-selection"
+                        )
                         Surface(modifier = Modifier.fillMaxWidth(),
-                            color = if (file.relativePath == state.activeFilePath) Color(0xFF343044) else Color.Transparent,
+                            color = androidx.compose.ui.graphics.lerp(Color.Transparent, Color(0xFF343044), selected),
                             shape = RoundedCornerShape(5.dp), onClick = { viewModel.openProjectFile(file) }) {
                             Row(Modifier.fillMaxWidth().padding(start = (8 + depth * 14).dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
                                 verticalAlignment = Alignment.CenterVertically) {
@@ -265,6 +320,49 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             ) {
                 Text("━━━━", color = Color(0xFF625D70), fontSize = 9.sp)
             }
+            AnimatedVisibility(
+                visible = state.isRunning || state.result != null,
+                enter = fadeIn(tween(140)) + expandVertically(tween(160)),
+                exit = fadeOut(tween(100)) + shrinkVertically(tween(120))
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().background(Color(0xFF171923)).padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    if (state.isRunning) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            androidx.compose.material3.CircularProgressIndicator(
+                                modifier = Modifier.height(14.dp),
+                                strokeWidth = 2.dp,
+                                color = Color(0xFFA78BFA)
+                            )
+                            Text("Running Python 3.12…", color = Color(0xFFC4B5FD), fontSize = 10.sp)
+                        }
+                        androidx.compose.material3.LinearProgressIndicator(
+                            modifier = Modifier.fillMaxWidth(),
+                            color = Color(0xFF8B5CF6),
+                            trackColor = Color(0xFF303442)
+                        )
+                    } else {
+                        val result = state.result
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Text(
+                                if (result?.success == true) "✓" else "✕",
+                                color = if (result?.success == true) Color(0xFF86EFAC) else Color(0xFFFCA5A5),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                if (result?.success == true) "Execution completed" else "Execution failed",
+                                color = if (result?.success == true) Color(0xFF86EFAC) else Color(0xFFFCA5A5),
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            result?.let { Text("${it.executionTimeMs} ms", color = Color(0xFF9CA3AF), fontSize = 10.sp) }
+                        }
+                    }
+                }
+            }
             Row(Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 8.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Row(
@@ -289,7 +387,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                     if (activePanel == "HISTORY") viewModel.clearExecutionHistory() else viewModel.clearResult()
                 }, compact = true)
             }
-            Surface(Modifier.fillMaxWidth().height(terminalHeight.dp), color = IdePanel) {
+            Surface(Modifier.fillMaxWidth().height(terminalHeight.dp).animateContentSize(tween(220)), color = IdePanel) {
                 when (activePanel) {
                     "INPUT" -> Column(Modifier.fillMaxSize().padding(8.dp)) {
                         OutlinedTextField(value = state.standardInput, onValueChange = viewModel::updateInput,
@@ -302,11 +400,23 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                         val trace = state.result?.trace.orEmpty()
                         val currentIndex = traceIndex.coerceIn(0, (trace.size - 1).coerceAtLeast(0))
                         val currentEvent = trace.getOrNull(currentIndex)
-                        val callStack = buildList {
-                            trace.take(currentIndex + 1).forEach { event ->
-                                when (event.type) {
-                                    "call" -> add(event.function)
-                                    "return" -> if (isNotEmpty()) removeAt(lastIndex)
+                        val nextBreakpointIndex = remember(trace, currentIndex, breakpoints) {
+                            (currentIndex + 1 until trace.size).firstOrNull {
+                                trace[it].type == "line" && trace[it].line in breakpoints
+                            }
+                        }
+                        val previousBreakpointIndex = remember(trace, currentIndex, breakpoints) {
+                            (currentIndex - 1 downTo 0).firstOrNull {
+                                trace[it].type == "line" && trace[it].line in breakpoints
+                            }
+                        }
+                        val callStack = remember(trace, currentIndex) {
+                            buildList {
+                                trace.take(currentIndex + 1).forEach { event ->
+                                    when (event.type) {
+                                        "call" -> add(event.function)
+                                        "return" -> if (isNotEmpty()) removeAt(lastIndex)
+                                    }
                                 }
                             }
                         }
@@ -333,21 +443,11 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                                         traceIndex = next ?: trace.lastIndex
                                     }, enabled = currentIndex < trace.lastIndex && callStack.isNotEmpty(), compact = true)
                                     IdeButton("Next BP", {
-                                        val next = (currentIndex + 1 until trace.size).firstOrNull {
-                                            trace[it].type == "line" && trace[it].line in breakpoints
-                                        }
-                                        if (next != null) traceIndex = next
-                                    }, enabled = breakpoints.isNotEmpty() && (currentIndex + 1 until trace.size).any {
-                                        trace[it].type == "line" && trace[it].line in breakpoints
-                                    }, compact = true)
+                                        nextBreakpointIndex?.let { traceIndex = it }
+                                    }, enabled = nextBreakpointIndex != null, compact = true)
                                     IdeButton("Prev BP", {
-                                        val previous = (currentIndex - 1 downTo 0).firstOrNull {
-                                            trace[it].type == "line" && trace[it].line in breakpoints
-                                        }
-                                        if (previous != null) traceIndex = previous
-                                    }, enabled = breakpoints.isNotEmpty() && (0 until currentIndex).any {
-                                        trace[it].type == "line" && trace[it].line in breakpoints
-                                    }, compact = true)
+                                        previousBreakpointIndex?.let { traceIndex = it }
+                                    }, enabled = previousBreakpointIndex != null, compact = true)
                                 }
                                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     IdeButton("Reset", { traceIndex = 0 }, enabled = currentIndex > 0, compact = true)
@@ -403,6 +503,7 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                         }
                     }
                     "HISTORY" -> TerminalText(
+                        remember(state.executionHistory) {
                         state.executionHistory.mapIndexed { index, entry ->
                             val result = entry.result
                             buildString {
@@ -413,10 +514,13 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                                 if (!result.error.isNullOrBlank()) append("[traceback]\n").append(result.error).append("\n")
                                 append("[code]\n").append(entry.sourceCode.take(500))
                             }
-                        }.joinToString("\n\n").ifBlank { "No execution history yet. Run a Python program to create the first entry." })
+                        }.joinToString("\n\n").ifBlank { "No execution history yet. Run a Python program to create the first entry." }
+                        })
                     "TERMINAL" -> TerminalText(
-                        (state.result?.output.orEmpty() + if (state.result?.stderr.orEmpty().isNotBlank()) "\n" + state.result?.stderr.orEmpty() else "")
-                            .ifBlank { "Python 3.12 • Local offline runtime\nRun a program to see its output here." })
+                        remember(state.result) {
+                            (state.result?.output.orEmpty() + if (state.result?.stderr.orEmpty().isNotBlank()) "\n" + state.result?.stderr.orEmpty() else "")
+                                .ifBlank { "Python 3.12 • Local offline runtime\nRun a program to see its output here." }
+                        })
                     else -> {
                         val result = state.result
                         TerminalText(when {
@@ -453,15 +557,30 @@ private fun BoxEditorArea(
 
 @Composable
 private fun TerminalText(text: String, error: Boolean = false) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 9.dp)) {
-        Text(text, color = if (error) Color(0xFFFCA5A5) else Color(0xFFD1D5DB),
-            fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp)
+    val scrollState = rememberScrollState()
+    LaunchedEffect(text) {
+        scrollState.animateScrollTo(scrollState.maxValue)
+    }
+    Column(Modifier.fillMaxSize().verticalScroll(scrollState).padding(horizontal = 12.dp, vertical = 9.dp)) {
+        Crossfade(targetState = text, animationSpec = tween(120), label = "terminal-output-change") { displayedText ->
+            Text(displayedText, color = if (error) Color(0xFFFCA5A5) else Color(0xFFD1D5DB),
+                fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp)
+        }
     }
 }
 
 @Composable
 private fun IdeButton(label: String, onClick: () -> Unit, enabled: Boolean = true, compact: Boolean = false, accent: Boolean = false) {
-    Button(onClick = onClick, enabled = enabled,
+    val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val interaction by interactionSource.interactions.collectAsState(initial = null)
+    val pressed = interaction is androidx.compose.foundation.interaction.PressInteraction.Press
+    val pressScale by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (pressed && enabled) 0.96f else 1f,
+        animationSpec = tween(110),
+        label = "ide-button-press"
+    )
+    Button(onClick = onClick, enabled = enabled, interactionSource = interactionSource,
+        modifier = Modifier.graphicsLayer { scaleX = pressScale; scaleY = pressScale },
         contentPadding = if (compact) androidx.compose.foundation.layout.PaddingValues(horizontal = 9.dp, vertical = 5.dp)
             else androidx.compose.foundation.layout.PaddingValues(horizontal = 11.dp, vertical = 7.dp),
         colors = ButtonDefaults.buttonColors(containerColor = if (accent) IdeAccent else Color(0xFF303442),

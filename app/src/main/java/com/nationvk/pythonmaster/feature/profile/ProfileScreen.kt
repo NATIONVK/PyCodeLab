@@ -1,6 +1,15 @@
 package com.nationvk.pythonmaster.feature.profile
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -32,14 +41,29 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
     var showNameDialog by remember { mutableStateOf(false) }
     var showRestoreWarning by remember { mutableStateOf(false) }
     var draftName by remember(profile?.displayName) { mutableStateOf(profile?.displayName.orEmpty()) }
+    var screenEntered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { screenEntered = true }
+    val screenProgress by animateFloatAsState(
+        targetValue = if (screenEntered) 1f else 0f,
+        animationSpec = tween(durationMillis = 420),
+        label = "profile-screen-enter"
+    )
+    val learningProgress by animateFloatAsState(
+        targetValue = (completedCount / 53f).coerceIn(0f, 1f),
+        animationSpec = tween(durationMillis = 700),
+        label = "profile-learning-progress"
+    )
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+    Column(Modifier.fillMaxSize().graphicsLayer {
+        alpha = screenProgress
+        translationY = (1f - screenProgress) * 22.dp.toPx()
+    }.verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("প্রোফাইল ও সেটিংস", style = MaterialTheme.typography.headlineMedium)
         Text("তোমার শেখার অগ্রগতি এবং অ্যাপের পছন্দগুলো নিয়ন্ত্রণ করো।",
             color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-        Card {
+        Card(Modifier.animateContentSize(animationSpec = tween(260))) {
             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(preferences.avatarEmoji, style = MaterialTheme.typography.displayMedium)
@@ -47,7 +71,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                         Text("LEARNER PROFILE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                         Text(profile?.displayName?.takeIf { it.isNotBlank() } ?: "শিক্ষার্থীর নাম যোগ করো",
                             style = MaterialTheme.typography.headlineSmall)
-                        Text("Experience: " + (profile?.experienceLevel ?: "beginner"))
+                        Text((profile?.experienceLevel ?: "beginner").replaceFirstChar { it.uppercase() }, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Text("তোমার Avatar", style = MaterialTheme.typography.titleSmall)
@@ -65,20 +89,21 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
 
         Card {
             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Learning overview", style = MaterialTheme.typography.titleLarge)
-                Text("$completedCount / 53 lessons completed", style = MaterialTheme.typography.headlineSmall)
+                Text("শেখার অগ্রগতি", style = MaterialTheme.typography.titleLarge)
+                Text("$completedCount / 53টি Lesson সম্পন্ন", style = MaterialTheme.typography.headlineSmall)
                 LinearProgressIndicator(
-                    progress = { (completedCount / 53f).coerceIn(0f, 1f) },
+                    progress = { learningProgress },
                     modifier = Modifier.fillMaxWidth()
                 )
-                Text("${((completedCount / 53f).coerceIn(0f, 1f) * 100).toInt()}% curriculum completed")
+                Text("সম্পূর্ণ সিলেবাসের ${((completedCount / 53f).coerceIn(0f, 1f) * 100).toInt()}% শেষ হয়েছে")
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     InsightTile("🔥", "${insights.currentStreakDays}", "Day streak", Modifier.weight(1f))
                     InsightTile("📅", "${insights.activeDaysThisWeek}/7", "Active days", Modifier.weight(1f))
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    InsightTile("📘", "${insights.lessonsThisWeek}", "This week", Modifier.weight(1f))
-                    InsightTile("🏆", "${insights.lessonsThisMonth}", "This month", Modifier.weight(1f))
+                    InsightTile("☀️", "${insights.lessonsToday}", "আজ", Modifier.weight(1f))
+                    InsightTile("📘", "${insights.lessonsThisWeek}", "এই সপ্তাহ", Modifier.weight(1f))
+                    InsightTile("🏆", "${insights.lessonsThisMonth}", "এই মাস", Modifier.weight(1f))
                 }
             }
         }
@@ -88,10 +113,16 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                 Text("সাপ্তাহিক শেখার activity", style = MaterialTheme.typography.titleMedium)
                 Text("গত ৭ দিনে সম্পন্ন lesson", style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val dayLabels = listOf("৬ দিন আগে", "৫ দিন", "৪ দিন", "৩ দিন", "২ দিন", "গতকাল", "আজ")
+                val today = java.time.LocalDate.now()
                 insights.weeklyLessonCounts.forEachIndexed { index, count ->
+                    val day = today.minusDays((6 - index).toLong())
+                    val dayLabel = when (index) {
+                        6 -> "আজ"
+                        5 -> "গতকাল"
+                        else -> day.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM"))
+                    }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(dayLabels[index], modifier = Modifier.width(68.dp), style = MaterialTheme.typography.labelSmall)
+                        Text(dayLabel, modifier = Modifier.width(68.dp), style = MaterialTheme.typography.labelSmall)
                         LinearProgressIndicator(
                             progress = { if (insights.weeklyLessonCounts.maxOrNull() == 0) 0f else count.toFloat() / insights.weeklyLessonCounts.maxOrNull()!!.toFloat() },
                             modifier = Modifier.weight(1f).height(8.dp)
@@ -105,24 +136,36 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         Card {
             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Achievements", style = MaterialTheme.typography.titleLarge)
-                    Text("${achievements.count { it.unlocked }}/${achievements.size} unlocked",
+                    Text("অর্জনসমূহ", style = MaterialTheme.typography.titleLarge)
+                    Text("${achievements.count { it.unlocked }}/${achievements.size} অর্জিত",
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
                 achievements.forEach { achievement ->
+                    val safeTarget = achievement.target.coerceAtLeast(1)
+                    val progressPercent = (achievement.progress.coerceIn(0, safeTarget) * 100) / safeTarget
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(achievement.emoji, style = MaterialTheme.typography.headlineSmall)
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(achievement.title, style = MaterialTheme.typography.titleSmall)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text(achievement.title, style = MaterialTheme.typography.titleSmall)
+                                if (achievement.unlocked) {
+                                    Text("✓ অর্জিত", style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary)
+                                }
+                            }
                             Text(achievement.description, style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                             LinearProgressIndicator(
-                                progress = { achievement.progress.toFloat() / achievement.target.toFloat() },
+                                progress = { progressPercent / 100f },
                                 modifier = Modifier.fillMaxWidth()
                             )
-                            Text(if (achievement.unlocked) "Unlocked" else "${achievement.progress}/${achievement.target}",
+                            Text(
+                                if (achievement.unlocked) "সম্পন্ন • 100%"
+                                else "${achievement.progress}/${achievement.target} • ${progressPercent}%",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (achievement.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                                color = if (achievement.unlocked) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
@@ -167,9 +210,11 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                     enabled = !backupBusy,
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Restore from backup") }
-                if (backupBusy) {
-                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                    Text("Processing backup...", style = MaterialTheme.typography.bodySmall)
+                AnimatedVisibility(visible = backupBusy, enter = fadeIn(tween(140)), exit = fadeOut(tween(100))) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        Text("Processing backup...", style = MaterialTheme.typography.bodySmall)
+                    }
                 }
                 backupMessage?.let { message ->
                     Text(message, style = MaterialTheme.typography.bodySmall,
@@ -181,7 +226,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             }
         }
 
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Card(Modifier.animateContentSize(animationSpec = tween(260)), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("ডেটা ও প্রাইভেসি", style = MaterialTheme.typography.titleMedium)
                 Text("Profile ও preferences এই device-এ localভাবে সংরক্ষিত হয়। App data clear বা uninstall করলে backup ছাড়া এগুলো হারিয়ে যেতে পারে।",
@@ -193,13 +238,13 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         Spacer(Modifier.height(12.dp))
     }
 
-    if (showNameDialog) {
+    AnimatedVisibility(visible = showNameDialog, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
         AlertDialog(
             onDismissRequest = { showNameDialog = false },
             title = { Text("তোমার নাম") },
             text = { OutlinedTextField(value = draftName, onValueChange = { draftName = it.take(40) },
                 label = { Text("Display name") }, singleLine = true) },
-            confirmButton = { TextButton(onClick = {
+            confirmButton = { TextButton(enabled = draftName.isNotBlank(), onClick = {
                 viewModel.saveDisplayName(draftName)
                 showNameDialog = false
             }) { Text("Save") } },
@@ -207,7 +252,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         )
     }
 
-    if (showRestoreWarning) {
+    AnimatedVisibility(visible = showRestoreWarning, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
         AlertDialog(
             onDismissRequest = { showRestoreWarning = false },
             title = { Text("Restore backup?") },
@@ -238,7 +283,7 @@ private fun InsightTile(emoji: String, value: String, label: String, modifier: M
 
 @Composable
 private fun ProfileSettingsSection(title: String, subtitle: String, content: @Composable () -> Unit) {
-    Card {
+    Card(modifier = Modifier.animateContentSize(animationSpec = tween(240))) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
