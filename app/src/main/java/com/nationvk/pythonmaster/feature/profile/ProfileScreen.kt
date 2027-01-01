@@ -4,6 +4,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -205,9 +210,11 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                     enabled = !backupBusy,
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Restore from backup") }
-                if (backupBusy) {
-                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                    Text("Processing backup...", style = MaterialTheme.typography.bodySmall)
+                AnimatedVisibility(visible = backupBusy, enter = fadeIn(tween(140)), exit = fadeOut(tween(100))) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        Text("Processing backup...", style = MaterialTheme.typography.bodySmall)
+                    }
                 }
                 backupMessage?.let { message ->
                     Text(message, style = MaterialTheme.typography.bodySmall,
@@ -231,7 +238,8 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         Spacer(Modifier.height(12.dp))
     }
 
-    if (showNameDialog) {
+    AnimatedVisibility(visible = showNameDialog, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+
         AlertDialog(
             onDismissRequest = { showNameDialog = false },
             title = { Text("তোমার নাম") },
@@ -244,8 +252,10 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             dismissButton = { TextButton(onClick = { showNameDialog = false }) { Text("Cancel") } }
         )
     }
+    }
 
-    if (showRestoreWarning) {
+    AnimatedVisibility(visible = showRestoreWarning, enter = fadeIn(tween(160)) + scaleIn(initialScale = 0.96f, animationSpec = tween(180)), exit = fadeOut(tween(110)) + scaleOut(targetScale = 0.96f, animationSpec = tween(130))) {
+
         AlertDialog(
             onDismissRequest = { showRestoreWarning = false },
             title = { Text("Restore backup?") },
@@ -260,6 +270,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                 TextButton(onClick = { showRestoreWarning = false }) { Text("Cancel") }
             }
         )
+    }
     }
 }
 
