@@ -8,7 +8,7 @@ The project is designed around offline-first learning, Bangla and English lesson
 
 ## Project status
 
-The repository contains the Android application foundation, embedded Python execution, learning curriculum infrastructure, and an evolving full-screen IDE.
+The repository contains the Android application foundation, embedded Python execution, a 10-level learning curriculum, an evolving full-screen IDE, and an upgraded learner dashboard and profile.
 
 ### Implemented foundations
 
@@ -28,6 +28,9 @@ The repository contains the Android application foundation, embedded Python exec
 - Execution output panels, terminal input, execution history and trace inspection.
 - Trace replay controls, breakpoint navigation, current-line highlighting, variable snapshots, call-stack view and watch list.
 - Bilingual learning-content infrastructure and local lesson progress persistence.
+- Ten curriculum levels containing 53 lessons and 311 code examples.
+- Animated Home dashboard with learning progress, daily and weekly activity, streak and recent lesson summaries.
+- Profile improvements including learner details, achievement progress and learning analytics.
 
 ### Debugger scope
 
@@ -82,6 +85,16 @@ GitHub Actions runs the following checks on pushes and pull requests targeting `
 5. Assemble the debug APK.
 6. Upload the APK as a workflow artifact when the build succeeds.
 
+### Latest verified CI result
+
+- Workflow: Android Build, run #289.
+- Result: **Success** on 1 January 2027.
+- Commit: `3c3cdf6f456c10149c0ee6cfd889d7b343811110`.
+- Completed steps include curriculum validation, Python runtime regression tests, CodeMirror asset build, Android debug build and APK upload.
+- Artifact: `python-master-debug`, approximately 36 MB. It is a debug APK artifact, not a Play Store release.
+- Artifact expiry: 1 April 2027.
+- Physical-device installation and testing have not yet been verified.
+
 A commit being pushed does not mean the Android build has passed. Check the latest workflow run for its final result and artifact availability.
 
 ## Supported runtime ABIs
@@ -99,12 +112,11 @@ Run the host-side runtime tests from the repository root:
 python -m unittest discover -s tests -v
 ```
 
-The regression suite covers standard input/output, syntax-error reporting, output limits, nested project imports, rejection of parent-directory traversal, and bounded trace collection.
-
+The regression suite covers standard input/output, syntax-error reporting, output limits, nested project imports, rejection of parent-directory traversal, and bounded trace collection. These tests do not yet establish that all 311 curriculum examples produce their declared expected output.
 
 ## Profile and settings
 
-The Profile screen now includes:
+The Profile screen includes:
 
 - A locally stored learner display name (up to 40 characters).
 - Beginner, Intermediate and Advanced experience-level preferences.
@@ -124,26 +136,35 @@ Profile fields are stored in Room. App preferences are stored with DataStore. Ba
 
 ## Roadmap
 
+### Completed
+
+- [x] Native Android application foundation and local persistence.
+- [x] Embedded Python execution bridge and core runtime regression tests in CI.
+- [x] CodeMirror editor integration and offline asset bundling.
+- [x] Project workspace and multi-file execution path.
+- [x] Execution history and trace replay foundation.
+- [x] Ten curriculum levels, 53 lessons and 311 examples.
+- [x] Expanded Bangla and English explanations across the curriculum.
 - [x] Learner avatar selection and persistence.
 - [x] Learning streak and weekly/monthly completion analytics.
-- [x] Home dashboard learning activity summary.
-- [x] Unit tests for streak boundaries and date-based analytics.
+- [x] Home dashboard learning activity summary and animations.
 - [x] Progress-based achievement milestones and quiz reward tests.
 - [x] App-wide accent palette customization.
 - [x] Offline profile, progress, quiz and preference backup export.
 - [x] Validated backup restore with confirmation, transactional Room replacement and staged Python project replacement.
+- [x] Android debug CI build and APK artifact upload verified on 1 January 2027.
 
-- [x] Android application foundation and local persistence.
-- [x] Embedded Python execution bridge.
-- [x] CodeMirror editor integration and offline asset bundling.
-- [x] Project workspace and multi-file execution path.
-- [x] Execution history and trace replay foundation.
-- [x] Python runtime regression tests added to CI.
-- [ ] Complete Android CI build and resolve any remaining build failures.
+### Remaining
+
+- [ ] Run every one of the 311 curriculum examples and compare actual output with its expected output.
 - [ ] Complete app-wide Bangla/English localization; current language preference is persisted but not yet applied to every screen.
-- [ ] Verify editor and Python execution on physical Android devices.
-- [ ] Expand automated UI, project-workspace and lesson-flow coverage.
-- [ ] Release packaging and artifact verification.
+- [ ] Verify editor, lessons, profile and Python execution on physical Android devices.
+- [ ] Expand automated UI, project-workspace, profile and lesson-flow coverage.
+- [ ] Improve Python runtime timeout and safe interruption strategy.
+- [ ] Review editor bridge and execution safety limitations.
+- [ ] Improve animation consistency, accessibility and performance on mid-range devices.
+- [ ] Complete release signing, packaging and release artifact verification.
+- [ ] Review and merge the current feature pull request after validation.
 
 ## Development policy
 
