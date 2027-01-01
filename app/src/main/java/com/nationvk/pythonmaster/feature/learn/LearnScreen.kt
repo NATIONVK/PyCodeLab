@@ -99,12 +99,14 @@ fun LearnScreen() {
                         AnimatedVisibility(showLineDetails, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 lesson.lineByLine.forEachIndexed { index, line ->
+                                    key(index) {
                                     Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.medium) {
                                         Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                             Text("Line ${index + 1}", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelSmall)
                                             Text(line.code.ifBlank { " " }, style = MaterialTheme.typography.bodyMedium)
                                             Text(line.explanation.text(bangla), style = MaterialTheme.typography.bodyMedium)
                                         }
+                                    }
                                     }
                                 }
                             }
@@ -129,6 +131,7 @@ fun LearnScreen() {
                             style = MaterialTheme.typography.bodySmall
                         )
                         lesson.codeExamples.forEachIndexed { index, sample ->
+                            key(index) {
                             CodeExampleCard(
                                 index = index,
                                 sample = sample,
@@ -138,6 +141,7 @@ fun LearnScreen() {
                                     editorViewModel.updateInput("")
                                 }
                             )
+                            }
                         }
                     }
                 }
@@ -288,8 +292,10 @@ fun LearnScreen() {
                         Text(level.description.text(bangla))
                         Text("${level.lessons.size} lessons", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelMedium)
                         level.lessons.forEach { lesson ->
-                            OutlinedButton(onClick = { openLesson(lesson) }, modifier = Modifier.fillMaxWidth()) {
-                                Text((if (lesson.id in completedIds) "✓  " else "") + lesson.title.text(bangla) + " · " + lesson.durationMinutes + " min")
+                            key(lesson.id) {
+                                OutlinedButton(onClick = { openLesson(lesson) }, modifier = Modifier.fillMaxWidth()) {
+                                    Text((if (lesson.id in completedIds) "✓  " else "") + lesson.title.text(bangla) + " · " + lesson.durationMinutes + " min")
+                                }
                             }
                         }
                     }
