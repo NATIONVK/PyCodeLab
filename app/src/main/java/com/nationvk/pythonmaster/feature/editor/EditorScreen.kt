@@ -37,6 +37,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -534,7 +535,11 @@ private fun BoxEditorArea(
 
 @Composable
 private fun TerminalText(text: String, error: Boolean = false) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 9.dp)) {
+    val scrollState = rememberScrollState()
+    LaunchedEffect(text) {
+        scrollState.animateScrollTo(scrollState.maxValue)
+    }
+    Column(Modifier.fillMaxSize().verticalScroll(scrollState).padding(horizontal = 12.dp, vertical = 9.dp)) {
         Text(text, color = if (error) Color(0xFFFCA5A5) else Color(0xFFD1D5DB),
             fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp)
     }
