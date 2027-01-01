@@ -200,7 +200,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             title = { Text("তোমার নাম") },
             text = { OutlinedTextField(value = draftName, onValueChange = { draftName = it.take(40) },
                 label = { Text("Display name") }, singleLine = true) },
-            confirmButton = { TextButton(onClick = {
+            confirmButton = { TextButton(enabled = draftName.isNotBlank(), onClick = {
                 viewModel.saveDisplayName(draftName)
                 showNameDialog = false
             }) { Text("Save") } },
