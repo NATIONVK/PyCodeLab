@@ -1212,6 +1212,18 @@
                 "en": "মোট দাম ১০০০ বা বেশি হলে ১০% ছাড়। ছাড় বাদ দিয়ে শেষের দাম বের করে দেখানো হয়েছে।",
                 "bn": "মোট দাম ১০০০ বা বেশি হলে ১০% ছাড়। ছাড় বাদ দিয়ে শেষের দাম বের করে দেখানো হয়েছে।"
               }
+            },
+            {
+              "title": {
+                "en": "Nested condition: entry check",
+                "bn": "Nested condition দিয়ে প্রবেশ যাচাই"
+              },
+              "code": "age = 20\nhas_ticket = True\nif age >= 18:\n    if has_ticket:\n        print(\"Entry allowed\")\n    else:\n        print(\"Ticket required\")\nelse:\n    print(\"Age restriction\")",
+              "expectedOutput": "Entry allowed",
+              "explanation": {
+                "en": "The outer condition checks age. Only when it is True does the inner condition check the ticket. Both conditions pass, so entry is allowed.",
+                "bn": "বাইরের condition বয়স পরীক্ষা করে। সেটি True হলে ভেতরের condition ticket পরীক্ষা করে। দুটি শর্তই পূরণ হওয়ায় Entry allowed দেখায়।"
+              }
             }
           ]
         },
@@ -1460,6 +1472,18 @@
                 "en": "এখানে বয়স, নম্বর এবং blocked কি না, তিনটি বিষয় দেখা হচ্ছে। not blocked মানে blocked False হলে সেটি True হবে।",
                 "bn": "এখানে বয়স, নম্বর এবং blocked কি না, তিনটি বিষয় দেখা হচ্ছে। not blocked মানে blocked False হলে সেটি True হবে।"
               }
+            },
+            {
+              "title": {
+                "en": "Chained comparison",
+                "bn": "একটি Range-এর মধ্যে সংখ্যা"
+              },
+              "code": "number = 15\nprint(10 <= number <= 20)",
+              "expectedOutput": "True",
+              "explanation": {
+                "en": "Python checks both comparisons: number must be at least 10 and at most 20. Since number is 15, the result is True.",
+                "bn": "Python দুটি তুলনাই পরীক্ষা করে: number কমপক্ষে 10 এবং সর্বোচ্চ 20 হতে হবে। number 15 হওয়ায় ফল True।"
+              }
             }
           ]
         },
@@ -1672,6 +1696,18 @@
               "explanation": {
                 "en": "এক থেকে দশ পর্যন্ত i-এর মান বদলায়। প্রতিবার ৫-এর সঙ্গে i গুণ করে নামতার একটি লাইন দেখায়।",
                 "bn": "এক থেকে দশ পর্যন্ত i-এর মান বদলায়। প্রতিবার ৫-এর সঙ্গে i গুণ করে নামতার একটি লাইন দেখায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Sum values with a loop",
+                "bn": "Loop দিয়ে List-এর যোগফল"
+              },
+              "code": "marks = [70, 85, 90, 65]\ntotal = 0\nfor mark in marks:\n    total += mark\nprint(\"Total:\", total)",
+              "expectedOutput": "Total: 310",
+              "explanation": {
+                "en": "total starts at zero. Each iteration adds one mark to it. After all four values are processed, the total is 310.",
+                "bn": "total প্রথমে 0। loop প্রতিবার একটি mark যোগ করে। চারটি মান যোগ হওয়ার পর মোট 310 হয়।"
               }
             }
           ]
@@ -1895,6 +1931,18 @@
               "explanation": {
                 "en": "প্রতি মাসে ১০ করে balance বাড়ছে। ১৫০ হলে আর loop চলে না। তাই পাঁচ মাস লাগে।",
                 "bn": "প্রতি মাসে ১০ করে balance বাড়ছে। ১৫০ হলে আর loop চলে না। তাই পাঁচ মাস লাগে।"
+              }
+            },
+            {
+              "title": {
+                "en": "Stop a loop with break",
+                "bn": "break দিয়ে while loop থামানো"
+              },
+              "code": "number = 1\nwhile True:\n    print(number)\n    if number == 3:\n        break\n    number += 1",
+              "expectedOutput": "1\n2\n3",
+              "explanation": {
+                "en": "while True keeps looping. When number becomes 3, break exits the loop, so no further number is printed.",
+                "bn": "while True loop চালু রাখে। number 3 হলে break loop বন্ধ করে দেয়, তাই এরপর আর কোনো সংখ্যা দেখায় না।"
               }
             }
           ]
@@ -2133,6 +2181,18 @@
                 "en": "বাইরের loop ঠিক করে কয়টি সারি হবে। ভেতরের loop সেই সারিতে row সংখ্যক তারা ছাপে। শেষে print() নতুন লাইনে নেয়।",
                 "bn": "বাইরের loop ঠিক করে কয়টি সারি হবে। ভেতরের loop সেই সারিতে row সংখ্যক তারা ছাপে। শেষে print() নতুন লাইনে নেয়।"
               }
+            },
+            {
+              "title": {
+                "en": "Nested loop multiplication",
+                "bn": "Nested loop দিয়ে গুণের প্যাটার্ন"
+              },
+              "code": "for row in range(1, 3):\n    for column in range(1, 4):\n        print(row * column, end=\" \")\n    print()",
+              "expectedOutput": "1 2 3 \n2 4 6 ",
+              "explanation": {
+                "en": "The outer loop selects rows 1 and 2. The inner loop multiplies each row by columns 1 through 3. end keeps results on the same line; print() moves to the next row.",
+                "bn": "বাইরের loop row 1 ও 2 নেয়। ভেতরের loop প্রতিটি row-কে 1 থেকে 3 দিয়ে গুণ করে। end একই লাইনে রাখে, আর print() পরের লাইনে নেয়।"
+              }
             }
           ]
         }
@@ -2370,6 +2430,18 @@
                 "en": "এবার list দিয়ে ছোট্ট বাজারের হিসাব করেছি। len() কয়টি item আছে, sum() সবগুলোর যোগফল, min() সবচেয়ে ছোট আর max() সবচেয়ে বড় মান বের করে।",
                 "bn": "এবার list দিয়ে ছোট্ট বাজারের হিসাব করেছি। len() কয়টি item আছে, sum() সবগুলোর যোগফল, min() সবচেয়ে ছোট আর max() সবচেয়ে বড় মান বের করে।"
               }
+            },
+            {
+              "title": {
+                "en": "List comprehension",
+                "bn": "List comprehension দিয়ে Square"
+              },
+              "code": "numbers = [1, 2, 3, 4, 5]\nsquares = [number ** 2 for number in numbers]\nprint(squares)",
+              "expectedOutput": "[1, 4, 9, 16, 25]",
+              "explanation": {
+                "en": "The list comprehension squares each number and builds a new list from the results.",
+                "bn": "List comprehension প্রতিটি number-এর square করে নতুন list তৈরি করে।"
+              }
             }
           ]
         },
@@ -2585,6 +2657,18 @@
               "explanation": {
                 "en": "Python-এ Tuple unpacking ব্যবহার করে সহজেই দুই variable-এর value অদলবদল করা যায়। আলাদা temporary variable বানানোর দরকার পড়ে না।",
                 "bn": "Python-এ Tuple unpacking ব্যবহার করে সহজেই দুই variable-এর value অদলবদল করা যায়। আলাদা temporary variable বানানোর দরকার পড়ে না।"
+              }
+            },
+            {
+              "title": {
+                "en": "Tuple membership",
+                "bn": "Tuple-এর মধ্যে value আছে কি না"
+              },
+              "code": "days = (\"Sat\", \"Sun\", \"Mon\")\nprint(\"Sun\" in days)\nprint(\"Fri\" in days)",
+              "expectedOutput": "True\nFalse",
+              "explanation": {
+                "en": "The in operator checks membership. Sun exists in the tuple, while Fri does not.",
+                "bn": "in operator tuple-এর মধ্যে value আছে কি না পরীক্ষা করে। Sun আছে, কিন্তু Fri নেই।"
               }
             }
           ]
@@ -2802,6 +2886,18 @@
                 "en": "এখানে দুই ক্লাসের শিক্ষার্থীদের Set বানিয়েছি। intersection দিয়ে দুই ক্লাসেই আছে এমন নাম পেয়েছি, আর minus দিয়ে শুধু morning ক্লাসে আছে এমন নাম বের করেছি।",
                 "bn": "এখানে দুই ক্লাসের শিক্ষার্থীদের Set বানিয়েছি। intersection দিয়ে দুই ক্লাসেই আছে এমন নাম পেয়েছি, আর minus দিয়ে শুধু morning ক্লাসে আছে এমন নাম বের করেছি।"
               }
+            },
+            {
+              "title": {
+                "en": "Set intersection and difference",
+                "bn": "Set-এর মিল ও অমিল"
+              },
+              "code": "a = {\"Asha\", \"Rafi\", \"Mina\"}\nb = {\"Rafi\", \"Mina\", \"Sami\"}\nprint(sorted(a & b))\nprint(sorted(a - b))",
+              "expectedOutput": "['Mina', 'Rafi']\n['Asha']",
+              "explanation": {
+                "en": "& returns common items. - returns items present in the first set but absent from the second. sorted() makes the output order predictable.",
+                "bn": "& দুই set-এর common item দেয়। - প্রথম set-এ আছে কিন্তু দ্বিতীয়টিতে নেই এমন item দেয়। sorted() output-এর order নির্দিষ্ট রাখে।"
+              }
             }
           ]
         },
@@ -3017,6 +3113,18 @@
               "explanation": {
                 "en": "Dictionary-এর ভেতরে list-ও রাখা যায়। এখানে marks list থেকে মোট নম্বর ও গড় বের করে আবার Dictionary-তে average নামে রেখে দিয়েছি।",
                 "bn": "Dictionary-এর ভেতরে list-ও রাখা যায়। এখানে marks list থেকে মোট নম্বর ও গড় বের করে আবার Dictionary-তে average নামে রেখে দিয়েছি।"
+              }
+            },
+            {
+              "title": {
+                "en": "Loop through a dictionary",
+                "bn": "Dictionary-এর Key ও Value দেখা"
+              },
+              "code": "student = {\"name\": \"Asha\", \"score\": 88}\nfor key, value in student.items():\n    print(key, \"=\", value)",
+              "expectedOutput": "name = Asha\nscore = 88",
+              "explanation": {
+                "en": "items() provides key-value pairs. The loop unpacks each pair into key and value, then prints them.",
+                "bn": "items() প্রতিটি key-value pair দেয়। loop pair-গুলোকে key ও value variable-এ নিয়ে print করে।"
               }
             }
           ]
@@ -3240,6 +3348,18 @@
               "explanation": {
                 "en": "একসঙ্গে কয়েকটি String method ব্যবহার করেছি। strip() বাড়তি space সরায়, title() নামের প্রতিটি শব্দের প্রথম অক্ষর বড় করে, split() শব্দ আলাদা করে আর replace() নির্দিষ্ট text বদলায়।",
                 "bn": "একসঙ্গে কয়েকটি String method ব্যবহার করেছি। strip() বাড়তি space সরায়, title() নামের প্রতিটি শব্দের প্রথম অক্ষর বড় করে, split() শব্দ আলাদা করে আর replace() নির্দিষ্ট text বদলায়।"
+              }
+            },
+            {
+              "title": {
+                "en": "Count words in a string",
+                "bn": "String থেকে শব্দ গোনা"
+              },
+              "code": "sentence = \"Python makes problem solving fun\"\nwords = sentence.split()\nprint(words)\nprint(\"Word count:\", len(words))",
+              "expectedOutput": "['Python', 'makes', 'problem', 'solving', 'fun']\nWord count: 5",
+              "explanation": {
+                "en": "split() separates the sentence into words using whitespace. len() counts the resulting list items.",
+                "bn": "split() whitespace ধরে sentence-কে word-এর list-এ ভাগ করে। len() list-এ মোট কয়টি word আছে তা গুনে।"
               }
             }
           ]
