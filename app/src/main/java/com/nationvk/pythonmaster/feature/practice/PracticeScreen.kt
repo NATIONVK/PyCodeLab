@@ -127,10 +127,12 @@ fun PracticeScreen() {
                                 Text("Quick-start examples", style = MaterialTheme.typography.titleMedium)
                                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     practiceSnippets.forEach { snippet ->
+                                        key(snippet.title) {
                                         OutlinedButton(onClick = {
                                             editorViewModel.updateCode(snippet.code)
                                             editorViewModel.updateInput(snippet.input)
                                         }) { Text(snippet.title) }
+                                        }
                                     }
                                 }
                                 Text("Choose an example or write your own code below.", color = MaterialTheme.colorScheme.secondary)
