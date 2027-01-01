@@ -3,6 +3,7 @@ package com.nationvk.pythonmaster.feature.editor
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -554,8 +555,10 @@ private fun TerminalText(text: String, error: Boolean = false) {
         scrollState.animateScrollTo(scrollState.maxValue)
     }
     Column(Modifier.fillMaxSize().verticalScroll(scrollState).padding(horizontal = 12.dp, vertical = 9.dp)) {
-        Text(text, color = if (error) Color(0xFFFCA5A5) else Color(0xFFD1D5DB),
-            fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp)
+        Crossfade(targetState = text, animationSpec = tween(120), label = "terminal-output-change") { displayedText ->
+            Text(displayedText, color = if (error) Color(0xFFFCA5A5) else Color(0xFFD1D5DB),
+                fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp)
+        }
     }
 }
 
