@@ -97,15 +97,15 @@
             {
               "code": "print(\"Hello, Python!\")",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The print() function displays the text inside the quotation marks.",
+                "bn": "print() function-এর মাধ্যমে quotation-এর ভেতরের text হুবহু output-এ দেখানো হচ্ছে।"
               }
             },
             {
               "code": "print(2 + 3)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "Python evaluates 2 + 3 to 5, then print() displays the result.",
+                "bn": "প্রথমে 2 + 3 হিসাব করে 5 পাওয়া যায়, তারপর print() সেই ফলাফল দেখায়।"
               }
             }
           ],
@@ -322,57 +322,57 @@
             {
               "code": "age = 21",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable age is assigned the integer value 21.",
+                "bn": "age নামের variable-এ integer value 21 রাখা হচ্ছে।"
               }
             },
             {
               "code": "height = 1.72",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable height stores 1.72, a decimal value of type float.",
+                "bn": "height variable-এ দশমিক সংখ্যা 1.72 রাখা হয়েছে, তাই এর type float।"
               }
             },
             {
               "code": "name = \"Joy\"",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable name stores text, so its type is str.",
+                "bn": "name variable-এ quotation-এর মধ্যে text রাখা হয়েছে, তাই এটি str বা string।"
               }
             },
             {
               "code": "is_student = True",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable is_student stores the Boolean value True.",
+                "bn": "is_student-এ Boolean value True রাখা হয়েছে। Boolean-এর মান True অথবা False হয়।"
               }
             },
             {
               "code": "print(type(age))",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "type(age) returns the data type of age, and print() displays it.",
+                "bn": "type(age) age-এর data type বের করে, আর print() সেটি দেখায়।"
               }
             },
             {
               "code": "print(type(height))",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This line displays the data type of height, which is float.",
+                "bn": "এই line-এ height-এর data type float হিসেবে দেখা যাবে।"
               }
             },
             {
               "code": "print(type(name))",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This line displays the data type of name, which is str.",
+                "bn": "এই line-এ name-এর data type str হিসেবে দেখা যাবে।"
               }
             },
             {
               "code": "print(type(is_student))",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This line displays the data type of is_student, which is bool.",
+                "bn": "এই line-এ is_student-এর data type bool হিসেবে দেখা যাবে।"
               }
             }
           ],
@@ -585,29 +585,29 @@
             {
               "code": "student_name = \"Joy\"",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable student_name is assigned the string value \"Joy\".",
+                "bn": "student_name variable-এ \"Joy\" string value রাখা হচ্ছে।"
               }
             },
             {
               "code": "age = 21",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable age is assigned the integer value 21.",
+                "bn": "age variable-এ 21 integer value রাখা হচ্ছে।"
               }
             },
             {
               "code": "print(student_name)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "Passing a variable to print() displays its stored value, not its name.",
+                "bn": "variable-এর নাম print() এ দিলে তার সংরক্ষিত value দেখায়, variable-এর নাম নয়।"
               }
             },
             {
               "code": "print(age)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This displays the number 21 stored in age.",
+                "bn": "age variable-এর মধ্যে রাখা 21 সংখ্যাটি output-এ দেখানো হচ্ছে।"
               }
             }
           ],
@@ -824,15 +824,15 @@
             {
               "code": "name = input(\"Enter your name: \")",
               "explanation": {
-                "en": "input() reads text entered by the user; convert it when a numeric value is required.",
-                "bn": "input() reads text entered by the user; convert it when a numeric value is required. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "input() displays a prompt, reads the user's text, and stores it in name.",
+                "bn": "input() prompt দেখিয়ে user-এর লেখা নেয়। পাওয়া text name variable-এ রাখা হয়।"
               }
             },
             {
               "code": "print(\"Hello,\", name)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "print() displays both arguments with a space between them by default.",
+                "bn": "print() দুটি argument দেখায় এবং default separator হিসেবে মাঝখানে একটি space দেয়।"
               }
             }
           ],
@@ -1063,50 +1063,50 @@
             {
               "code": "score = 76",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable score is set to 76 for the conditions below.",
+                "bn": "score variable-এ 76 রাখা হয়েছে, যা পরের condition-গুলোতে পরীক্ষা করা হবে।"
               }
             },
             {
               "code": "if score >= 80:",
               "explanation": {
-                "en": "The condition is evaluated; the indented block runs only when it is true.",
-                "bn": "The condition is evaluated; the indented block runs only when it is true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This checks whether score is at least 80. Since it is 76, the condition is False.",
+                "bn": "প্রথমে পরীক্ষা হয় score 80 বা তার বেশি কি না। 76 হওয়ায় condition False।"
               }
             },
             {
               "code": "    print(\"A+\")",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This indented line is skipped because the preceding if condition is False.",
+                "bn": "আগের if condition False হওয়ায় indented এই line চালানো হয় না।"
               }
             },
             {
               "code": "elif score >= 70:",
               "explanation": {
-                "en": "This alternative condition is checked only if earlier if/elif conditions were false.",
-                "bn": "This alternative condition is checked only if earlier if/elif conditions were false. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "Because the previous condition was False, Python checks whether score is at least 70. It is True.",
+                "bn": "আগের condition False হওয়ায় এবার পরীক্ষা হয় score 70 বা তার বেশি কি না। এটি True।"
               }
             },
             {
               "code": "    print(\"A\")",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The elif block runs and displays A because its condition is True.",
+                "bn": "elif condition True হওয়ায় এই line চলে এবং A output দেখায়।"
               }
             },
             {
               "code": "else:",
               "explanation": {
-                "en": "This fallback block runs when none of the preceding conditions matched.",
-                "bn": "This fallback block runs when none of the preceding conditions matched. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The else block would run if no earlier condition matched. It is skipped here.",
+                "bn": "আগের সব condition False হলে else block চলত। এখানে elif True হওয়ায় এটি skip হবে।"
               }
             },
             {
               "code": "    print(\"Keep practising\")",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This line is not executed because the elif condition already matched.",
+                "bn": "elif condition True হওয়ায় else block-এর এই line চালানো হয় না।"
               }
             }
           ],
@@ -1311,50 +1311,50 @@
             {
               "code": "age = 20",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable age is set to 20 for a comparison below.",
+                "bn": "age variable-এ 20 রাখা হচ্ছে, যা পরে 18-এর সঙ্গে তুলনা করা হবে।"
               }
             },
             {
               "code": "score = 72",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable score is assigned 72.",
+                "bn": "score variable-এ 72 রাখা হয়েছে।"
               }
             },
             {
               "code": "attendance = 80",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable attendance is assigned 80.",
+                "bn": "attendance variable-এ 80 রাখা হয়েছে।"
               }
             },
             {
               "code": "is_blocked = False",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The Boolean variable is_blocked is assigned False.",
+                "bn": "is_blocked Boolean variable-এ False রাখা হয়েছে।"
               }
             },
             {
               "code": "print(age >= 18)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The >= operator checks whether age is at least 18. The result is True.",
+                "bn": ">= operator পরীক্ষা করে age 18 বা তার বেশি কি না। 20 হওয়ায় ফল True।"
               }
             },
             {
               "code": "print(score >= 40 and attendance >= 75)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "Both conditions joined by and are True, so the whole expression is True.",
+                "bn": "and-এর দুই পাশের condition-ই True, তাই পুরো expression-এর ফল True।"
               }
             },
             {
               "code": "print(not is_blocked)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "not reverses a Boolean value. Since is_blocked is False, the result is True.",
+                "bn": "not Boolean value উল্টে দেয়। is_blocked False হওয়ায় not is_blocked True।"
               }
             }
           ],
@@ -1559,15 +1559,15 @@
             {
               "code": "for number in range(1, 6):",
               "explanation": {
-                "en": "The for loop processes each item from the iterable one at a time.",
-                "bn": "The for loop processes each item from the iterable one at a time. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "range(1, 6) produces 1 through 5. The for loop assigns each value to number in turn.",
+                "bn": "range(1, 6) 1 থেকে শুরু করে 6-এর আগ পর্যন্ত সংখ্যা দেয়। for প্রতিবার একটি সংখ্যা number-এ রাখে।"
               }
             },
             {
               "code": "    print(number)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "On each iteration, print() displays the current value of number on a new line.",
+                "bn": "প্রতিটি iteration-এ number-এর বর্তমান value আলাদা লাইনে দেখানো হয়।"
               }
             }
           ],
@@ -1768,29 +1768,29 @@
             {
               "code": "count = 1",
               "explanation": {
-                "en": "This assignment evaluates the expression on the right and binds the result to the name on the left.",
-                "bn": "This assignment evaluates the expression on the right and binds the result to the name on the left. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The variable count starts at 1.",
+                "bn": "count variable 1 দিয়ে শুরু হচ্ছে।"
               }
             },
             {
               "code": "while count <= 3:",
               "explanation": {
-                "en": "The while loop repeats its indented block while the condition remains true.",
-                "bn": "The while loop repeats its indented block while the condition remains true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The loop continues while count is less than or equal to 3.",
+                "bn": "যতক্ষণ count 3 বা তার কম, ততক্ষণ loop-এর ভেতরের code চলবে।"
               }
             },
             {
               "code": "    print(count)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "Each iteration displays the current value of count.",
+                "bn": "প্রতিবার loop চলার সময় count-এর বর্তমান value দেখানো হয়।"
               }
             },
             {
               "code": "    count += 1",
               "explanation": {
-                "en": "This statement is evaluated in order and contributes to the current program state.",
-                "bn": "This statement is evaluated in order and contributes to the current program state. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "count += 1 is shorthand for count = count + 1. It increases count so the loop eventually stops.",
+                "bn": "count += 1 হলো count = count + 1-এর সংক্ষিপ্ত রূপ। প্রতিবার count এক বাড়ে, ফলে loop একসময় থামে।"
               }
             }
           ],
@@ -1991,43 +1991,43 @@
             {
               "code": "for number in range(1, 6):",
               "explanation": {
-                "en": "The for loop processes each item from the iterable one at a time.",
-                "bn": "The for loop processes each item from the iterable one at a time. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "The loop assigns 1, 2, 3, 4, and 5 to number in sequence.",
+                "bn": "loop-টি number-এ 1, 2, 3, 4, 5 একে একে বসাবে।"
               }
             },
             {
               "code": "    if number == 2:",
               "explanation": {
-                "en": "The condition is evaluated; the indented block runs only when it is true.",
-                "bn": "The condition is evaluated; the indented block runs only when it is true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This checks whether the current value of number is 2.",
+                "bn": "প্রতিবার পরীক্ষা হয় number-এর মান 2 কি না।"
               }
             },
             {
               "code": "        continue",
               "explanation": {
-                "en": "continue skips the remaining statements in this loop iteration.",
-                "bn": "continue skips the remaining statements in this loop iteration. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "When number is 2, continue skips the rest of this iteration and moves to the next one.",
+                "bn": "number 2 হলে continue বর্তমান iteration-এর বাকি অংশ বাদ দিয়ে পরের iteration শুরু করে।"
               }
             },
             {
               "code": "    if number == 5:",
               "explanation": {
-                "en": "The condition is evaluated; the indented block runs only when it is true.",
-                "bn": "The condition is evaluated; the indented block runs only when it is true. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "This checks whether the current value of number is 5.",
+                "bn": "এবার পরীক্ষা হয় number-এর মান 5 কি না।"
               }
             },
             {
               "code": "        break",
               "explanation": {
-                "en": "break immediately exits the nearest enclosing loop.",
-                "bn": "break immediately exits the nearest enclosing loop. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "When number is 5, break exits the loop completely.",
+                "bn": "number 5 হলে break loop পুরোপুরি বন্ধ করে দেয়।"
               }
             },
             {
               "code": "    print(number)",
               "explanation": {
-                "en": "print() writes the supplied value to standard output.",
-                "bn": "print() writes the supplied value to standard output. এই line-টি program-এর বর্তমান ধাপে এই কাজটি করে।"
+                "en": "Only values not skipped by continue or stopped by break are printed.",
+                "bn": "যে iteration continue বা break দিয়ে বাদ যায়নি, শুধু সেগুলোর number print হয়।"
               }
             }
           ],
