@@ -47,7 +47,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                         Text("LEARNER PROFILE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                         Text(profile?.displayName?.takeIf { it.isNotBlank() } ?: "শিক্ষার্থীর নাম যোগ করো",
                             style = MaterialTheme.typography.headlineSmall)
-                        Text("Experience: " + (profile?.experienceLevel ?: "beginner"))
+                        Text((profile?.experienceLevel ?: "beginner").replaceFirstChar { it.uppercase() }, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Text("তোমার Avatar", style = MaterialTheme.typography.titleSmall)
@@ -65,20 +65,21 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
 
         Card {
             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Learning overview", style = MaterialTheme.typography.titleLarge)
-                Text("$completedCount / 53 lessons completed", style = MaterialTheme.typography.headlineSmall)
+                Text("শেখার অগ্রগতি", style = MaterialTheme.typography.titleLarge)
+                Text("$completedCount / 53টি Lesson সম্পন্ন", style = MaterialTheme.typography.headlineSmall)
                 LinearProgressIndicator(
                     progress = { (completedCount / 53f).coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxWidth()
                 )
-                Text("${((completedCount / 53f).coerceIn(0f, 1f) * 100).toInt()}% curriculum completed")
+                Text("সম্পূর্ণ সিলেবাসের ${((completedCount / 53f).coerceIn(0f, 1f) * 100).toInt()}% শেষ হয়েছে")
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     InsightTile("🔥", "${insights.currentStreakDays}", "Day streak", Modifier.weight(1f))
                     InsightTile("📅", "${insights.activeDaysThisWeek}/7", "Active days", Modifier.weight(1f))
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    InsightTile("📘", "${insights.lessonsThisWeek}", "This week", Modifier.weight(1f))
-                    InsightTile("🏆", "${insights.lessonsThisMonth}", "This month", Modifier.weight(1f))
+                    InsightTile("☀️", "${insights.lessonsToday}", "আজ", Modifier.weight(1f))
+                    InsightTile("📘", "${insights.lessonsThisWeek}", "এই সপ্তাহ", Modifier.weight(1f))
+                    InsightTile("🏆", "${insights.lessonsThisMonth}", "এই মাস", Modifier.weight(1f))
                 }
             }
         }
