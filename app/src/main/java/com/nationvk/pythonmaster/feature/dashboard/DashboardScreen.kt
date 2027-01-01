@@ -42,7 +42,8 @@ fun DashboardScreen() {
     val nextLevel = remember(levels, nextLesson) { levels.firstOrNull { level -> level.lessons.any { it.id == nextLesson?.id } } }
     val ratio = if (allLessons.isEmpty()) 0f else (completedCount.toFloat() / allLessons.size).coerceIn(0f, 1f)
     val progress by animateFloatAsState(ratio, tween(850), label = "home-progress")
-    val recent = completed.sortedByDescending { it.completedAtEpochMillis }.take(4)
+    val recent = remember(completed) { completed.sortedByDescending { it.completedAtEpochMillis }.take(4) }
+    val lessonTitles = remember(allLessons) { allLessons.associate { it.id to it.title } }
     var visible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { visible = true }
 
@@ -151,7 +152,7 @@ fun DashboardScreen() {
                                 Text("✓", color = MaterialTheme.colorScheme.primary)
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(allLessons.firstOrNull { it.id == item.lessonId }?.title?.text(bangla) ?: item.lessonId, style = MaterialTheme.typography.titleSmall)
+                                    Text(lessonTitles[item.lessonId]?.text(bangla) ?: item.lessonId, style = MaterialTheme.typography.titleSmall)
                                     Text(
                                         if (item.quizCorrect) { if (bangla) "Quiz-এ সঠিক উত্তর" else "Quiz answered correctly" }
                                         else { if (bangla) "পাঠ সম্পন্ন" else "Lesson completed" },
@@ -183,6 +184,7 @@ private fun MetricCard(modifier: Modifier, emoji: String, value: String, label: 
 private fun WeeklyBars(counts: List<Int>, bangla: Boolean) {
     val values = (0 until 7).map { counts.getOrElse(it) { 0 } }
     val maxValue = (values.maxOrNull() ?: 0).coerceAtLeast(1)
+    val dayLabels = if (bangla) listOf("১", "২", "৩", "৪", "৫", "৬", "৭") else listOf("1", "2", "3", "4", "5", "6", "7")
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.Bottom) {
         values.forEachIndexed { index, count ->
             val fraction by animateFloatAsState(
@@ -200,7 +202,7 @@ private fun WeeklyBars(counts: List<Int>, bangla: Boolean) {
                             .background(MaterialTheme.colorScheme.primary)
                     )
                 }
-                Text(if (bangla) listOf("১","২","৩","৪","৫","৬","৭")[index] else "${index + 1}", style = MaterialTheme.typography.labelSmall)
+                Text(dayLabels[index], style = MaterialTheme.typography.labelSmall)
             }
         }
     }
