@@ -200,10 +200,10 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             Text(state.activeFilePath, color = IdeText, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
             if (state.projectName != null) IdeButton("+ File", { showCreateFile = true }, compact = true)
         }
-        DropdownMenu(expanded = showProjects, onDismissRequest = { showProjects = false }) {
+        DropdownMenu(expanded = showProjects, onDismissRequest = { showProjects = false }, modifier = Modifier.animateContentSize(tween(180))) {
             if (state.projects.isEmpty()) DropdownMenuItem(text = { Text("No saved projects") }, onClick = { showProjects = false })
             state.projects.forEach { project ->
-                DropdownMenuItem(text = { Text(project.name) }, onClick = { viewModel.openProject(project); showProjects = false })
+                DropdownMenuItem(modifier = Modifier.animateContentSize(tween(160)), text = { Text(project.name) }, onClick = { viewModel.openProject(project); showProjects = false })
             }
             DropdownMenuItem(text = { Text("+ Create project") }, onClick = { showProjects = false; showCreateProject = true })
         }
