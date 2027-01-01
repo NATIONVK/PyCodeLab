@@ -297,6 +297,49 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
             ) {
                 Text("━━━━", color = Color(0xFF625D70), fontSize = 9.sp)
             }
+            AnimatedVisibility(
+                visible = state.isRunning || state.result != null,
+                enter = fadeIn(tween(140)) + expandVertically(tween(160)),
+                exit = fadeOut(tween(100)) + shrinkVertically(tween(120))
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().background(Color(0xFF171923)).padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    if (state.isRunning) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            androidx.compose.material3.CircularProgressIndicator(
+                                modifier = Modifier.height(14.dp),
+                                strokeWidth = 2.dp,
+                                color = Color(0xFFA78BFA)
+                            )
+                            Text("Running Python 3.12…", color = Color(0xFFC4B5FD), fontSize = 10.sp)
+                        }
+                        androidx.compose.material3.LinearProgressIndicator(
+                            modifier = Modifier.fillMaxWidth(),
+                            color = Color(0xFF8B5CF6),
+                            trackColor = Color(0xFF303442)
+                        )
+                    } else {
+                        val result = state.result
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Text(
+                                if (result?.success == true) "✓" else "✕",
+                                color = if (result?.success == true) Color(0xFF86EFAC) else Color(0xFFFCA5A5),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                if (result?.success == true) "Execution completed" else "Execution failed",
+                                color = if (result?.success == true) Color(0xFF86EFAC) else Color(0xFFFCA5A5),
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            result?.let { Text("${it.executionTimeMs} ms", color = Color(0xFF9CA3AF), fontSize = 10.sp) }
+                        }
+                    }
+                }
+            }
             Row(Modifier.fillMaxWidth().background(IdeSurface).padding(horizontal = 8.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Row(
