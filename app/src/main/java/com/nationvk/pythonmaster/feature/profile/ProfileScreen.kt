@@ -1,6 +1,10 @@
 package com.nationvk.pythonmaster.feature.profile
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -32,14 +36,29 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
     var showNameDialog by remember { mutableStateOf(false) }
     var showRestoreWarning by remember { mutableStateOf(false) }
     var draftName by remember(profile?.displayName) { mutableStateOf(profile?.displayName.orEmpty()) }
+    var screenEntered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { screenEntered = true }
+    val screenProgress by animateFloatAsState(
+        targetValue = if (screenEntered) 1f else 0f,
+        animationSpec = tween(durationMillis = 420),
+        label = "profile-screen-enter"
+    )
+    val learningProgress by animateFloatAsState(
+        targetValue = (completedCount / 53f).coerceIn(0f, 1f),
+        animationSpec = tween(durationMillis = 700),
+        label = "profile-learning-progress"
+    )
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+    Column(Modifier.fillMaxSize().graphicsLayer {
+        alpha = screenProgress
+        translationY = (1f - screenProgress) * 22.dp.toPx()
+    }.verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("প্রোফাইল ও সেটিংস", style = MaterialTheme.typography.headlineMedium)
         Text("তোমার শেখার অগ্রগতি এবং অ্যাপের পছন্দগুলো নিয়ন্ত্রণ করো।",
             color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-        Card {
+        Card(Modifier.animateContentSize(animationSpec = tween(260))) {
             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(preferences.avatarEmoji, style = MaterialTheme.typography.displayMedium)
@@ -68,7 +87,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
                 Text("শেখার অগ্রগতি", style = MaterialTheme.typography.titleLarge)
                 Text("$completedCount / 53টি Lesson সম্পন্ন", style = MaterialTheme.typography.headlineSmall)
                 LinearProgressIndicator(
-                    progress = { (completedCount / 53f).coerceIn(0f, 1f) },
+                    progress = { learningProgress },
                     modifier = Modifier.fillMaxWidth()
                 )
                 Text("সম্পূর্ণ সিলেবাসের ${((completedCount / 53f).coerceIn(0f, 1f) * 100).toInt()}% শেষ হয়েছে")
@@ -200,7 +219,7 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
             }
         }
 
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Card(Modifier.animateContentSize(animationSpec = tween(260)), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("ডেটা ও প্রাইভেসি", style = MaterialTheme.typography.titleMedium)
                 Text("Profile ও preferences এই device-এ localভাবে সংরক্ষিত হয়। App data clear বা uninstall করলে backup ছাড়া এগুলো হারিয়ে যেতে পারে।",
