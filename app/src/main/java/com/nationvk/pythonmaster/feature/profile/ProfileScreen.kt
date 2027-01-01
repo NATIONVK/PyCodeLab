@@ -106,24 +106,36 @@ fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
         Card {
             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Achievements", style = MaterialTheme.typography.titleLarge)
-                    Text("${achievements.count { it.unlocked }}/${achievements.size} unlocked",
+                    Text("অর্জনসমূহ", style = MaterialTheme.typography.titleLarge)
+                    Text("${achievements.count { it.unlocked }}/${achievements.size} অর্জিত",
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
                 achievements.forEach { achievement ->
+                    val safeTarget = achievement.target.coerceAtLeast(1)
+                    val progressPercent = (achievement.progress.coerceIn(0, safeTarget) * 100) / safeTarget
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(achievement.emoji, style = MaterialTheme.typography.headlineSmall)
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(achievement.title, style = MaterialTheme.typography.titleSmall)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text(achievement.title, style = MaterialTheme.typography.titleSmall)
+                                if (achievement.unlocked) {
+                                    Text("✓ অর্জিত", style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary)
+                                }
+                            }
                             Text(achievement.description, style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                             LinearProgressIndicator(
-                                progress = { achievement.progress.toFloat() / achievement.target.toFloat() },
+                                progress = { progressPercent / 100f },
                                 modifier = Modifier.fillMaxWidth()
                             )
-                            Text(if (achievement.unlocked) "Unlocked" else "${achievement.progress}/${achievement.target}",
+                            Text(
+                                if (achievement.unlocked) "সম্পন্ন • 100%"
+                                else "${achievement.progress}/${achievement.target} • ${progressPercent}%",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (achievement.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                                color = if (achievement.unlocked) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
