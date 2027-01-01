@@ -118,8 +118,8 @@ fun PracticeScreen() {
                 if (!codingMode) Button(onClick = { codingMode = false }) { Text("Quizzes") }
                 else OutlinedButton(onClick = { codingMode = false }) { Text("Quizzes") }
             }
-            AnimatedVisibility(visible = codingMode, enter = fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 18 }, exit = fadeOut(tween(140)) + slideInVertically(tween(140)) { it / 24 }) {
-                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            AnimatedVisibility(modifier = Modifier.weight(1f), visible = codingMode, enter = fadeIn(tween(220)) + slideInVertically(tween(220)) { it / 18 }, exit = fadeOut(tween(140)) + slideInVertically(tween(140)) { it / 24 }) {
+                LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
                         Card(Modifier.animateContentSize(tween(220))) {
                             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -215,7 +215,7 @@ fun PracticeScreen() {
                     }
                 }
             }
-            AnimatedVisibility(visible = !codingMode, enter = fadeIn(tween(220)) + expandVertically(tween(220)), exit = fadeOut(tween(140)) + shrinkVertically(tween(180))) {
+            AnimatedVisibility(modifier = Modifier.weight(1f), visible = !codingMode, enter = fadeIn(tween(220)) + expandVertically(tween(220)), exit = fadeOut(tween(140)) + shrinkVertically(tween(180))) {
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
                         Card(Modifier.animateContentSize(tween(220))) {
