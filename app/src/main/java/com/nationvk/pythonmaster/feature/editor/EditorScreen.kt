@@ -190,6 +190,20 @@ fun EditorScreen(onBack: () -> Unit = {}, viewModel: EditorViewModel = hiltViewM
                 Text(state.activeFilePath + if (state.isDirty) "  • Unsaved" else "  • Saved",
                     color = if (state.isDirty) Color(0xFFFBBF24) else Color(0xFF9CA3AF), fontSize = 10.sp, maxLines = 1)
             }
+            AnimatedVisibility(
+                visible = state.isProjectBusy,
+                enter = fadeIn(tween(120)),
+                exit = fadeOut(tween(100))
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    androidx.compose.material3.CircularProgressIndicator(
+                        modifier = Modifier.height(12.dp),
+                        strokeWidth = 2.dp,
+                        color = Color(0xFFA78BFA)
+                    )
+                    Text("Working…", color = Color(0xFFC4B5FD), fontSize = 9.sp)
+                }
+            }
             IdeButton("Save", viewModel::saveProject, enabled = state.projectName != null && !state.isProjectBusy)
             IdeButton(if (state.isRunning) "Running…" else "▶ Run", {
                 activePanel = "OUTPUT"; viewModel.runCode()
