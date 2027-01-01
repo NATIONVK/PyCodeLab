@@ -1161,7 +1161,7 @@
               "code": "age = 20\nif age >= 18:\n    print(\"Adult\")",
               "expectedOutput": "Adult",
               "explanation": {
-                "en": "This example tests a condition and runs the matching branch. Python checks branches from top to bottom and executes only the first branch whose condition is True. এখানে age variable-এ 20 রাখা হয়েছে। if age >= 18 দিয়ে দেখা হচ্ছে বয়স অন্তত 18 কি না। 20 বড়, তাই condition True এবং indented print() চলে। বয়স 18-এর কম হলে এই block চলত না।",
+                "en": "The age variable is set to 20. The condition age >= 18 checks whether the person is at least 18. Since 20 satisfies the condition, Python runs the indented print statement and displays Adult.",
                 "bn": "এখানে age variable-এ 20 রাখা হয়েছে। if age >= 18 দিয়ে দেখা হচ্ছে বয়স অন্তত 18 কি না। 20 বড়, তাই condition True এবং indented print() চলে। বয়স 18-এর কম হলে এই block চলত না।"
               }
             },
@@ -1173,7 +1173,7 @@
               "code": "temperature = 32\nif temperature > 30:\n    print(\"Hot\")\nelse:\n    print(\"Comfortable\")",
               "expectedOutput": "Hot",
               "explanation": {
-                "en": "This example tests a condition and runs the matching branch. Python checks branches from top to bottom and executes only the first branch whose condition is True. temperature-এর মান 32। Python পরীক্ষা করে এটি 30-এর বেশি কি না। শর্ত True হওয়ায় Hot দেখায়। শর্ত False হলে তবেই else block-এর Comfortable দেখাত।",
+                "en": "The temperature is 32. Python checks whether it is greater than 30. Because the condition is True, the if block displays Hot. The else block would run only when the condition is False.",
                 "bn": "temperature-এর মান 32। Python পরীক্ষা করে এটি 30-এর বেশি কি না। শর্ত True হওয়ায় Hot দেখায়। শর্ত False হলে তবেই else block-এর Comfortable দেখাত।"
               }
             },
@@ -1185,7 +1185,7 @@
               "code": "number = -4\nif number > 0:\n    print(\"Positive\")\nelif number < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")",
               "expectedOutput": "Negative",
               "explanation": {
-                "en": "This example tests a condition and runs the matching branch. Python checks branches from top to bottom and executes only the first branch whose condition is True. প্রথমে number শূন্যের চেয়ে বড় কি না দেখা হয়। -4 হওয়ায় তা নয়, তাই Python elif পরীক্ষা করে। -4 শূন্যের চেয়ে ছোট, তাই Negative দেখায়। number শূন্য হলে দুই condition-ই False হয়ে else চলত।",
+                "en": "Python first checks whether -4 is greater than zero. It is not, so the elif condition is checked. Since -4 is less than zero, Negative is displayed. If the value were zero, the else block would run.",
                 "bn": "প্রথমে number শূন্যের চেয়ে বড় কি না দেখা হয়। -4 হওয়ায় তা নয়, তাই Python elif পরীক্ষা করে। -4 শূন্যের চেয়ে ছোট, তাই Negative দেখায়। number শূন্য হলে দুই condition-ই False হয়ে else চলত।"
               }
             },
@@ -1197,7 +1197,7 @@
               "code": "score = 86\nif score >= 80:\n    print(\"A+\")\nelif score >= 70:\n    print(\"A\")\nelif score >= 60:\n    print(\"A-\")\nelse:\n    print(\"Needs practice\")",
               "expectedOutput": "A+",
               "explanation": {
-                "en": "This example tests a condition and runs the matching branch. Python checks branches from top to bottom and executes only the first branch whose condition is True. score হলো 86। Python ওপর থেকে condition পরীক্ষা করে। score >= 80 প্রথমেই True হওয়ায় A+ দেখায় এবং নিচের elif বা else আর পরীক্ষা করে না। তাই বড় threshold আগে রাখা জরুরি।",
+                "en": "The score is 86. Python checks the conditions from top to bottom. The first condition, score >= 80, is already True, so A+ is displayed and the remaining branches are skipped. Put higher grade thresholds first.",
                 "bn": "score হলো 86। Python ওপর থেকে condition পরীক্ষা করে। score >= 80 প্রথমেই True হওয়ায় A+ দেখায় এবং নিচের elif বা else আর পরীক্ষা করে না। তাই বড় threshold আগে রাখা জরুরি।"
               }
             },
@@ -1209,7 +1209,7 @@
               "code": "total = 1250\nif total >= 1000:\n    discount = total * 0.10\nelse:\n    discount = 0\nfinal_price = total - discount\nprint(\"Discount:\", discount)\nprint(\"Pay:\", final_price)",
               "expectedOutput": "Discount: 125.0\nPay: 1125.0",
               "explanation": {
-                "en": "This example tests a condition and runs the matching branch. Python checks branches from top to bottom and executes only the first branch whose condition is True. total 1250, যা 1000-এর সমান বা বেশি। তাই discount-এর মান হয় 1250-এর 10%, অর্থাৎ 125.0। এরপর total থেকে discount বাদ দিয়ে final_price হয় 1125.0। total 1000-এর কম হলে discount শূন্য হতো।",
+                "en": "The total is 1250, which meets the 1000 minimum. The program calculates a 10% discount, giving 125.0, then subtracts it from the total. The final amount is 1125.0. A total below 1000 would receive no discount.",
                 "bn": "total 1250, যা 1000-এর সমান বা বেশি। তাই discount-এর মান হয় 1250-এর 10%, অর্থাৎ 125.0। এরপর total থেকে discount বাদ দিয়ে final_price হয় 1125.0। total 1000-এর কম হলে discount শূন্য হতো।"
               }
             },
@@ -1221,7 +1221,7 @@
               "code": "age = 20\nhas_ticket = True\nif age >= 18:\n    if has_ticket:\n        print(\"Entry allowed\")\n    else:\n        print(\"Ticket required\")\nelse:\n    print(\"Age restriction\")",
               "expectedOutput": "Entry allowed",
               "explanation": {
-                "en": "This example tests a condition and runs the matching branch. Python checks branches from top to bottom and executes only the first branch whose condition is True. এখানে দুটি আলাদা শর্ত আছে। বাইরের if আগে দেখে বয়স অন্তত 18 কি না। সেটি True হলে ভেতরের if has_ticket পরীক্ষা করে। বয়স 20 এবং ticket আছে, তাই Entry allowed দেখায়। বাইরের শর্ত False হলে ভেতরের ticket check-এ আর যেতই না।",
+                "en": "The outer condition checks whether the age is at least 18. Only if that succeeds does the inner condition check the ticket. Both checks pass here, so the program displays Entry allowed. If the age check failed, the ticket check would never run.",
                 "bn": "এখানে দুটি আলাদা শর্ত আছে। বাইরের if আগে দেখে বয়স অন্তত 18 কি না। সেটি True হলে ভেতরের if has_ticket পরীক্ষা করে। বয়স 20 এবং ticket আছে, তাই Entry allowed দেখায়। বাইরের শর্ত False হলে ভেতরের ticket check-এ আর যেতই না।"
               }
             }
@@ -1421,7 +1421,7 @@
               "code": "password = \"python123\"\nprint(password == \"python123\")",
               "expectedOutput": "True",
               "explanation": {
-                "en": "This example evaluates a comparison or logical expression. The result is a Boolean value, True or False, which can then guide a program decision. password variable-এ python123 রাখা হয়েছে। == operator সেটিকে ডান পাশের text-এর সঙ্গে তুলনা করে। দুইটি string-এর অক্ষর এক হওয়ায় ফল True। একটি অক্ষরও আলাদা হলে ফল False হতো।",
+                "en": "The password variable contains the string python123. The == operator compares it with the string on the right. Both strings are identical, so the comparison returns True. A different character would make it False.",
                 "bn": "password variable-এ python123 রাখা হয়েছে। == operator সেটিকে ডান পাশের text-এর সঙ্গে তুলনা করে। দুইটি string-এর অক্ষর এক হওয়ায় ফল True। একটি অক্ষরও আলাদা হলে ফল False হতো।"
               }
             },
@@ -1433,7 +1433,7 @@
               "code": "price = 450\nprint(price < 500)\nprint(price >= 400)",
               "expectedOutput": "True\nTrue",
               "explanation": {
-                "en": "This example evaluates a comparison or logical expression. The result is a Boolean value, True or False, which can then guide a program decision. price-এর মান 450। প্রথমে দেখা হয় 450 কি 500-এর কম, তাই True। এরপর দেখা হয় 450 কি 400 বা তার বেশি, সেটিও True। প্রতিটি print() আলাদা Boolean ফল দেখায়।",
+                "en": "The price is 450. The first comparison checks whether 450 is less than 500, which is True. The second checks whether 450 is at least 400, which is also True. Each print statement displays one Boolean result.",
                 "bn": "price-এর মান 450। প্রথমে দেখা হয় 450 কি 500-এর কম, তাই True। এরপর দেখা হয় 450 কি 400 বা তার বেশি, সেটিও True। প্রতিটি print() আলাদা Boolean ফল দেখায়।"
               }
             },
@@ -1445,7 +1445,7 @@
               "code": "age = 22\nhas_id = True\nprint(age >= 18 and has_id)",
               "expectedOutput": "True",
               "explanation": {
-                "en": "This example evaluates a comparison or logical expression. The result is a Boolean value, True or False, which can then guide a program decision. এখানে বয়স 22 এবং has_id True। and তখনই True হয়, যখন দুই পাশের condition-ই True। বয়সের শর্ত এবং পরিচয়পত্রের শর্ত দুটোই পূরণ হওয়ায় ফল True।",
+                "en": "The age is 22 and has_id is True. The and operator returns True only when both expressions are True. Both the age requirement and the ID check pass, so the result is True.",
                 "bn": "এখানে বয়স 22 এবং has_id True। and তখনই True হয়, যখন দুই পাশের condition-ই True। বয়সের শর্ত এবং পরিচয়পত্রের শর্ত দুটোই পূরণ হওয়ায় ফল True।"
               }
             },
@@ -1457,7 +1457,7 @@
               "code": "is_weekend = False\nis_holiday = True\nprint(is_weekend or is_holiday)",
               "expectedOutput": "True",
               "explanation": {
-                "en": "This example evaluates a comparison or logical expression. The result is a Boolean value, True or False, which can then guide a program decision. is_weekend False হলেও is_holiday True। or-এর নিয়ম হলো, দুই পাশের অন্তত একটি True হলেই পুরো expression True। তাই ছুটির দিন হওয়ায় ফল True।",
+                "en": "is_weekend is False, but is_holiday is True. The or operator needs at least one operand to be True. Because the holiday condition is True, the whole expression returns True.",
                 "bn": "is_weekend False হলেও is_holiday True। or-এর নিয়ম হলো, দুই পাশের অন্তত একটি True হলেই পুরো expression True। তাই ছুটির দিন হওয়ায় ফল True।"
               }
             },
@@ -1469,7 +1469,7 @@
               "code": "age = 19\nscore = 72\nblocked = False\neligible = age >= 18 and score >= 60 and not blocked\nprint(\"Eligible:\", eligible)",
               "expectedOutput": "Eligible: True",
               "explanation": {
-                "en": "This example evaluates a comparison or logical expression. The result is a Boolean value, True or False, which can then guide a program decision. eligible হিসাব করতে তিনটি বিষয় দেখা হচ্ছে: বয়স 18 বা বেশি, score 60 বা বেশি এবং blocked যেন True না হয়। not blocked মানে blocked False হলে সেটি True হবে। এখানে তিনটি শর্তই True, তাই Eligible: True দেখায়।",
+                "en": "The program checks three requirements: age must be at least 18, score at least 60, and blocked must be False. The not operator reverses blocked. All three conditions pass, so eligible becomes True.",
                 "bn": "eligible হিসাব করতে তিনটি বিষয় দেখা হচ্ছে: বয়স 18 বা বেশি, score 60 বা বেশি এবং blocked যেন True না হয়। not blocked মানে blocked False হলে সেটি True হবে। এখানে তিনটি শর্তই True, তাই Eligible: True দেখায়।"
               }
             },
@@ -1481,7 +1481,7 @@
               "code": "number = 15\nprint(10 <= number <= 20)",
               "expectedOutput": "True",
               "explanation": {
-                "en": "This example evaluates a comparison or logical expression. The result is a Boolean value, True or False, which can then guide a program decision. 10 <= number <= 20 হলো chained comparison। এর মানে number একই সঙ্গে 10 বা বেশি এবং 20 বা কম হতে হবে। number 15 হওয়ায় দুই শর্তই পূরণ হয়েছে, তাই True।",
+                "en": "The chained comparison 10 <= number <= 20 means the number must be at least 10 and at most 20. Since number is 15, both parts are True and the printed result is True.",
                 "bn": "10 <= number <= 20 হলো chained comparison। এর মানে number একই সঙ্গে 10 বা বেশি এবং 20 বা কম হতে হবে। number 15 হওয়ায় দুই শর্তই পূরণ হয়েছে, তাই True।"
               }
             }
@@ -1646,7 +1646,7 @@
               "code": "for number in range(1, 6):\n    print(number)",
               "expectedOutput": "1\n2\n3\n4\n5",
               "explanation": {
-                "en": "This example uses for and range() or iterates through a sequence. Each iteration supplies the next value, and the indented block runs once for that value. range(1, 6) থেকে 1, 2, 3, 4, 5 পাওয়া যায়। প্রতিটি iteration-এ একটি করে value number variable-এ আসে এবং print() সেটি দেখায়। মনে রাখবে, range-এর stop value 6 output-এ আসে না।",
+                "en": "range(1, 6) produces the values 1 through 5. On each iteration, the next value is assigned to number and printed. The stop value 6 is not included.",
                 "bn": "range(1, 6) থেকে 1, 2, 3, 4, 5 পাওয়া যায়। প্রতিটি iteration-এ একটি করে value number variable-এ আসে এবং print() সেটি দেখায়। মনে রাখবে, range-এর stop value 6 output-এ আসে না।"
               }
             },
@@ -1658,7 +1658,7 @@
               "code": "for _ in range(3):\n    print(\"Keep learning\")",
               "expectedOutput": "Keep learning\nKeep learning\nKeep learning",
               "explanation": {
-                "en": "This example uses for and range() or iterates through a sequence. Each iteration supplies the next value, and the indented block runs once for that value. range(3) তিনটি iteration তৈরি করে। এখানে _ ব্যবহার করা হয়েছে, কারণ loop-এর প্রতিটি সংখ্যা আমাদের দরকার নেই। প্রতিবার একই message print হয়, মোট তিনবার।",
+                "en": "range(3) produces three iterations. The underscore is used because the loop counter itself is not needed. The same message is printed once during each iteration, for three lines in total.",
                 "bn": "range(3) তিনটি iteration তৈরি করে। এখানে _ ব্যবহার করা হয়েছে, কারণ loop-এর প্রতিটি সংখ্যা আমাদের দরকার নেই। প্রতিবার একই message print হয়, মোট তিনবার।"
               }
             },
@@ -1670,7 +1670,7 @@
               "code": "for number in range(2, 11, 2):\n    print(number)",
               "expectedOutput": "2\n4\n6\n8\n10",
               "explanation": {
-                "en": "This example uses for and range() or iterates through a sequence. Each iteration supplies the next value, and the indented block runs once for that value. range(2, 11, 2)-এ শুরু 2, stop 11 এবং step 2। তাই প্রতিবার 2 করে বাড়ে: 2, 4, 6, 8, 10। 11 stop boundary, তাই সেটি অন্তর্ভুক্ত নয়।",
+                "en": "range(2, 11, 2) starts at 2 and increases by 2 while staying below 11. It therefore produces 2, 4, 6, 8, and 10. The stop value is excluded.",
                 "bn": "range(2, 11, 2)-এ শুরু 2, stop 11 এবং step 2। তাই প্রতিবার 2 করে বাড়ে: 2, 4, 6, 8, 10। 11 stop boundary, তাই সেটি অন্তর্ভুক্ত নয়।"
               }
             },
@@ -1682,7 +1682,7 @@
               "code": "names = [\"Joy\", \"Ritu\", \"Mina\"]\nfor name in names:\n    print(\"Hello\", name)",
               "expectedOutput": "Hello Joy\nHello Ritu\nHello Mina",
               "explanation": {
-                "en": "This example uses for and range() or iterates through a sequence. Each iteration supplies the next value, and the indented block runs once for that value. names একটি list, যেখানে তিনটি string আছে। for loop একবারে একটি নাম name variable-এ রাখে। তাই print() প্রথমে Joy, পরে Ritu এবং শেষে Mina-এর জন্য চলে।",
+                "en": "The names list contains three strings. The for loop assigns each name to the variable name in turn. The print statement then greets Joy, Ritu, and Mina.",
                 "bn": "names একটি list, যেখানে তিনটি string আছে। for loop একবারে একটি নাম name variable-এ রাখে। তাই print() প্রথমে Joy, পরে Ritu এবং শেষে Mina-এর জন্য চলে।"
               }
             },
@@ -1694,7 +1694,7 @@
               "code": "number = 5\nfor i in range(1, 11):\n    print(number, \"x\", i, \"=\", number * i)",
               "expectedOutput": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
               "explanation": {
-                "en": "This example uses for and range() or iterates through a sequence. Each iteration supplies the next value, and the indented block runs once for that value. number-এর মান 5। range(1, 11) থেকে i-এর মান 1 থেকে 10 হয়। প্রতিবার number * i হিসাব করে একই লাইনে গুণের একটি ধাপ দেখায়। এভাবেই 5-এর নামতা তৈরি হয়।",
+                "en": "The number variable is 5. range(1, 11) supplies multipliers from 1 to 10. Each iteration multiplies 5 by the current value of i and prints one line of the multiplication table.",
                 "bn": "number-এর মান 5। range(1, 11) থেকে i-এর মান 1 থেকে 10 হয়। প্রতিবার number * i হিসাব করে একই লাইনে গুণের একটি ধাপ দেখায়। এভাবেই 5-এর নামতা তৈরি হয়।"
               }
             },
@@ -1706,7 +1706,7 @@
               "code": "marks = [70, 85, 90, 65]\ntotal = 0\nfor mark in marks:\n    total += mark\nprint(\"Total:\", total)",
               "expectedOutput": "Total: 310",
               "explanation": {
-                "en": "This example uses for and range() or iterates through a sequence. Each iteration supplies the next value, and the indented block runs once for that value. total শুরুতে 0, কারণ যোগফল জমা রাখার জন্য একটি প্রাথমিক মান দরকার। loop প্রতিটি mark নেয় এবং total += mark দিয়ে আগের total-এর সঙ্গে যোগ করে। শেষে 70 + 85 + 90 + 65 = 310 দেখায়।",
+                "en": "total starts at 0. The loop visits each mark and adds it to the running total with total += mark. After all four values have been processed, the sum is 310.",
                 "bn": "total শুরুতে 0, কারণ যোগফল জমা রাখার জন্য একটি প্রাথমিক মান দরকার। loop প্রতিটি mark নেয় এবং total += mark দিয়ে আগের total-এর সঙ্গে যোগ করে। শেষে 70 + 85 + 90 + 65 = 310 দেখায়।"
               }
             }
@@ -1881,7 +1881,7 @@
               "code": "count = 1\nwhile count <= 3:\n    print(count)\n    count += 1",
               "expectedOutput": "1\n2\n3",
               "explanation": {
-                "en": "This example repeats a block while its condition remains True. The loop updates its state so that the condition eventually becomes False and the loop can stop. count শুরু হয়েছে 1 দিয়ে। while count <= 3 যতক্ষণ True, ততক্ষণ count print হয় এবং count += 1 দিয়ে এক বাড়ে। count 4 হলে condition False হয়, তাই loop থামে।",
+                "en": "count starts at 1. While count <= 3 is True, the loop prints the current value and increases count by one. When count becomes 4, the condition is False and the loop stops.",
                 "bn": "count শুরু হয়েছে 1 দিয়ে। while count <= 3 যতক্ষণ True, ততক্ষণ count print হয় এবং count += 1 দিয়ে এক বাড়ে। count 4 হলে condition False হয়, তাই loop থামে।"
               }
             },
@@ -1893,7 +1893,7 @@
               "code": "count = 5\nwhile count >= 1:\n    print(count)\n    count -= 1",
               "expectedOutput": "5\n4\n3\n2\n1",
               "explanation": {
-                "en": "This example repeats a block while its condition remains True. The loop updates its state so that the condition eventually becomes False and the loop can stop. এখানে count শুরু 5 থেকে এবং প্রতিবার count -= 1 দিয়ে এক কমে। 5, 4, 3, 2, 1 print হওয়ার পর count হয় 0। তখন count >= 1 False, তাই loop শেষ হয়।",
+                "en": "count starts at 5 and decreases by one after each print. The loop displays 5, 4, 3, 2, and 1. It then becomes 0, making count >= 1 False, so the loop ends.",
                 "bn": "এখানে count শুরু 5 থেকে এবং প্রতিবার count -= 1 দিয়ে এক কমে। 5, 4, 3, 2, 1 print হওয়ার পর count হয় 0। তখন count >= 1 False, তাই loop শেষ হয়।"
               }
             },
@@ -1905,7 +1905,7 @@
               "code": "number = 1\ntotal = 0\nwhile number <= 5:\n    total += number\n    number += 1\nprint(\"Total:\", total)",
               "expectedOutput": "Total: 15",
               "explanation": {
-                "en": "This example repeats a block while its condition remains True. The loop updates its state so that the condition eventually becomes False and the loop can stop. number 1 থেকে শুরু এবং total শুরু 0। প্রতিটি iteration-এ number-এর মান total-এর সঙ্গে যোগ হয়, তারপর number এক বাড়ে। 1 থেকে 5 পর্যন্ত যোগ হয়ে total হয় 15। number 6 হলে loop আর চলে না।",
+                "en": "number starts at 1 and total at 0. Each iteration adds number to total, then increases number. The loop adds 1 through 5, producing 15. When number becomes 6, the condition is False.",
                 "bn": "number 1 থেকে শুরু এবং total শুরু 0। প্রতিটি iteration-এ number-এর মান total-এর সঙ্গে যোগ হয়, তারপর number এক বাড়ে। 1 থেকে 5 পর্যন্ত যোগ হয়ে total হয় 15। number 6 হলে loop আর চলে না।"
               }
             },
@@ -1917,7 +1917,7 @@
               "code": "power = 1\nwhile power <= 32:\n    print(power)\n    power *= 2",
               "expectedOutput": "1\n2\n4\n8\n16\n32",
               "explanation": {
-                "en": "This example repeats a block while its condition remains True. The loop updates its state so that the condition eventually becomes False and the loop can stop. power প্রথমে 1। প্রতিবার print করার পর power *= 2 দিয়ে দ্বিগুণ করা হয়। তাই 1, 2, 4, 8, 16, 32 পাওয়া যায়। পরের মান 64, যা 32-এর বেশি, তাই condition False হয়ে loop থামে।",
+                "en": "power starts at 1 and is doubled after each printed value. This produces 1, 2, 4, 8, 16, and 32. The next value would be 64, which fails the power <= 32 condition and ends the loop.",
                 "bn": "power প্রথমে 1। প্রতিবার print করার পর power *= 2 দিয়ে দ্বিগুণ করা হয়। তাই 1, 2, 4, 8, 16, 32 পাওয়া যায়। পরের মান 64, যা 32-এর বেশি, তাই condition False হয়ে loop থামে।"
               }
             },
@@ -1929,7 +1929,7 @@
               "code": "balance = 100\nmonth = 0\nwhile balance < 150:\n    balance += 10\n    month += 1\nprint(\"Months:\", month)\nprint(\"Balance:\", balance)",
               "expectedOutput": "Months: 5\nBalance: 150",
               "explanation": {
-                "en": "This example repeats a block while its condition remains True. The loop updates its state so that the condition eventually becomes False and the loop can stop. balance শুরু 100 এবং প্রতি iteration-এ 10 করে বাড়ে। একই সঙ্গে month এক বাড়ে। balance 150 হলে condition balance < 150 আর True থাকে না। তাই পাঁচ মাস পর loop শেষ এবং balance 150।",
+                "en": "balance starts at 100 and increases by 10 each month. The month counter also increases once per iteration. After five iterations balance reaches 150, so balance < 150 becomes False and the loop stops.",
                 "bn": "balance শুরু 100 এবং প্রতি iteration-এ 10 করে বাড়ে। একই সঙ্গে month এক বাড়ে। balance 150 হলে condition balance < 150 আর True থাকে না। তাই পাঁচ মাস পর loop শেষ এবং balance 150।"
               }
             },
@@ -1941,7 +1941,7 @@
               "code": "number = 1\nwhile True:\n    print(number)\n    if number == 3:\n        break\n    number += 1",
               "expectedOutput": "1\n2\n3",
               "explanation": {
-                "en": "This example repeats a block while its condition remains True. The loop updates its state so that the condition eventually becomes False and the loop can stop. while True নিজে থেকে কখনো False হবে না, তাই সাধারণভাবে এটি চলতেই থাকবে। কিন্তু number 3 হলে if condition True হয় এবং break সঙ্গে সঙ্গে loop থেকে বের করে দেয়। এজন্য 1, 2, 3 দেখানোর পর আর iteration হয় না।",
+                "en": "while True creates a loop whose condition never becomes False by itself. When number reaches 3, the if condition succeeds and break exits the loop immediately. That is why only 1, 2, and 3 are printed.",
                 "bn": "while True নিজে থেকে কখনো False হবে না, তাই সাধারণভাবে এটি চলতেই থাকবে। কিন্তু number 3 হলে if condition True হয় এবং break সঙ্গে সঙ্গে loop থেকে বের করে দেয়। এজন্য 1, 2, 3 দেখানোর পর আর iteration হয় না।"
               }
             }
@@ -2130,7 +2130,7 @@
               "code": "for number in range(1, 6):\n    if number == 4:\n        break\n    print(number)",
               "expectedOutput": "1\n2\n3",
               "explanation": {
-                "en": "This example demonstrates loop control or nested iteration. Follow the current value and indentation to see whether an iteration is skipped, stopped, or repeated. range(1, 6) number-এ 1 থেকে 5 দেয়। number 4 হলে break চলে এবং loop সঙ্গে সঙ্গে শেষ হয়। তাই 4-এর আগের 1, 2, 3 শুধু print হয়; 4 বা 5 নয়।",
+                "en": "range(1, 6) supplies the values 1 through 5. When number becomes 4, break immediately exits the loop. Therefore only 1, 2, and 3 are printed.",
                 "bn": "range(1, 6) number-এ 1 থেকে 5 দেয়। number 4 হলে break চলে এবং loop সঙ্গে সঙ্গে শেষ হয়। তাই 4-এর আগের 1, 2, 3 শুধু print হয়; 4 বা 5 নয়।"
               }
             },
@@ -2142,7 +2142,7 @@
               "code": "for number in range(1, 6):\n    if number == 3:\n        continue\n    print(number)",
               "expectedOutput": "1\n2\n4\n5",
               "explanation": {
-                "en": "This example demonstrates loop control or nested iteration. Follow the current value and indentation to see whether an iteration is skipped, stopped, or repeated. number 3 হলে continue বর্তমান iteration-এর print() বাদ দেয় এবং পরের সংখ্যায় চলে যায়। এটি loop বন্ধ করে না। তাই output-এ 1, 2, 4, 5 থাকে, শুধু 3 বাদ পড়ে।",
+                "en": "When number is 3, continue skips the remaining statements in that iteration and starts the next iteration. It does not end the loop, so the output contains 1, 2, 4, and 5.",
                 "bn": "number 3 হলে continue বর্তমান iteration-এর print() বাদ দেয় এবং পরের সংখ্যায় চলে যায়। এটি loop বন্ধ করে না। তাই output-এ 1, 2, 4, 5 থাকে, শুধু 3 বাদ পড়ে।"
               }
             },
@@ -2154,7 +2154,7 @@
               "code": "for number in range(1, 7):\n    if number % 2 == 0:\n        continue\n    print(number)",
               "expectedOutput": "1\n3\n5",
               "explanation": {
-                "en": "This example demonstrates loop control or nested iteration. Follow the current value and indentation to see whether an iteration is skipped, stopped, or repeated. number % 2 দিয়ে 2-এ ভাগের ভাগশেষ পাওয়া যায়। ভাগশেষ 0 হলে সংখ্যাটি জোড়, তাই continue দিয়ে সেটি বাদ দেওয়া হয়। ফলে শুধু বিজোড় সংখ্যা 1, 3, 5 print হয়।",
+                "en": "The modulo operator % gives the remainder after division by 2. An even number has remainder 0, so continue skips it. Only the odd values 1, 3, and 5 are printed.",
                 "bn": "number % 2 দিয়ে 2-এ ভাগের ভাগশেষ পাওয়া যায়। ভাগশেষ 0 হলে সংখ্যাটি জোড়, তাই continue দিয়ে সেটি বাদ দেওয়া হয়। ফলে শুধু বিজোড় সংখ্যা 1, 3, 5 print হয়।"
               }
             },
@@ -2166,7 +2166,7 @@
               "code": "for row in range(1, 3):\n    for column in range(1, 4):\n        print(row, column)",
               "expectedOutput": "1 1\n1 2\n1 3\n2 1\n2 2\n2 3",
               "explanation": {
-                "en": "This example demonstrates loop control or nested iteration. Follow the current value and indentation to see whether an iteration is skipped, stopped, or repeated. বাইরের loop row-এর মান 1 ও 2 নেয়। প্রতিটি row-এর জন্য ভেতরের loop column 1, 2, 3 ঘুরে দেখে। তাই প্রথমে row 1-এর তিনটি pair, তারপর row 2-এর তিনটি pair print হয়।",
+                "en": "The outer loop chooses row values 1 and 2. For each row, the inner loop visits columns 1, 2, and 3. This creates three pairs for the first row and then three for the second.",
                 "bn": "বাইরের loop row-এর মান 1 ও 2 নেয়। প্রতিটি row-এর জন্য ভেতরের loop column 1, 2, 3 ঘুরে দেখে। তাই প্রথমে row 1-এর তিনটি pair, তারপর row 2-এর তিনটি pair print হয়।"
               }
             },
@@ -2178,7 +2178,7 @@
               "code": "for row in range(1, 5):\n    for column in range(row):\n        print(\"*\", end=\"\")\n    print()",
               "expectedOutput": "*\n**\n***\n****",
               "explanation": {
-                "en": "This example demonstrates loop control or nested iteration. Follow the current value and indentation to see whether an iteration is skipped, stopped, or repeated. বাইরের loop চারটি row তৈরি করে। প্রতিটি row-তে ভেতরের loop row-এর সংখ্যার সমান তারা print করে। end=\"\" থাকার কারণে তারাগুলো একই লাইনে থাকে। ভেতরের loop শেষ হলে print() নতুন লাইনে নেয়।",
+                "en": "The outer loop creates four rows. The inner loop prints as many stars as the current row number. end=\"\" keeps the stars on the same line, and the empty print() moves to the next line after each row.",
                 "bn": "বাইরের loop চারটি row তৈরি করে। প্রতিটি row-তে ভেতরের loop row-এর সংখ্যার সমান তারা print করে। end=\"\" থাকার কারণে তারাগুলো একই লাইনে থাকে। ভেতরের loop শেষ হলে print() নতুন লাইনে নেয়।"
               }
             },
@@ -2190,7 +2190,7 @@
               "code": "for row in range(1, 3):\n    for column in range(1, 4):\n        print(row * column, end=\" \")\n    print()",
               "expectedOutput": "1 2 3 \n2 4 6 ",
               "explanation": {
-                "en": "This example demonstrates loop control or nested iteration. Follow the current value and indentation to see whether an iteration is skipped, stopped, or repeated. বাইরের loop row হিসেবে 1 ও 2 নেয়, আর ভেতরের loop প্রতিবার column 1 থেকে 3 পর্যন্ত চালায়। row * column হিসাব করে end=\" \" দিয়ে একই লাইনে ফল রাখে। ভেতরের loop শেষ হলে print() পরের row শুরু করে।",
+                "en": "The outer loop selects rows 1 and 2. For each row, the inner loop multiplies it by columns 1 through 3. end=\" \" keeps the results on one line, and print() moves to the next row.",
                 "bn": "বাইরের loop row হিসেবে 1 ও 2 নেয়, আর ভেতরের loop প্রতিবার column 1 থেকে 3 পর্যন্ত চালায়। row * column হিসাব করে end=\" \" দিয়ে একই লাইনে ফল রাখে। ভেতরের loop শেষ হলে print() পরের row শুরু করে।"
               }
             }
