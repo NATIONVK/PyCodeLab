@@ -145,7 +145,7 @@ class ProfileViewModel @Inject constructor(
         if (minutes !in setOf(15, 30, 45, 60)) return
         viewModelScope.launch {
             preferencesStore.setDailyGoal(minutes)
-            val current = profile.value ?: UserProfileEntity()
+            val current = profileDao.observeProfile().first() ?: UserProfileEntity()
             profileDao.upsert(current.copy(dailyGoalMinutes = minutes))
         }
     }
