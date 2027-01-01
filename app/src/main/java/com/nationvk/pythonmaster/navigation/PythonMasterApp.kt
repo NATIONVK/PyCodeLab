@@ -1,5 +1,10 @@
 package com.nationvk.pythonmaster.navigation
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Code
@@ -63,11 +68,41 @@ fun PythonMasterApp() {
         }
     ) { padding ->
         NavHost(navController = navController, startDestination = "home", modifier = Modifier.padding(padding)) {
-            composable("home") { DashboardScreen() }
-            composable("learn") { LearnScreen() }
-            composable("practice") { PracticeScreen() }
-            composable("code") { EditorScreen(onBack = { navController.popBackStack() }) }
-            composable("profile") { ProfileScreen() }
+            composable(
+                "home",
+                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { -it / 14 } },
+                exitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -it / 20 } },
+                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { -it / 14 } },
+                popExitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -it / 20 } }
+            ) { DashboardScreen() }
+            composable(
+                "learn",
+                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 14 } },
+                exitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -it / 20 } },
+                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 14 } },
+                popExitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { it / 20 } }
+            ) { LearnScreen() }
+            composable(
+                "practice",
+                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 16 } },
+                exitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { -it / 20 } },
+                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 16 } },
+                popExitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { it / 20 } }
+            ) { PracticeScreen() }
+            composable(
+                "code",
+                enterTransition = { fadeIn(tween(200)) + slideInHorizontally(tween(220)) { it / 8 } },
+                exitTransition = { fadeOut(tween(140)) + slideOutHorizontally(tween(180)) { it / 8 } },
+                popEnterTransition = { fadeIn(tween(200)) + slideInHorizontally(tween(220)) { -it / 8 } },
+                popExitTransition = { fadeOut(tween(140)) + slideOutHorizontally(tween(180)) { it / 8 } }
+            ) { EditorScreen(onBack = { navController.popBackStack() }) }
+            composable(
+                "profile",
+                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 14 } },
+                exitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { it / 20 } },
+                popEnterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 14 } },
+                popExitTransition = { fadeOut(tween(150)) + slideOutHorizontally(tween(150)) { it / 20 } }
+            ) { ProfileScreen() }
         }
     }
 }
